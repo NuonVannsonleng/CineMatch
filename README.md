@@ -1,201 +1,253 @@
-# CineMatch
+# 🎬 CineMatch
 
-A full-stack movie recommender built on **MovieLens latest-small** with four real, trained and evaluated models — Bayesian popularity, TF-IDF content-based, biased matrix factorization (NumPy SGD) and a validated hybrid — served by a FastAPI backend and a React + TypeScript web app.
+**A movie and Asian-drama recommender with real, trained machine-learning models, a FastAPI backend and a React web app.**
 
-Every number in the app and in [`reports/REPORT.md`](reports/REPORT.md) is produced by the pipeline in this repository. No recommendation lists or metrics are hardcoded.
+CineMatch learns from 100,836 real MovieLens ratings to suggest what to watch next. It trains and compares four recommendation models, tests them honestly on ratings from a later time period, and explains every suggestion in plain words. Every number in this README, the app and the report comes from the code in this repository. No metrics or recommendation lists are hardcoded.
 
-```
-MovieLens zip ─► ml.download ─► ml.preprocess ─► ml.eda
-                                     │
-                                     ▼
-                ml.train (tune on validation) ─► artifacts/ ─► ml.evaluate (locked test) ─► ml.report
-                                                     │
-                       backend (FastAPI + SQLite) ◄──┘ ◄── optional TMDB sync (posters, cast, trailers)
-                                     │  /api/v1
-                                     ▼
-                       frontend (React + Vite + Tailwind + Motion)
-```
+*Course project for Introduction to AI and Machine Learning.*
+
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.167-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.10-F7931E?logo=scikitlearn&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-48%20Python%20%2B%2012%20frontend-2ea44f)
+
+![CineMatch home page](docs/screenshots/home.jpg)
+
+---
 
 ## Contents
 
-| Path | What it is |
+- [Features](#features)
+- [Results](#results)
+- [How it works](#how-it-works)
+- [Quick start](#quick-start)
+- [Project structure](#project-structure)
+- [Tests](#tests)
+- [Optional: TMDB](#optional-tmdb)
+- [Limitations](#limitations)
+- [Data sources and credits](#data-sources-and-credits)
+
+## Features
+
+**Machine learning**
+- Four models trained from scratch: **popularity** (Bayesian, recent ratings weighted more), **content-based** (TF-IDF), **matrix factorization** (NumPy SGD with early stopping), and a **hybrid** of all three.
+- A **time-based split**: the models learn from older ratings and are tested on later ones they never saw.
+- Every setting is tuned on the **validation** set only. The **test** set was used once, for the final scores.
+- New users get personal results right away: their ratings are folded into the trained model when they ask for recommendations, with no retraining needed.
+
+**Web app**
+- A Netflix-style home page with a featured film, "Iconic blockbusters", "Discover international cinema", "Box-office hits since 2018" and an **Asian dramas** row with a chip per country.
+- **Find My Next Movie**: pick films you love, a mood and filters, and get explained recommendations.
+- **Movie pages**: poster, Wikipedia summary, cast & crew, rating, watchlist and "More like this".
+- **Person pages** for every actor and director, with an "If you like …" row that names shared collaborators.
+- **Profile**: sign up, rate films, choose favourite genres and favourite people.
+- **Model dashboard**: the real training curves and test results, read straight from the evaluation files.
+
+**Catalog**
+- 9,892 movies: the 9,742 MovieLens films plus 150 recent box-office hits from 2018 onward. 9,139 have real posters.
+- 316 Asian TV dramas from South Korea, China, Japan, Taiwan, Hong Kong, the Philippines, Indonesia, Singapore, Malaysia and Vietnam. Thai titles are deliberately excluded.
+- 145,330 cast & crew credits for 37,540 people, from Wikidata.
+
+| Movie page | Asian drama page |
 |---|---|
-| `ml/` | Data pipeline, models, metrics, training, evaluation, report generator, tests |
-| `notebooks/` | `01_data_preprocessing_eda.ipynb`, `02_model_training_evaluation.ipynb` (executed, real outputs) |
-| `artifacts/` | Trained model files + `manifest.json` (version, checksum, selected hyperparameters, metrics) |
-| `reports/` | `REPORT.md`, `figures/*.png`, `metrics/*.json|csv`, training/evaluation logs |
-| `backend/` | FastAPI app, SQLAlchemy models, Alembic migration, TMDB client, management CLI, tests |
-| `frontend/` | React 19 + TypeScript app: Home, Explore, Movie details, Find My Next Movie, Profile/onboarding, Model dashboard |
-| `scripts/` | `run_pipeline.ps1/.sh`, `dev.ps1/.sh`, `build_notebooks.py` |
-| `docker/`, `docker-compose.yml` | Optional containers |
+| ![Interstellar movie page](docs/screenshots/movie.jpg) | ![Crash Landing on You drama page](docs/screenshots/drama.jpg) |
 
-## Requirements
+| Person page | Model dashboard |
+|---|---|
+| ![Hyun Bin person page](docs/screenshots/person.jpg) | ![Model evaluation dashboard](docs/screenshots/dashboard.jpg) |
 
-* Python **3.11+** (developed on 3.14), Node.js **20+** (developed on 24), Git.
-* ~300 MB disk for the virtual environment and node modules. No GPU required.
+## Results
 
-## Quick start — Windows (PowerShell)
+All scores are on the locked **test set**: ratings from June 2017 to September 2018 that no model saw during training or tuning.
 
+**Predicting star ratings** (1,290 test ratings from 27 users)
+
+| Predictor | RMSE (stars) ↓ | Within ±1★ ↑ | Like/dislike accuracy ↑ |
+|---|---|---|---|
+| Always predict the average rating | 0.908 | 78.2% | 40.8% |
+| Predict the movie's average rating | 0.890 | 76.9% | 42.4% |
+| **Matrix factorization (trained)** | **0.834** | **81.5%** | **64.9%** |
+
+RMSE is the typical error in stars. The trained model's error is 8.1% lower than always guessing the average. Always guessing the more common answer (like or dislike) would score 59.2%.
+
+**Top-10 recommendation lists** (25 test users who already had rating history)
+
+| Model | Precision@10 | Recall@10 | NDCG@10 |
+|---|---|---|---|
+| Popularity | 0.112 | 0.058 | 0.136 |
+| Content-based | 0.024 | 0.014 | 0.035 |
+| Matrix factorization | 0.040 | 0.017 | 0.044 |
+| **Hybrid** | **0.148** | **0.062** | **0.172** |
+
+**Training:** matrix factorization was trained with stochastic gradient descent. The best of 27 settings (16 factors, learning rate 0.02) reached its best validation score at epoch 9, and early stopping ended the run at epoch 14. The final model was then refit on training + validation data.
+
+**Improvements (v1.0 → v1.1)**, scored on the same test ratings: RMSE 0.843 → 0.836, within ±1★ 80.6% → 81.7%, like/dislike 61.2% → 65.2%, hybrid NDCG@10 0.065 → 0.173.
+
+**Cast & crew as features (v1.2):** actors, directors, writers, producers, studios and composers were added to the content model and their weight was tuned on validation. No weight beat leaving them out, so the ranking model doesn't use them. They power the person pages and favourite people instead.
+
+📄 The full write-up is in [`reports/REPORT.md`](reports/REPORT.md). The epoch-by-epoch training and accuracy tables are in [`notebooks/03_training_results_presentation.ipynb`](notebooks/03_training_results_presentation.ipynb).
+
+## How it works
+
+```
+MovieLens ratings ─► download ─► preprocess ─► EDA
+                                      │  time-based split: 80% train / 10% validation / 10% test
+                                      ▼
+            train 4 models (tuned on validation) ─► artifacts/ ─► evaluate once on test ─► REPORT.md
+                                      │
+   Wikipedia + Wikidata ──► FastAPI backend (SQLite) ◄── trained models
+   (posters, summaries,               │  REST API at /api/v1
+    cast & crew, dramas)              ▼
+                         React + TypeScript web app
+```
+
+| Model | How it works |
+|---|---|
+| Popularity | Bayesian weighted rating, so films with few votes aren't over-ranked, with recent ratings counting more (half-life 4 years). Used for new users and as the default ranker. |
+| Content-based | TF-IDF features from genres, user tags and era. Finds films similar to ones you liked. |
+| Matrix factorization | Learns hidden "taste" factors for users and films from the rating matrix (16 factors, SGD, early stopping). |
+| Hybrid | Blends the three after normalising each user's scores. Powers "Recommended for you" once you've rated 5 films. |
+
+## Quick start
+
+**You need:** Python 3.11 or newer, Node.js 20 or newer, and an internet connection for the first setup. The trained models are already in `artifacts/`, so you don't need to retrain anything.
+
+### 1. Install
+
+Windows (PowerShell):
 ```powershell
+git clone https://github.com/NuonVannsonleng/CineMatch.git
 cd CineMatch
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-Copy-Item .env.example .env        # then edit JWT_SECRET (and optionally TMDB_API_TOKEN)
+Copy-Item .env.example .env
+cd frontend; npm install; cd ..
 ```
 
-Run the whole ML pipeline (download → preprocess → EDA → train → evaluate → report → seed the database), about 6 minutes:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\run_pipeline.ps1
-```
-
-Start the API and the web app (two terminals):
-
-```powershell
-python -m uvicorn app.main:app --app-dir backend --port 8000
-```
-
-```powershell
-cd frontend; npm install; npm run dev
-```
-
-Open http://localhost:5173 (API docs: http://localhost:8000/docs). `scripts\dev.ps1` opens both servers in new windows.
-
-## Quick start — macOS / Linux
-
+macOS / Linux:
 ```bash
+git clone https://github.com/NuonVannsonleng/CineMatch.git
 cd CineMatch
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env               # then edit JWT_SECRET (and optionally TMDB_API_TOKEN)
-bash scripts/run_pipeline.sh       # full pipeline, ~3 min (add --quick for a tiny smoke-test grid)
-python -m uvicorn app.main:app --app-dir backend --port 8000 &
-(cd frontend && npm install && npm run dev)
+cp .env.example .env
+(cd frontend && npm install)
 ```
 
-`bash scripts/dev.sh` starts both servers in one terminal.
+Then open `.env` and set `JWT_SECRET` to any long random string.
 
-### Pipeline steps individually
+### 2. Create the database
 
 ```bash
-python -m ml.download      # fetch ml-latest-small, verify SHA-256, write data/raw/dataset_manifest.json
-python -m ml.preprocess    # validate, clean, parse titles, global chronological 80/10/10 split
-python -m ml.eda           # EDA charts → reports/figures, summary → reports/metrics/eda_summary.json
-python -m ml.train         # tune on validation only, save artifacts/
-python -m ml.evaluate      # locked test-set evaluation, charts, evaluation.json
-python -m ml.report        # render reports/REPORT.md from the JSON outputs
-cd backend && python -m app.manage init     # migrate DB + seed catalog with MovieLens stats
+cd backend
+python -m app.manage init           # create the database and load the MovieLens catalog
+python -m app.manage sync-wiki      # posters, summaries and recent films from Wikipedia
+python -m app.manage sync-credits   # cast & crew
+python -m app.manage sync-dramas    # Asian TV dramas (no Thai titles)
+cd ..
 ```
 
-Rebuild and execute the notebooks: `python scripts/build_notebooks.py`.
+Only `init` is required. The three sync commands download from Wikipedia and Wikidata and take several minutes; without them the app still works, but shows placeholder art instead of posters.
+
+### 3. Run
+
+```bash
+python -m uvicorn app.main:app --app-dir backend --port 8000     # terminal 1: API
+cd frontend && npm run dev                                        # terminal 2: web app
+```
+
+Open **http://localhost:5173**. The interactive API docs are at http://localhost:8000/docs.
+
+On Windows, `powershell -ExecutionPolicy Bypass -File scripts\dev.ps1` opens both in new windows. On macOS/Linux, use `bash scripts/dev.sh`.
+
+### Retrain from scratch (optional)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\run_pipeline.ps1      # Windows
+```
+```bash
+bash scripts/run_pipeline.sh                                           # macOS / Linux
+```
+
+This runs download → preprocess → EDA → cast & crew → train → evaluate → report → database seed. It takes several minutes and needs internet. The random seed is fixed, so you get the same numbers. Restart the API afterwards.
+
+<details>
+<summary><b>Pipeline steps one by one</b></summary>
+
+```bash
+python -m ml.download      # fetch MovieLens latest-small and verify its checksum
+python -m ml.preprocess    # clean, parse titles, chronological 80/10/10 split
+python -m ml.eda           # charts -> reports/figures
+python -m ml.credits       # cast & crew from Wikidata -> data/processed/credits.csv
+python -m ml.train         # tune on validation, save artifacts/
+python -m ml.evaluate      # score once on the locked test set
+python -m ml.report        # write reports/REPORT.md
+python scripts/build_notebooks.py   # rebuild and run the notebooks
+```
+</details>
+
+<details>
+<summary><b>API endpoints</b> (<code>/api/v1</code>)</summary>
+
+| Method | Path | What it does |
+|---|---|---|
+| GET | `/health`, `/metrics`, `/catalog/home` | Model status, evaluation results, home-page rows |
+| POST | `/auth/register`, `/auth/login` · GET `/auth/me` | Accounts (Argon2 password hashing, JWT tokens) |
+| GET | `/movies?q=&kind=&country=&genre=&sort=&page=` | Search by title or person, with filters |
+| GET | `/movies/{id}`, `/movies/{id}/similar` | Title details and similar titles |
+| GET | `/people?q=`, `/people/{id}`, `/people/{id}/recommendations` | People search, filmography, "If you like …" |
+| GET | `/recommendations/me?mode=hybrid\|content\|mf\|popularity` | Personal recommendations with explanations |
+| POST | `/recommendations/discover` | "Find My Next Movie" |
+| GET/PUT/DELETE | `/ratings`, `/watchlist`, `/preferences` | Your own ratings, list and preferences |
+
+If the model files are missing, recommendation endpoints return **503** with the command to run.
+</details>
+
+## Project structure
+
+| Path | Contents |
+|---|---|
+| [`ml/`](ml) | Data pipeline, the four models, metrics, training, evaluation, report generator and tests |
+| [`artifacts/`](artifacts) | Trained model files and `manifest.json` (version, checksums, chosen settings) |
+| [`notebooks/`](notebooks) | 01 data & EDA · 02 training & evaluation · 03 results for the presentation (all already run) |
+| [`reports/`](reports) | `REPORT.md`, charts, metrics, training logs, and the earlier v1.0 / v1.1 results for comparison |
+| [`backend/`](backend) | FastAPI app, database models and migrations, Wikipedia/Wikidata/TMDB sync, tests |
+| [`frontend/`](frontend) | React 19 + TypeScript + Vite + Tailwind web app and tests |
+| [`presentation/`](presentation) | The PowerPoint deck with speaker notes |
+| [`scripts/`](scripts) | Pipeline and dev-server scripts for Windows and macOS/Linux |
+| [`data/`](data) | MovieLens data and processed files (the app database is created locally and not committed) |
 
 ## Tests
 
-```powershell
-python -m pytest                    # 34 tests: ML (leakage, split, metrics, MF, fold-in, …) + API
-cd frontend; npm test               # Vitest + Testing Library
-cd frontend; npm run typecheck
-```
-
-## Models (summary — see [REPORT.md](reports/REPORT.md))
-
-| Model | How it works | Selected on validation |
-|---|---|---|
-| Popularity | Bayesian weighted rating `WR = v/(v+m)·R + m/(v+m)·C`, with recent ratings weighted more (time decay) | m = quantile 0.999, half-life 1,460 days |
-| Content-based | TF-IDF over genres, tags, decade/era; cosine similarity; profile = rating-weighted mean of liked movies | 416 features |
-| Matrix factorization | Biased MF, per-sample NumPy SGD, early stopping on validation RMSE (27-run grid); new users folded in by regularised least squares | k=16, lr=0.02, reg=0.02, best epoch 9, λ=20 |
-| Hybrid | (1−β)·[α·content + (1−α)·MF] + β·popularity after per-user min-max normalisation | α=0.5, β=0.5, support ≥1 (one-SE rule) |
-
-Every setting is chosen on validation with models fitted on the training split; the served model is then refit on training + validation (90,752 ratings) and scored once on the test split.
-
-**Locked test set, warm users (n=25)** — NDCG@10: hybrid 0.172, popularity 0.136, MF 0.044, content 0.035. Rating prediction (test RMSE): MF 0.834, Bayesian item mean 0.890, global mean 0.908; 81.5% of MF predictions are within one star.
-
-**Before vs after the v1.1 improvements** (same 1,142 test ratings, same 25 warm users): MF RMSE 0.843 → 0.836, within ±1★ 80.6% → 81.7%, like/dislike accuracy 61.2% → 65.2%, hybrid NDCG@10 0.065 → 0.173, popularity NDCG@10 0.108 → 0.136. The v1.0 files are kept in `reports/baseline_v1/`.
-
-These are honest, small-sample results: only 25 test users had earlier history. Popularity was the strongest ranker on validation, so it stays the default ranker and cold-start fallback (it is not switched because the hybrid won on test); the validated hybrid drives the personalised rails. Explanations in the UI come from the model's actual inputs (for example "because you rated X"). No invented match percentages are shown.
-
-## API (`/api/v1`)
-
-| Method | Path | Notes |
-|---|---|---|
-| GET | `/health`, `/metrics`, `/catalog/home` | Model status, evaluation metrics, home rails |
-| POST | `/auth/register`, `/auth/login`; GET `/auth/me` | Argon2 password hashing, JWT bearer tokens |
-| GET | `/movies?q=&genre=&year_min=&min_rating=&…&page=` , `/movies/genres` | Search and filters (live TMDB search when a token is set) |
-| GET | `/movies/{id}`, `/movies/{id}/similar` | Details, content-based similar titles |
-| GET | `/recommendations/me?mode=hybrid|content|mf|popularity` | Personalised results with fallback flags and explanations |
-| GET | `/recommendations/popular`, `/recommendations/moods`; POST `/recommendations/discover` | "Find My Next Movie" (anchor titles, mood, filters) |
-| GET/PUT/DELETE | `/ratings[/{id}]`, `/watchlist[/{id}]`; GET/PUT `/preferences` | Per-user data (ownership enforced) |
-
-CORS is restricted to `CORS_ORIGINS`. If artifacts are missing, recommendation endpoints return **503** with the command to run (`python -m ml.train`).
-
-## Posters, summaries and recent films (Wikipedia + Wikidata, no key needed)
-
-```powershell
-cd backend; ..\.venv\Scripts\python -m app.manage sync-wiki --recent 150; cd ..
-```
-
-This matches every MovieLens film to Wikidata **by IMDb id** and fills in:
-* the Wikipedia infobox **poster** (only portrait images are accepted) and a 3-sentence **summary**;
-* **original language** (used by "Discover international cinema"), director and runtime;
-* the **150 highest-grossing films released after the MovieLens data ends** (Oct 2018 onward), added as new catalog entries with genres mapped from Wikidata. They appear in the "Box-office hits since 2018" rail.
-
-New films have no MovieLens ratings, so CineMatch ranks them by content similarity only and labels them that way. Restart the API afterwards so the recommender attaches the new films. Responses are cached in `data/cache/wiki/` (14 days). TMDB data, if you add it later, takes precedence over Wikipedia posters and summaries.
-
-Credits: summaries © Wikipedia contributors, CC BY-SA 4.0. Film facts from Wikidata, CC0. Poster images are © their studios and distributors and are hot-linked from Wikimedia for identification in a non-commercial educational project.
-
-## Cast & crew and Asian dramas (Wikidata, no key needed)
-
-```powershell
-.\.venv\Scripts\python -m ml.credits                        # cast & crew for every MovieLens film -> data/processed/credits.csv
-cd backend; ..\.venv\Scripts\python -m app.manage migrate; cd ..
-cd backend; ..\.venv\Scripts\python -m app.manage sync-credits; cd ..   # load credits into the app (plus recent films)
-cd backend; ..\.venv\Scripts\python -m app.manage sync-dramas; cd ..    # Asian TV dramas, no Thai titles
-```
-
-* **Cast & crew** (up to 8 actors, directors, writers, producers, studios, composers, camera/editing crew; casting directors where Wikidata has them) are matched by IMDb id. `ml.train` tunes their weight in the content model **on validation**; on MovieLens no non-zero weight helped, so the served ranking uses weight 0 (see the report). A separate, untuned *people-aware space* (`artifacts/people_*`, rebuild with `python -m ml.train --people-space-only`) powers the person pages.
-* In the app: cast & crew on every title, a page per person (`/person/Q…`) with "If you like …" picks (content similarity, boosted ×1.25 per shared collaborator, max 3), **favourite people** on the profile (each counts like one liked film), and search by actor or director name.
-* **Asian dramas**: live-action TV series whose genre is drama, with an English Wikipedia article, from South Korea, China, Japan, Taiwan, Hong Kong, the Philippines, Indonesia, Singapore, Malaysia and Vietnam (per-country quotas, best known first). Thailand is excluded by country and by Thai original language; animation and anime are excluded. They have no ratings, so they are ranked by content similarity only.
-
-Restart the API after these syncs.
-
-## TMDB (optional, recommended for the full visual design)
-
-Without a token the app is fully functional with MovieLens data plus the Wikipedia/Wikidata sync above. TMDB adds wide backdrops, cast, verified trailers and live trending/now-playing lists.
-
-To enable posters, backdrops, cast, verified official trailers, trending/now-playing rails and live search of new releases:
-
-1. Create a free account at https://www.themoviedb.org/ → Settings → API → request a key.
-2. Copy the **API Read Access Token** into `.env`: `TMDB_API_TOKEN=...` (it stays on the server and is never sent to the browser).
-3. Sync and restart the API:
-   ```powershell
-   cd backend; python -m app.manage sync-tmdb --pages 5 --details 1000; cd ..
-   ```
-   Movies are merged **by TMDB id only** (from MovieLens `links.csv`), never by title. Responses are cached on disk (`data/cache/`, TTL `TMDB_CACHE_TTL_HOURS`). New TMDB-only films get content-based recommendations until the model is retrained.
-
-> This product uses the TMDB API but is not endorsed or certified by TMDB. MovieLens data © GroupLens Research, University of Minnesota (non-commercial licence; cite Harper & Konstan, 2015).
-
-## Docker (optional, not yet verified)
-
 ```bash
-bash scripts/run_pipeline.sh    # artifacts must exist before building
-docker compose up --build       # web http://localhost:8080, API http://localhost:8000
+python -m pytest                          # 48 tests: data leakage, split, metrics, models, API
+cd frontend && npm test                   # 12 component tests (Vitest + Testing Library)
+cd frontend && npm run typecheck
 ```
 
-The Dockerfiles and `docker-compose.yml` pass `docker compose config` validation. The images have not been built in this environment because the Docker daemon was not running.
+## Optional: TMDB
 
-## Demo walkthrough
+The app works fully without TMDB. Adding a free [TMDB](https://www.themoviedb.org/) token adds wide backdrop images, verified trailers and live trending lists:
 
-1. **Home**: a hero, an "Iconic movies to discover" rail and "Best of <genre>" rails, ranked by the trained Bayesian popularity model. TMDB trending and now-playing rails appear after a TMDB sync.
-2. **Register** with any email and password (min 8 chars). **Profile → onboarding**: pick favourite genres and rate at least 5 movies.
-3. The **Recommended for you** rail switches from popularity to the hybrid model as soon as you have rated enough movies. Your new user vector is folded in at request time, and changing a rating refreshes results. Use the mode switch to compare hybrid, content, MF and popularity side by side.
-4. **Find My Next Movie**: pick up to 3 movies you love plus a mood and filters to get explained recommendations.
-5. **Movie details**: rate, add to watchlist, see "More like this".
-6. **Model dashboard**: dataset facts, split, real training curves, test metrics and charts from `reports/`.
+1. Create an account, go to Settings → API, and copy the **API Read Access Token**.
+2. Put it in `.env` as `TMDB_API_TOKEN=...`. It stays on the server and is never sent to the browser.
+3. Run `cd backend && python -m app.manage sync-tmdb`, then restart the API.
 
 ## Limitations
 
-* Small evaluation cohorts (21 warm validation users, 25 warm test users), so differences between models have wide confidence intervals.
-* The served model is the evaluated one: every setting is chosen on validation with models fitted on the training split, then the model is refit on training + validation and scored once on the test split. Ratings from app users are used at request time through fold-in, not for retraining.
-* Mood → genre mapping is a hand-written heuristic. Content features do not include plot overviews.
-* SQLite is the default; PostgreSQL works via `DATABASE_URL`, but has not been exercised in tests.
+- **Small test groups.** Only 25 test users had earlier rating history, so the differences in top-10 scores are uncertain. The star-rating results, based on 1,290 ratings, are more reliable.
+- **Popularity is a strong baseline.** On validation it beat the personalised models for top-10 lists, so it stays the default ranker. It wasn't swapped for the hybrid just because the hybrid scored higher on test, since that would be tuning on the test set.
+- **Titles with no ratings** (the 150 recent films and the dramas) are ranked by content similarity only, and the app labels them that way.
+- **App users' ratings aren't used for retraining.** They personalise results at request time only.
+- The Docker files pass a config check but haven't been built and tested.
+
+## Data sources and credits
+
+- **MovieLens latest-small** © GroupLens Research, University of Minnesota. F. Maxwell Harper and Joseph A. Konstan. 2015. *The MovieLens Datasets: History and Context.* ACM TiiS 5(4). Used under its non-commercial research licence.
+- **Wikidata** (CC0): cast & crew, languages, countries and drama lists, matched by IMDb ID only, never by title.
+- **Wikipedia** (CC BY-SA 4.0): film summaries, credited on every page.
+- **Posters** © their studios and distributors. They are loaded from Wikimedia for identification only, in a non-commercial educational project.
+- **TMDB**, if enabled: this product uses the TMDB API but is not endorsed or certified by TMDB.

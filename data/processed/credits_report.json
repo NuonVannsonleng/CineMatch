@@ -1,0 +1,29 @@
+{
+  "source": "Wikidata SPARQL (query.wikidata.org), matched by IMDb id",
+  "fetched_at_utc": "2026-12-11T13:04:00+00:00",
+  "movies_queried": 9742,
+  "movies_with_any_credit": 9617,
+  "credits": 140896,
+  "unique_people": 35985,
+  "movies_with_group": {
+    "cast": 9297,
+    "director": 9593,
+    "writer": 8489,
+    "producer": 7983,
+    "studio": 6920,
+    "composer": 8436,
+    "crew": 8154,
+    "casting": 20
+  },
+  "limits_per_film": {
+    "cast": 8,
+    "director": 3,
+    "writer": 4,
+    "producer": 6,
+    "studio": 3,
+    "composer": 2,
+    "crew": 4,
+    "casting": 2
+  },
+  "seconds": 366.4
+}

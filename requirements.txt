@@ -1,0 +1,25 @@
+# Pinned Python dependencies (tested with Python 3.14.4 on Windows 11; requires Python >= 3.11)
+alembic==1.20.1
+argon2-cffi==25.1.0
+email-validator==2.4.0
+fastapi==0.167.0
+httpx==0.29.0
+ipykernel==7.4.0
+joblib==1.6.0
+matplotlib==3.11.2
+nbclient==0.11.0
+nbformat==5.11.1
+numpy==2.5.5
+pandas==3.1.2
+pydantic==2.14.4
+pydantic-settings==2.16.4
+pydantic_core==2.50.5
+PyJWT==2.15.1
+pytest==9.2.0
+python-dotenv==1.2.4
+requests==2.34.2
+scikit-learn==1.10.0
+scipy==1.18.1
+SQLAlchemy==2.1.10
+starlette==1.10.0
+uvicorn==0.56.0

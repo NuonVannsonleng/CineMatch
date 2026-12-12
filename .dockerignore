@@ -1,0 +1,11 @@
+.venv
+**/__pycache__
+**/node_modules
+frontend/dist
+data/app
+data/cache
+data/raw/*.zip
+data/raw/ml-latest-small
+notebooks
+.git
+.env

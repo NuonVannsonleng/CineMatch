@@ -1,0 +1,60 @@
+[15:42:41] train=80,668 ratings, users=522, training catalog=7867 movies
+[15:42:42] content features: 9742 movies x 402 TF-IDF features (genres=19, tags=368, years=15)
+[15:42:42] validation ratings usable for RMSE (known user & item): 710
+[15:42:54] MF 1/12 k16_lr0.005_reg0.02: best val RMSE 0.9720 at epoch 12 (15 epochs)
+[15:43:02] MF 2/12 k16_lr0.005_reg0.05: best val RMSE 0.9760 at epoch 12 (15 epochs)
+[15:43:14] MF 3/12 k16_lr0.01_reg0.02: best val RMSE 0.9453 at epoch 19 (22 epochs)
+[15:43:20] MF 4/12 k16_lr0.01_reg0.05: best val RMSE 0.9674 at epoch 9 (12 epochs)
+[15:43:28] MF 5/12 k32_lr0.005_reg0.02: best val RMSE 0.9771 at epoch 12 (15 epochs)
+[15:43:36] MF 6/12 k32_lr0.005_reg0.05: best val RMSE 0.9777 at epoch 12 (15 epochs)
+[15:43:41] MF 7/12 k32_lr0.01_reg0.02: best val RMSE 0.9772 at epoch 6 (9 epochs)
+[15:43:46] MF 8/12 k32_lr0.01_reg0.05: best val RMSE 0.9776 at epoch 6 (9 epochs)
+[15:43:51] MF 9/12 k64_lr0.005_reg0.02: best val RMSE 0.9816 at epoch 7 (10 epochs)
+[15:43:57] MF 10/12 k64_lr0.005_reg0.05: best val RMSE 0.9850 at epoch 7 (10 epochs)
+[15:44:05] MF 11/12 k64_lr0.01_reg0.02: best val RMSE 0.9616 at epoch 12 (15 epochs)
+[15:44:15] MF 12/12 k64_lr0.01_reg0.05: best val RMSE 0.9569 at epoch 15 (18 epochs)
+[15:44:15] selected MF k16_lr0.01_reg0.02 (val RMSE 0.9453)
+[15:44:15] validation ranking users: 62 eligible (21 warm, 41 cold)
+[15:44:16] popularity m=quantile 0.5 (3 votes): val NDCG@10=0.1123
+[15:44:16] popularity m=quantile 0.8 (12 votes): val NDCG@10=0.2331
+[15:44:16] popularity m=quantile 0.9 (27 votes): val NDCG@10=0.2724
+[15:44:16] popularity m=quantile 0.95 (45 votes): val NDCG@10=0.2968
+[15:44:16] popularity m=quantile 0.99 (105 votes): val NDCG@10=0.3099
+[15:44:16] popularity m=quantile 0.995 (136 votes): val NDCG@10=0.3123
+[15:44:16] popularity m=quantile 0.999 (201 votes): val NDCG@10=0.3165
+[15:44:16] fold-in lambda=0.5: val RMSE 0.9755
+[15:44:16] fold-in lambda=1.0: val RMSE 0.9676
+[15:44:16] fold-in lambda=2.0: val RMSE 0.9597
+[15:44:16] fold-in lambda=5.0: val RMSE 0.9495
+[15:44:16] fold-in lambda=10.0: val RMSE 0.9424
+[15:44:16] fold-in lambda=20.0: val RMSE 0.9387
+[15:44:16] fold-in lambda=50.0: val RMSE 0.9456
+[15:44:16] hybrid alpha=0.0 min_support=1: val NDCG@10=0.0098
+[15:44:16] hybrid alpha=0.25 min_support=1: val NDCG@10=0.0200
+[15:44:16] hybrid alpha=0.5 min_support=1: val NDCG@10=0.0195
+[15:44:16] hybrid alpha=0.75 min_support=1: val NDCG@10=0.0180
+[15:44:16] hybrid alpha=1.0 min_support=1: val NDCG@10=0.0151
+[15:44:16] hybrid alpha=0.0 min_support=5: val NDCG@10=0.0098
+[15:44:16] hybrid alpha=0.25 min_support=5: val NDCG@10=0.0223
+[15:44:16] hybrid alpha=0.5 min_support=5: val NDCG@10=0.0197
+[15:44:16] hybrid alpha=0.75 min_support=5: val NDCG@10=0.0181
+[15:44:16] hybrid alpha=1.0 min_support=5: val NDCG@10=0.0170
+[15:44:16] hybrid alpha=0.0 min_support=10: val NDCG@10=0.0129
+[15:44:16] hybrid alpha=0.25 min_support=10: val NDCG@10=0.0299
+[15:44:16] hybrid alpha=0.5 min_support=10: val NDCG@10=0.0258
+[15:44:16] hybrid alpha=0.75 min_support=10: val NDCG@10=0.0275
+[15:44:16] hybrid alpha=1.0 min_support=10: val NDCG@10=0.0205
+[15:44:16] hybrid alpha=0.0 min_support=20: val NDCG@10=0.0182
+[15:44:16] hybrid alpha=0.25 min_support=20: val NDCG@10=0.0175
+[15:44:16] hybrid alpha=0.5 min_support=20: val NDCG@10=0.0209
+[15:44:16] hybrid alpha=0.75 min_support=20: val NDCG@10=0.0267
+[15:44:16] hybrid alpha=1.0 min_support=20: val NDCG@10=0.0310
+[15:44:16] hybrid alpha=0.0 min_support=50: val NDCG@10=0.0438
+[15:44:16] hybrid alpha=0.25 min_support=50: val NDCG@10=0.0361
+[15:44:16] hybrid alpha=0.5 min_support=50: val NDCG@10=0.0393
+[15:44:16] hybrid alpha=0.75 min_support=50: val NDCG@10=0.0289
+[15:44:17] hybrid alpha=1.0 min_support=50: val NDCG@10=0.0273
+[15:44:17] best mean NDCG@10=0.0438 (alpha=0.0, support=50, SE=0.0227); 11 settings within 1 SE
+[15:44:17] selected alpha=0.5, min_support=10
+[15:44:17] validation NDCG@10 (warm): {"popularity": 0.0446, "content": 0.0205, "mf": 0.0129, "hybrid": 0.0258} -> default mode = popularity, default personalized mode = hybrid
+[15:44:17] saved artifacts to D:\ITE\Y3S1\Introduction to AI and Machine Learning\CineMatch\artifacts — model 1.0.0+696d65a3.s42 in 95s

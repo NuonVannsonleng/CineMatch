@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/app/
+data/cache/
+node_modules/
+frontend/dist/
+frontend/.env
+*.log
+.ipynb_checkpoints/
+.claude/settings.local.json

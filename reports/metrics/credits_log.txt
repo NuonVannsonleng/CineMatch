@@ -1,0 +1,50 @@
+fetching cast & crew from Wikidata for 9,742 movies (matched by IMDb id)
+  credits: 500/9742 films queried, 13,148 credits so far
+  credits: 1000/9742 films queried, 24,844 credits so far
+  credits: 1500/9742 films queried, 36,223 credits so far
+  credits: 2000/9742 films queried, 46,855 credits so far
+  credits: 2500/9742 films queried, 56,960 credits so far
+  credits: 3000/9742 films queried, 67,824 credits so far
+  credits: 3500/9742 films queried, 78,824 credits so far
+  credits: 4000/9742 films queried, 89,678 credits so far
+  credits: 4500/9742 films queried, 101,268 credits so far
+  credits: 5000/9742 films queried, 113,023 credits so far
+  credits: 5500/9742 films queried, 123,520 credits so far
+  credits: 6000/9742 films queried, 134,717 credits so far
+  credits: 6500/9742 films queried, 146,723 credits so far
+  credits: 7000/9742 films queried, 158,658 credits so far
+  credits: 7500/9742 films queried, 170,140 credits so far
+  credits: 8000/9742 films queried, 182,294 credits so far
+  credits: 8500/9742 films queried, 193,461 credits so far
+  credits: 9000/9742 films queried, 204,199 credits so far
+  credits: 9500/9742 films queried, 213,986 credits so far
+  credits: 9742/9742 films queried, 217,386 credits so far
+{
+  "source": "Wikidata SPARQL (query.wikidata.org), matched by IMDb id",
+  "fetched_at_utc": "2026-12-11T13:04:00+00:00",
+  "movies_queried": 9742,
+  "movies_with_any_credit": 9617,
+  "credits": 140896,
+  "unique_people": 35985,
+  "movies_with_group": {
+    "cast": 9297,
+    "director": 9593,
+    "writer": 8489,
+    "producer": 7983,
+    "studio": 6920,
+    "composer": 8436,
+    "crew": 8154,
+    "casting": 20
+  },
+  "limits_per_film": {
+    "cast": 8,
+    "director": 3,
+    "writer": 4,
+    "producer": 6,
+    "studio": 3,
+    "composer": 2,
+    "crew": 4,
+    "casting": 2
+  },
+  "seconds": 366.4
+}

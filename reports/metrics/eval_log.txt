@@ -1,0 +1,74 @@
+
+=== TEST (locked) — warm users ===
+            precision@5  precision@10  ...  fallback_rate  users
+popularity        0.128         0.112  ...            0.0   25.0
+content           0.032         0.024  ...            0.0   25.0
+mf                0.056         0.040  ...            0.0   25.0
+hybrid            0.200         0.148  ...            0.0   25.0
+
+[4 rows x 7 columns]
+
+=== TEST rating prediction ===
+{
+  "n_ratings": 1290,
+  "n_users": 27,
+  "global_mean": {
+    "rmse": 0.9079763299844366,
+    "mae": 0.72479583169329
+  },
+  "popularity_bayesian_mean": {
+    "rmse": 0.8901532005355685,
+    "mae": 0.7115956085233159
+  },
+  "mf": {
+    "rmse": 0.8341578919052809,
+    "mae": 0.6222007862951456
+  },
+  "accuracy": {
+    "global_mean": {
+      "rmse": 0.9079763299844366,
+      "mae": 0.72479583169329,
+      "within_0_5": 0.46744186046511627,
+      "within_1": 0.7821705426356589,
+      "like_accuracy": 0.4077519379844961,
+      "majority_like_baseline": 0.5922480620155038,
+      "n": 1290
+    },
+    "popularity_bayesian_mean": {
+      "rmse": 0.8901532005355685,
+      "mae": 0.7115956085233159,
+      "within_0_5": 0.4573643410852713,
+      "within_1": 0.7689922480620155,
+      "like_accuracy": 0.42403100775193797,
+      "majority_like_baseline": 0.5922480620155038,
+      "n": 1290
+    },
+    "mf": {
+      "rmse": 0.8341578919052809,
+      "mae": 0.6222007862951456,
+      "within_0_5": 0.5093023255813953,
+      "within_1": 0.8147286821705426,
+      "like_accuracy": 0.6488372093023256,
+      "majority_like_baseline": 0.5922480620155038,
+      "n": 1290
+    }
+  }
+}
+
+Cohorts: {
+  "validation": {
+    "eligible_users": 62,
+    "warm_users": 21,
+    "cold_users": 41,
+    "users_in_split": 62,
+    "excluded_users_no_relevant_training_catalog_items": 0
+  },
+  "test": {
+    "eligible_users": 72,
+    "warm_users": 25,
+    "cold_users": 47,
+    "users_in_split": 74,
+    "excluded_users_no_relevant_training_catalog_items": 2
+  }
+}
+evaluate exit 0

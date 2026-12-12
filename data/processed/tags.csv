@@ -1,0 +1,3684 @@
+userId,movieId,tag,timestamp,train_eligible
+2,60756,funny,1445714994,True
+2,60756,highly quotable,1445714996,True
+2,60756,will ferrell,1445714992,True
+2,89774,boxing story,1445715207,True
+2,89774,mma,1445715200,True
+2,89774,tom hardy,1445715205,True
+2,106782,drugs,1445715054,True
+2,106782,leonardo dicaprio,1445715051,True
+2,106782,martin scorsese,1445715056,True
+7,48516,way too long,1169687325,True
+18,431,al pacino,1462138765,False
+18,431,gangster,1462138749,False
+18,431,mafia,1462138755,False
+18,1221,al pacino,1461699306,False
+18,1221,mafia,1461699303,False
+18,5995,holocaust,1455735472,True
+18,5995,true story,1455735479,True
+18,44665,twist ending,1456948283,True
+18,52604,anthony hopkins,1457650696,True
+18,52604,courtroom drama,1457650711,True
+18,52604,twist ending,1457650682,True
+18,88094,britpop,1457444500,True
+18,88094,indie record label,1457444592,True
+18,88094,music,1457444609,True
+18,144210,dumpster diving,1455060381,True
+18,144210,sustainability,1455060452,True
+21,1569,romantic comedy,1419805413,True
+21,1569,wedding,1419805419,True
+21,118985,painter,1419805477,True
+21,119141,bloody,1419793962,True
+49,109487,black hole,1493093306,False
+49,109487,sci-fi,1493093332,False
+49,109487,time-travel,1493093356,False
+62,2,fantasy,1528843929,False
+62,2,magic board game,1528843932,False
+62,2,robin williams,1528843907,False
+62,110,beautiful scenery,1528152541,False
+62,110,epic,1528152532,False
+62,110,historical,1528152523,False
+62,110,inspirational,1528152527,False
+62,110,medieval,1528152528,False
+62,110,mel gibson,1528152521,False
+62,110,oscar (best cinematography),1528152539,False
+62,110,revenge,1528152531,False
+62,110,sword fight,1528152535,False
+62,410,black comedy,1525636607,False
+62,410,christina ricci,1525636685,False
+62,410,christopher lloyd,1525636622,False
+62,410,dark comedy,1525636610,False
+62,410,family,1525636708,False
+62,410,gothic,1525636609,False
+62,2023,al pacino,1525636728,False
+62,2023,andy garcia,1525636768,False
+62,2023,classic,1525636752,False
+62,2023,francis ford coppola,1525636752,False
+62,2023,mafia,1525636733,False
+62,2124,black comedy,1525636847,False
+62,2124,christina ricci,1525636867,False
+62,2124,christopher lloyd,1525636859,False
+62,2124,family,1525636855,False
+62,2124,gothic,1525636849,False
+62,2124,quirky,1525636846,False
+62,2953,family,1525636883,False
+62,2953,funny,1525636885,False
+62,2953,macaulay culkin,1525636890,False
+62,2953,sequel,1525636887,False
+62,3114,animation,1525636903,False
+62,3114,disney,1525636902,False
+62,3114,funny,1525636913,False
+62,3114,original,1525636917,False
+62,3114,pixar,1525636901,False
+62,3114,sequel,1525636910,False
+62,3114,tom hanks,1525636925,False
+62,3578,ancient rome,1528152504,False
+62,3578,epic,1528152469,False
+62,3578,history,1528152467,False
+62,3578,imdb top 250,1528152498,False
+62,3578,revenge,1528152496,False
+62,3578,rome,1528152463,False
+62,3578,russell crowe,1528152465,False
+62,4223,ed harris,1528024869,False
+62,4223,jude law,1528024854,False
+62,4223,rachel weisz,1528024873,False
+62,4223,sniper,1528024852,False
+62,4223,world war ii,1528024877,False
+62,5388,al pacino,1530310809,False
+62,5388,atmospheric,1530310959,False
+62,5388,hilary swank,1530310952,False
+62,5388,robin williams,1530310811,False
+62,6058,sequel,1525555053,False
+62,6058,violent,1525555051,False
+62,6534,dogs,1525554096,False
+62,6534,eric bana,1525554086,False
+62,6534,mad scientist,1525554098,False
+62,6534,marvel,1525554100,False
+62,6541,captain nemo,1525554054,False
+62,6541,comic book,1525554028,False
+62,6541,gothic,1525554056,False
+62,6541,peta wilson,1525554040,False
+62,6541,sean connery,1525554026,False
+62,6541,superhero,1525554051,False
+62,6564,adventure,1525554439,False
+62,6564,angelina jolie,1525554432,False
+62,6564,heroine in tight suit,1525554441,False
+62,7153,adventure,1528152558,False
+62,7153,ensemble cast,1528152578,False
+62,7153,fantasy,1528152556,False
+62,7153,fantasy world,1528152571,False
+62,7153,great soundtrack,1528152575,False
+62,7153,lord of the rings,1528152581,False
+62,7153,scenic,1528152580,False
+62,7153,stylized,1528152577,False
+62,7153,tolkien,1528152561,False
+62,8641,hilarious,1526249138,False
+62,8641,steve carell,1526249156,False
+62,8641,will ferrell,1526249135,False
+62,27660,animation,1525554490,False
+62,27660,anime,1525554488,False
+62,27660,cyberpunk,1525554486,False
+62,27660,dark,1525554500,False
+62,27660,matrix,1525554493,False
+62,27660,sci-fi,1525554491,False
+62,27706,dark comedy,1526248598,False
+62,27706,jim carrey,1526248575,False
+62,27706,meryl streep,1526248580,False
+62,27706,quirky,1526248553,False
+62,27706,stylized,1526248601,False
+62,27808,adam sandler,1525554900,False
+62,27808,family,1525554919,False
+62,27808,sweet,1525554922,False
+62,27831,british gangster,1532723304,False
+62,27831,confusing,1532723364,False
+62,27831,daniel craig,1532723305,False
+62,27831,exquisite plotting.,1532723355,False
+62,27831,organized crime,1532723369,False
+62,27831,stylish,1532723356,False
+62,27831,tom hardy,1532723359,False
+62,31658,anime,1525869041,False
+62,31658,fantasy world,1525869051,False
+62,31658,hayao miyazaki,1525869046,False
+62,31658,studio ghibli,1525869044,False
+62,33162,david thewlis,1525554605,False
+62,33162,eva green,1525554550,False
+62,33162,liam neeson,1525554577,False
+62,33162,orlando bloom,1525554511,False
+62,34150,chris evans,1525554141,False
+62,34150,comic book,1525554003,False
+62,34150,heroine in tight suit,1525554138,False
+62,34150,jessica alba,1525554127,False
+62,34150,sexy female scientist,1525554144,False
+62,34150,superhero,1525553977,False
+62,37729,gothic,1530310527,False
+62,37729,helena bonham carter,1530310534,False
+62,37729,johnny depp,1530310529,False
+62,37729,tim burton,1530310526,False
+62,37729,visually appealing,1530310541,False
+62,38061,black comedy,1532723380,False
+62,38061,clever,1532723403,False
+62,38061,fast-paced dialogue,1532723406,False
+62,38061,good dialogue,1532723428,False
+62,38061,robert downey jr.,1532723408,False
+62,38061,witty,1532723402,False
+62,45447,adventure,1525637064,False
+62,45447,audrey tautou,1525637075,False
+62,45447,conspiracy theory,1525637062,False
+62,45447,mystery,1525637081,False
+62,45447,paris,1525637079,False
+62,45447,tom hanks,1525637067,False
+62,45447,treasure hunt,1525637084,False
+62,46723,brad pitt,1525554217,False
+62,46723,cate blanchett,1525554227,False
+62,46723,multiple storylines,1525554215,False
+62,46723,social commentary,1525554246,False
+62,46972,ben stiller,1525554254,False
+62,46972,robin williams,1525554255,False
+62,46976,emma thompson,1536874692,False
+62,46976,maggie gyllenhaal,1536874655,False
+62,46976,modern fantasy,1536874658,False
+62,46976,romance,1536874651,False
+62,46976,surreal,1536874662,False
+62,46976,will ferrell,1536874653,False
+62,49130,marion cotillard,1526582371,False
+62,49530,africa,1536874706,False
+62,49530,corruption,1536874704,False
+62,49530,jennifer connelly,1536874701,False
+62,49530,justice,1536874709,False
+62,49530,leonardo dicaprio,1536874698,False
+62,53464,bad acting,1525554797,False
+62,53464,bad jokes,1525554811,False
+62,53464,bad plot,1525554822,False
+62,53464,chris evans,1525554807,False
+62,53464,jessica alba,1525554794,False
+62,53464,marvel,1525554792,False
+62,53464,sexy female scientist,1525554813,False
+62,58047,rachel weisz,1528909364,False
+62,58047,ryan reynolds,1528909347,False
+62,59501,fantasy,1525637507,False
+62,59501,lion,1525637517,False
+62,59501,narnia,1525637508,False
+62,59501,tilda swinton,1525637603,False
+62,60074,bad script,1525554116,False
+62,60074,charlize theron,1525554121,False
+62,60074,will smith,1525554107,False
+62,60126,anne hathaway,1527004240,False
+62,60126,steve carell,1527004238,False
+62,60756,comedy,1528934384,False
+62,60756,funny,1528934381,False
+62,60756,will ferrell,1528934379,False
+62,61024,comedy,1528934218,False
+62,61024,james franco,1528934214,False
+62,61024,seth rogen,1528934216,False
+62,61024,stoner movie,1528934219,False
+62,63992,audience intelligence underestimated,1528934237,False
+62,63992,boring,1528934241,False
+62,63992,chick flick,1528934247,False
+62,63992,overrated,1528934240,False
+62,63992,teen movie,1528934233,False
+62,68848,adrien brody,1527274305,False
+62,68848,con artists,1527274320,False
+62,68848,funny,1527274322,False
+62,68848,interesting characters,1527274324,False
+62,68848,mark ruffalo,1527274316,False
+62,68848,rachel weisz,1527274311,False
+62,71535,bill murray,1529777198,False
+62,71535,dark comedy,1529777189,False
+62,71535,emma stone,1529777192,False
+62,71535,funny,1529777194,False
+62,71535,jesse eisenberg,1529777186,False
+62,71535,woody harrelson,1529777129,False
+62,87430,audience intelligence underestimated,1525555172,False
+62,87430,cgi,1525555168,False
+62,87430,cheesy,1525555170,False
+62,87430,comic book,1525555164,False
+62,87430,dc,1525555176,False
+62,87430,dc comics,1525555184,False
+62,87430,ryan reynolds,1525555162,False
+62,87430,space,1525555182,False
+62,87430,superhero,1525555181,False
+62,88405,comedy,1525554879,False
+62,88405,funny,1525554868,False
+62,88405,happy ending,1525554872,False
+62,88405,hot actress,1525554880,False
+62,88405,justin timberlake,1525554873,False
+62,88405,mila kunis,1525554861,False
+62,88405,new york city,1525554866,False
+62,88405,romance,1525554883,False
+62,88405,sex,1525554864,False
+62,96861,istanbul,1529611262,False
+62,96861,liam neeson,1529611250,False
+62,96861,predictable,1529611266,False
+62,96861,turkey,1529611256,False
+62,96861,unnecessary sequel,1529611269,False
+62,99114,action,1526078792,False
+62,99114,christoph waltz,1526078766,False
+62,99114,funny,1526078778,False
+62,99114,good soundtrack,1526078785,False
+62,99114,great performances,1526078768,False
+62,99114,humour,1526078787,False
+62,99114,leonardo dicaprio,1526078762,False
+62,99114,quentin tarantino,1526078760,False
+62,99114,samuel l. jackson,1526078763,False
+62,99114,soundtrack,1526078781,False
+62,99114,western,1526078773,False
+62,103042,amy adams,1525555328,False
+62,103042,superhero,1525555319,False
+62,104863,daniel radcliffe,1528843968,False
+62,104863,zoe kazan,1528843965,False
+62,107348,comedy,1528935011,False
+62,107348,steve carell,1528935000,False
+62,107348,stupid but funny,1528935013,False
+62,107348,will ferrell,1528935002,False
+62,108190,anti-intellectual,1525554841,False
+62,108190,bad writing,1525554835,False
+62,108190,dystopia,1525554830,False
+62,108190,new society,1525554832,False
+62,108190,plot holes,1525554845,False
+62,108190,predictable,1525554847,False
+62,108190,scifi,1525554839,False
+62,108190,unintelligent,1525554843,False
+62,111743,charlize theron,1530471420,False
+62,111743,liam neeson,1530471434,False
+62,111743,seth macfarlane,1530471419,False
+62,111743,witty,1530471417,False
+62,114180,action,1525554460,False
+62,114180,dystopia,1525554450,False
+62,114180,plot holes,1525554454,False
+62,114180,post-apocalyptic,1525554458,False
+62,114180,survival,1525554456,False
+62,114180,thriller,1525554471,False
+62,114180,unexplained,1525554473,False
+62,114180,weak plot,1525554463,False
+62,115149,dark hero,1528152251,False
+62,115149,gun-fu,1528152257,False
+62,115149,keanu reeves,1528152244,False
+62,115149,revenge,1528152241,False
+62,115149,secret society,1528152258,False
+62,115149,stylish,1528152247,False
+62,116897,black comedy,1528152849,False
+62,116897,dark comedy,1528152859,False
+62,116897,dark humor,1528152847,False
+62,116897,ironic,1528152854,False
+62,116897,multiple short stories,1528152862,False
+62,116897,short stories,1528152852,False
+62,119141,bromance,1525555146,False
+62,119141,comedy,1525555138,False
+62,119141,funny,1525555129,False
+62,119141,james franco,1525555132,False
+62,119141,seth rogen,1525555127,False
+62,122912,comic book,1526029023,False
+62,122912,dr. strange,1526029001,False
+62,122912,great villain,1526029025,False
+62,122912,guardians of the galaxy,1526029015,False
+62,122912,marvel,1526028997,False
+62,122912,mcu,1526028983,False
+62,122912,robert downey jr.,1526028991,False
+62,122912,thanos,1526028985,False
+62,122912,thor,1526029010,False
+62,122912,visually stunning,1526028994,False
+62,128360,characters,1526078910,False
+62,128360,dialogue,1526078902,False
+62,128360,humor,1526078901,False
+62,128360,kurt russell,1526078886,False
+62,128360,quentin tarantino,1526078877,False
+62,128360,samuel l. jackson,1526078883,False
+62,128360,tension building,1526078880,False
+62,128360,violent,1526078912,False
+62,128360,western,1526078899,False
+62,135133,dystopia,1525637480,False
+62,135133,jennifer lawrence,1525637484,False
+62,135133,love story,1525637487,False
+62,135133,nonsense,1525637488,False
+62,135133,politics,1525637499,False
+62,135133,rebellion,1525637483,False
+62,135133,revolution,1525637481,False
+62,135518,ben kingsley,1530471365,False
+62,135518,ethics,1530471346,False
+62,135518,immortality,1530471343,False
+62,135518,ryan reynolds,1530471352,False
+62,135536,bad story,1525555090,False
+62,135536,bad writing,1525555084,False
+62,135536,batman,1525555077,False
+62,135536,ben affleck,1525555106,False
+62,135536,comic book,1525555092,False
+62,135536,dc comics,1525555080,False
+62,135536,good soundtrack,1525555089,False
+62,135536,harley quinn,1525555079,False
+62,135536,harley quinn's ass,1525555094,False
+62,135536,horrible directing,1525555099,False
+62,135536,jared leto,1525555072,False
+62,135536,joker,1525555074,False
+62,135536,lack of plot,1525555069,False
+62,135536,margot robbie,1525555073,False
+62,135536,poor story,1525555087,False
+62,135536,poorly paced,1525555083,False
+62,135536,superhero,1525555103,False
+62,135536,visually appealing,1525555109,False
+62,135536,will smith,1525555076,False
+62,136864,action,1525555242,False
+62,136864,batman,1525555211,False
+62,136864,ben affleck,1525555223,False
+62,136864,dark,1525555227,False
+62,136864,dc comics,1525555225,False
+62,136864,gal gadot,1525555240,False
+62,136864,superhero,1525555243,False
+62,136864,superman,1525555213,False
+62,136864,wonderwoman,1525555233,False
+62,139385,leonardo dicarpio,1526079025,False
+62,139385,survival,1526079019,False
+62,139385,tom hardy,1526079029,False
+62,139385,visually appealing,1526079038,False
+62,158966,building a family,1526076353,False
+62,158966,creative,1526076341,False
+62,158966,freedom,1526076339,False
+62,158966,good writing,1526076350,False
+62,158966,individualism,1526076344,False
+62,158966,viggo mortensen,1526076342,False
+62,168248,action,1528152295,False
+62,168248,dark hero,1528152291,False
+62,168248,gun tactics,1528152287,False
+62,168248,hitman,1528152293,False
+62,168248,keanu reeves,1528152284,False
+62,168248,organized crime,1528152289,False
+62,168248,secret society,1528152282,False
+62,174053,dystopia,1525637341,False
+62,174053,future,1525637343,False
+62,174053,interesting,1525637346,False
+62,174053,jon hamm,1525637384,False
+62,174053,thought provoking,1525637344,False
+62,179401,action,1528934538,False
+62,179401,comedy,1528934534,False
+62,179401,dwayne johnson,1528934540,False
+62,179401,funny,1528934536,False
+62,183611,comedy,1526244689,False
+62,183611,funny,1526244688,False
+62,183611,rachel mcadams,1526244709,False
+62,184471,adventure,1528024900,False
+62,184471,alicia vikander,1528024914,False
+62,184471,video game adaptation,1528024898,False
+62,187593,josh brolin,1527274096,False
+62,187593,ryan reynolds,1527274092,False
+62,187593,sarcasm,1527274090,False
+62,187595,emilia clarke,1528934560,False
+62,187595,star wars,1528934552,False
+63,260,classic,1443199698,True
+63,260,space action,1443199710,True
+76,260,action,1439165594,True
+76,260,sci-fi,1439165588,True
+103,260,epic,1431954312,True
+103,260,great soundtrack,1431954337,True
+103,296,good dialogue,1431954555,True
+103,296,great soundtrack,1431954555,True
+103,296,non-linear,1431954555,True
+106,4896,everything you want is here,1467566944,False
+106,106489,adventure,1467566979,False
+112,260,classic sci-fi,1442535682,True
+112,260,engrossing adventure,1442535673,True
+112,260,epic,1442535666,True
+119,260,classic,1435942530,True
+119,260,nerd,1435942520,True
+119,101142,animation,1436563067,True
+119,101142,funny,1436563067,True
+119,101142,stone age,1436563067,True
+119,115149,action,1437763143,True
+119,115149,killer,1437763143,True
+119,115149,widows/widowers,1437763143,True
+119,115617,animation,1435944890,True
+119,115617,kids,1435944890,True
+119,115617,robots,1435944890,True
+119,120635,action,1438439306,True
+119,120635,murder,1438439306,True
+119,120635,police,1438439306,True
+125,1726,kevin costner,1474483317,False
+125,1726,post apocalyptic,1474483320,False
+125,2387,dark comedy,1474382225,False
+125,2387,dark humor,1474382223,False
+125,3052,irreverent,1474592072,False
+125,3052,jay and silent bob,1474592004,False
+125,3052,kevin smith,1474592000,False
+125,3052,satire,1474591997,False
+125,5088,irreverent,1474592207,False
+125,7022,based on a book,1474381749,False
+125,7022,bloody,1474381755,False
+125,7022,brutal,1474381612,False
+125,7022,controversial,1474381812,False
+125,7022,dystopia,1474381779,False
+125,7022,goretastic,1474381786,False
+125,7022,satire,1474381739,False
+125,7022,social commentary,1474381788,False
+125,7022,survival,1474381609,False
+125,7022,violence,1474381745,False
+125,7254,alternate reality,1474381441,False
+125,7254,sci-fi,1474381448,False
+125,7254,science fiction,1474381455,False
+125,7254,time travel,1474381439,False
+125,8957,brutal,1474382001,False
+125,8957,clever,1474382019,False
+125,8957,disturbing,1474382015,False
+125,8957,great ending,1474381987,False
+125,8957,mindfuck,1474381982,False
+125,8957,surprise ending,1474381973,False
+125,8957,suspense,1474381994,False
+125,9010,cruel characters,1474381529,False
+125,42632,brutality,1474381492,False
+125,58301,dark humor,1474381561,False
+125,60950,threesome,1474591817,False
+125,62434,seth rogen,1474592476,False
+125,62434,sexual humor,1474592473,False
+125,67695,seth rogen,1474382123,False
+125,100083,embarassing scenes,1474377075,False
+125,100083,offensive,1474377060,False
+125,100083,r language,1474377035,False
+125,100083,sarcasm,1474377015,False
+125,100083,satire,1474381901,False
+125,156371,80's,1474469700,False
+125,158872,crude humor,1474382035,False
+125,158872,mindfuck,1474382087,False
+125,158872,sarcasm,1474382053,False
+125,158872,satire,1474382047,False
+125,158872,vulgar,1474382100,False
+132,3556,sofia coppola,1163148016,True
+132,6323,john cusack,1161800041,True
+132,6367,ewan mcgregor,1161799885,True
+132,6367,renee zellweger,1161799951,True
+138,59103,jackie chan,1222676394,True
+138,59103,kung fu,1222676405,True
+161,52287,something for everyone in this one... saw it without and plan on seeing it with kids!,1176498861,True
+166,293,assassin,1188774484,True
+166,293,jean reno,1188774487,True
+166,54286,assassin,1188774519,True
+166,54286,assassin-in-training (scene),1188774517,True
+166,54286,espionage,1188774515,True
+166,54286,robert ludlum,1188774524,True
+167,104,test tag,1154718872,True
+177,115617,feel-good,1435523876,True
+177,115617,fun family movie,1435523876,True
+177,115617,very funny,1435523876,True
+184,2579,black and white,1537094307,False
+184,2579,christopher nolan,1537094326,False
+184,2579,directorial debut,1537094323,False
+184,2579,mindfuck,1537094375,False
+184,2579,not linear,1537094318,False
+184,2579,twist ending,1537094309,False
+184,3793,action,1537094381,False
+184,3793,comic book,1537094359,False
+184,3793,hugh jackman,1537094370,False
+184,3793,marvel,1537094366,False
+184,3793,superhero,1537094354,False
+184,4226,dark,1537094453,False
+184,4226,mindfuck,1537094464,False
+184,4226,nonlinear,1537094445,False
+184,4226,psychology,1537094448,False
+184,4226,twist ending,1537094447,False
+184,4896,alan rickman,1537094576,False
+184,4896,harry potter,1537094544,False
+184,4896,humorous,1537094550,False
+184,4896,magic,1537094530,False
+184,5388,atmospheric,1537094680,False
+184,5388,insomnia,1537094688,False
+184,5388,thought-provoking,1537094685,False
+184,6283,amazing artwork,1537094506,False
+184,6283,anime,1537094487,False
+184,6283,sci-fi,1537094503,False
+184,27156,anime,1537094261,False
+184,27156,end of the world,1537094269,False
+184,27156,epic,1537094270,False
+184,27156,mecha,1537094278,False
+184,27156,psychology,1537094263,False
+184,193565,anime,1537098582,False
+184,193565,comedy,1537098587,False
+184,193565,gintama,1537098603,False
+184,193565,remaster,1537098592,False
+193,260,classic sci-fi,1435856940,True
+193,260,space action,1435856955,True
+193,260,space epic,1435856950,True
+193,4878,atmospheric,1435857150,True
+193,4878,cult film,1435857131,True
+193,4878,dreamlike,1435857139,True
+193,4878,hallucinatory,1435857144,True
+193,4878,psychological,1435857147,True
+193,4878,surreal,1435857128,True
+193,4878,time travel,1435857135,True
+193,7147,dreamlike,1435857017,True
+193,7147,sentimental,1435857038,True
+193,7147,surreal,1435857020,True
+193,7147,tim burton,1435857024,True
+193,7361,alternate reality,1435857168,True
+193,7361,memory,1435857171,True
+193,7361,thought-provoking,1435857163,True
+193,97938,cinematography,1435857101,True
+193,97938,india,1435857092,True
+193,97938,surreal,1435857076,True
+205,260,oldie but goodie,1519899101,False
+205,260,sci-fi,1519899078,False
+205,260,star wars,1519899108,False
+226,6938,big wave,1160681362,True
+226,6938,surfing,1160681362,True
+226,48780,ummarti2006,1161615435,True
+256,126548,funny,1447532592,True
+256,126548,high school,1447532575,True
+274,68319,comic book,1241762577,True
+288,7020,notable nudity,1150988077,True
+289,3,moldy,1143424860,True
+289,3,old,1143424860,True
+289,527,moving,1143424895,True
+289,1101,predictable,1143424846,True
+291,50872,a clever chef rat,1453051551,True
+291,50872,inspirational,1453051559,True
+291,102007,animation,1453135047,True
+291,118696,hope,1453135079,True
+300,6711,atmospheric,1425352343,True
+305,4034,drugs,1462919721,False
+305,4995,mathematics,1464428783,False
+305,6502,zombies,1525274359,False
+305,6953,depressing,1462398032,False
+305,8641,stupid,1520707078,False
+305,34405,predictable,1520284921,False
+305,55721,favelas,1462919777,False
+305,83134,black comedy,1518811477,False
+318,778,based on a book,1266408710,True
+318,778,dark comedy,1266408707,True
+318,778,narrated,1266408703,True
+318,4612,reciprocal spectator,1416086512,True
+318,4708,reciprocal spectator,1416086490,True
+318,6400,documentary,1315333136,True
+318,30892,animation,1240158590,True
+318,30892,documentary,1240158551,True
+318,30892,henry darger,1240158560,True
+318,48698,the catholic church is the most corrupt organization in history,1276006189,True
+318,64034,childish naivity,1242160404,True
+318,64034,friendship,1242160427,True
+318,68954,adventure,1266408634,True
+318,68954,bechdel test:fail,1266408641,True
+318,68954,cartoon,1266408638,True
+318,68954,children,1266408643,True
+318,68954,computer animation,1266408645,True
+318,68954,divorce,1266408656,True
+318,68954,dogs,1266408658,True
+318,68954,dreams,1266408662,True
+318,68954,pixar,1266408675,True
+318,71494,narrative pisstake,1426783741,True
+318,81158,american idolatry,1299452954,True
+318,82459,atmospheric,1300485463,True
+318,82459,coen brothers,1300485477,True
+318,82459,jeff bridges,1300485479,True
+318,82459,matt damon,1300485480,True
+318,82459,predictable,1300485405,True
+318,90769,celebrity fetishism,1422524320,True
+318,90769,mediacentralism,1422524320,True
+318,90769,system holism,1422524320,True
+318,96084,city politics,1421145735,True
+318,96084,italy,1421145735,True
+318,96084,political right versus left,1421145735,True
+318,111364,creature feature,1414693918,True
+318,118784,documentary,1420400992,True
+318,118784,music industry,1420400992,True
+318,118784,remix culture,1420400992,True
+318,127172,film history,1423222565,True
+318,127172,poetic,1423222565,True
+318,127172,representation of children,1423222565,True
+319,364,disney,1461351898,False
+319,364,disney animated feature,1461351908,False
+319,364,oscar (best music - original score),1461351919,False
+327,1288,music,1234790068,True
+327,1923,ben stiller,1234789755,True
+327,2616,comic book,1234789098,True
+327,3481,music,1234788257,True
+327,3897,music,1234788979,True
+327,8641,awesome,1234789177,True
+327,51255,british comedy,1234789115,True
+336,1,pixar,1139045764,True
+336,153,superhero,1139045840,True
+336,552,knights,1139045825,True
+336,1246,highschool,1139046768,True
+336,32587,cult,1139046748,True
+336,33660,boksdrama,1139046203,True
+336,34162,stiller,1139046811,True
+336,36529,wapendrama,1139046289,True
+336,37729,animation,1139047294,True
+336,38798,sisters,1139047262,True
+341,260,robots and androids,1439750956,True
+341,260,space,1439750961,True
+356,2146,post-college,1229142995,True
+356,37384,restaurant,1229142458,True
+356,40955,transvestite,1229140689,True
+356,44889,satire,1229140863,True
+356,61323,dark comedy,1228073481,True
+357,39,chick flick,1348627867,True
+357,39,funny,1348627869,True
+357,39,paul rudd,1348627871,True
+357,39,quotable,1348627873,True
+357,39,seen more than once,1348627878,True
+357,1059,amazing cinematography,1348627235,True
+357,1059,leonardo dicaprio,1348627233,True
+357,1059,shakespeare,1348627264,True
+357,1059,updated classics,1348627243,True
+357,2762,atmospheric,1348626902,True
+357,2762,bruce willis,1348626919,True
+357,2762,ghosts,1348626904,True
+357,2762,imdb top 250,1348626908,True
+357,2762,mindfuck,1348626910,True
+357,2762,stylized,1348626915,True
+357,2762,twist ending,1348626913,True
+357,4370,android(s)/cyborg(s),1348628642,True
+357,4370,artificial intelligence,1348628638,True
+357,4370,bittersweet,1348628628,True
+357,4370,steven spielberg,1348628635,True
+357,5464,cinematography,1348627174,True
+357,5464,tom hanks,1348627179,True
+357,7078,bette davis,1348628505,True
+357,7078,oscar (best actress),1348628502,True
+357,7444,mark ruffalo,1348627960,True
+357,7451,clever,1348627907,True
+357,7451,high school,1348627902,True
+357,7451,lesbian subtext,1348627909,True
+357,48516,leonardo dicaprio,1348627149,True
+357,48516,suspense,1348627152,True
+357,48516,twist ending,1348627154,True
+357,48516,undercover cop,1348627156,True
+357,54997,christian bale,1348627195,True
+357,55290,casey affleck,1348627116,True
+357,55290,great performances,1348627127,True
+357,55290,twist,1348627131,True
+357,91500,ending,1348626941,True
+357,91529,anne hathaway,1348626758,True
+357,91529,christian bale,1348626755,True
+357,91529,christopher nolan,1348626760,True
+357,91529,comic book,1348626775,True
+357,91529,great ending,1348626779,True
+357,91529,morgan freeman,1348626766,True
+357,91529,political commentary,1348626786,True
+357,91529,superhero,1348626790,True
+419,98961,afghanistan,1362867327,True
+419,98961,american propaganda,1362867290,True
+419,98961,assassination,1362867308,True
+419,98961,military,1362867315,True
+419,98961,terrorism,1362867303,True
+424,32,time travel,1457901872,True
+424,47,mystery,1457842470,True
+424,47,twist ending,1457842458,True
+424,50,mindfuck,1457842328,True
+424,50,suspense,1457842315,True
+424,50,thriller,1457842332,True
+424,50,tricky,1457842340,True
+424,50,twist ending,1457842306,True
+424,147,addiction,1457901627,True
+424,147,heroin,1457901631,True
+424,147,leonardo dicaprio,1457901625,True
+424,147,mark wahlberg,1457901624,True
+424,175,controversial,1457901665,True
+424,175,new york city,1457901671,True
+424,175,nudity (full frontal),1457901668,True
+424,223,cynical,1457844066,True
+424,223,hilarious,1457844086,True
+424,223,independent film,1457844084,True
+424,223,quirky,1457844073,True
+424,223,witty,1457844080,True
+424,260,classic sci-fi,1457900772,True
+424,260,sci-fi,1457900766,True
+424,260,space adventure,1457900770,True
+424,260,star wars,1457900775,True
+424,288,brutality,1457846184,True
+424,288,controversial,1457846195,True
+424,288,dark comedy,1457846180,True
+424,288,psychedelic,1457846191,True
+424,288,satire,1457846198,True
+424,288,stylized,1457846189,True
+424,296,cult film,1457844546,True
+424,296,drugs,1457844550,True
+424,296,quentin tarantino,1457844541,True
+424,296,tarantino,1457844557,True
+424,364,soundtrack,1457845497,True
+424,527,thought-provoking,1457901041,True
+424,541,sci-fi,1457900918,True
+424,589,apocalypse,1457844854,True
+424,589,arnold schwarzenegger,1457844841,True
+424,589,nuclear war,1457844861,True
+424,589,sci-fi,1457844847,True
+424,589,suspense,1457844864,True
+424,589,time travel,1457844843,True
+424,608,based on a true story,1457900882,True
+424,608,dark comedy,1457900870,True
+424,608,kidnapping,1457900877,True
+424,608,steve buscemi,1457900865,True
+424,628,edward norton,1457843774,True
+424,628,psychology,1457843776,True
+424,628,suspense,1457843782,True
+424,628,thought-provoking,1457843780,True
+424,628,twist ending,1457843771,True
+424,1089,ensemble cast,1457844739,True
+424,1089,nonlinear,1457844742,True
+424,1089,quentin tarantino,1457844729,True
+424,1089,stylized,1457844737,True
+424,1120,freedom of expression,1457845558,True
+424,1136,british comedy,1457901498,True
+424,1136,monty python,1457901496,True
+424,1193,emotional,1457843688,True
+424,1193,jack nicholson,1457843684,True
+424,1198,adventure,1457901129,True
+424,1198,archaeology,1457901464,True
+424,1198,indiana jones,1457901132,True
+424,1198,steven spielberg,1457901466,True
+424,1198,treasure hunt,1457901471,True
+424,1200,action,1457901258,True
+424,1200,aliens,1457901252,True
+424,1200,horror,1457901265,True
+424,1200,sci-fi,1457901245,True
+424,1200,space,1457901261,True
+424,1200,space craft,1457901274,True
+424,1200,space travel,1457901269,True
+424,1200,suspense,1457901256,True
+424,1219,alfred hitchcock,1457902455,True
+424,1219,psychology,1457902459,True
+424,1219,suspenseful,1457902452,True
+424,1219,tense,1457902461,True
+424,1240,action,1457901308,True
+424,1240,artificial intelligence,1457901313,True
+424,1240,robots,1457901305,True
+424,1240,sci-fi,1457901302,True
+424,1240,special effects,1457901322,True
+424,1240,tense,1457901319,True
+424,1240,time travel,1457901300,True
+424,1258,atmospheric,1457843344,True
+424,1258,disturbing,1457843347,True
+424,1258,horror,1457843352,True
+424,1258,jack nicholson,1457843340,True
+424,1258,masterpiece,1457843354,True
+424,1258,psychological,1457843342,True
+424,1258,stanley kubrick,1457843338,True
+424,1258,suspense,1457843361,True
+424,1343,horror,1457846257,True
+424,1343,juliette lewis,1457846244,True
+424,1343,martin scorsese,1457846252,True
+424,1343,robert de niro,1457846254,True
+424,1625,mindfuck,1457845252,True
+424,1625,mystery,1457845249,True
+424,1625,plot twist,1457845255,True
+424,1625,psychological,1457845247,True
+424,1625,suspense,1457845258,True
+424,1625,twist ending,1457845244,True
+424,1704,inspirational,1457844971,True
+424,1921,hallucinatory,1457902516,True
+424,1921,mental illness,1457902477,True
+424,1921,mindfuck,1457902518,True
+424,1921,paranoid,1457902521,True
+424,1923,ben stiller,1457846503,True
+424,1923,crude humor,1457846506,True
+424,1923,goofy,1457846511,True
+424,2160,atmospheric,1457843300,True
+424,2160,creepy,1457843317,True
+424,2160,paranoia,1457843298,True
+424,2160,scary,1457843295,True
+424,2160,suspense,1457843308,True
+424,2296,snl,1457846704,True
+424,2329,thought-provoking,1457843729,True
+424,2505,nicolas cage,1457902180,True
+424,2571,martial arts,1457842912,True
+424,2571,sci-fi,1457842899,True
+424,2700,adult humor,1457844390,True
+424,2700,controversial,1457844399,True
+424,2700,crude humor,1457844397,True
+424,2700,free speech,1457844402,True
+424,2700,parody,1457844393,True
+424,2700,satire,1457844392,True
+424,2700,south park,1457844407,True
+424,2700,trey parker,1457844412,True
+424,2959,dark comedy,1457842797,True
+424,2959,psychology,1457842802,True
+424,2959,thought-provoking,1457842786,True
+424,2959,twist ending,1457842777,True
+424,3176,based on a book,1457845042,True
+424,3176,creepy,1457845033,True
+424,3176,disturbing,1457845029,True
+424,3176,jude law,1457845026,True
+424,3176,murder,1457845038,True
+424,3176,obsession,1457845036,True
+424,3176,psychology,1457845023,True
+424,3176,secrets,1457845045,True
+424,3176,serial killer,1457845031,True
+424,3176,suspense,1457845041,True
+424,3186,asylum,1457846005,True
+424,3186,based on a true story,1457846002,True
+424,3186,brittany murphy,1457846009,True
+424,3186,mental hospital,1457846012,True
+424,3186,psychology,1457845994,True
+424,3186,winona ryder,1457845998,True
+424,3499,claustrophobic,1457846281,True
+424,3499,horror,1457846287,True
+424,3499,scary,1457846295,True
+424,3499,stephen king,1457846291,True
+424,3499,suspenseful,1457846279,True
+424,3499,tense,1457846283,True
+424,3499,thriller,1457846285,True
+424,3527,aliens,1457901283,True
+424,3527,sci-fi,1457901285,True
+424,3527,scifi cult,1457901288,True
+424,3911,satire,1457844176,True
+424,3948,comedy,1457846488,True
+424,3948,robert de niro,1457846484,True
+424,4226,mystery,1457842983,True
+424,4226,psychological,1457842979,True
+424,4226,twist ending,1457842977,True
+424,4262,al pacino,1457900965,True
+424,4816,ben stiller,1457846960,True
+424,4816,comedy,1457846970,True
+424,4816,david bowie,1457846952,True
+424,4816,goofy,1457846949,True
+424,4816,mindless one liners,1457846956,True
+424,4816,will ferrell,1457846959,True
+424,4878,jake gyllenhaal,1457901910,True
+424,4993,fantasy,1457901156,True
+424,4993,high fantasy,1457901162,True
+424,4993,magic,1457901158,True
+424,4993,mythology,1457901174,True
+424,4993,tolkien,1457901165,True
+424,4993,wizards,1457901168,True
+424,5291,black and white,1457845331,True
+424,5291,samurai,1457845338,True
+424,6016,multiple storylines,1457900999,True
+424,6016,true story,1457901005,True
+424,6188,comedy,1457846098,True
+424,6188,will ferrell,1457846100,True
+424,6290,rob zombie,1457902367,True
+424,7361,jim carrey,1457901740,True
+424,8641,comedy,1457846537,True
+424,8641,will ferrell,1457846533,True
+424,8950,christian bale,1457842841,True
+424,8950,creepy,1457842847,True
+424,8950,powerful ending,1457842857,True
+424,8950,psychology,1457842844,True
+424,8950,schizophrenia,1457842854,True
+424,8950,twist ending,1457842837,True
+424,27020,drugs,1457901575,True
+424,27020,lesbian,1457901570,True
+424,30825,ben stiller,1457846573,True
+424,30825,robert de niro,1457846569,True
+424,34323,rob zombie,1457902355,True
+424,40278,jake gyllenhaal,1457846443,True
+424,40278,modern war,1457846449,True
+424,48516,atmospheric,1457843188,True
+424,48516,jack nicholson,1457843173,True
+424,48516,leonardo dicaprio,1457843178,True
+424,48516,martin scorsese,1457843176,True
+424,48516,suspense,1457843184,True
+424,53127,based on a play,1457923334,True
+424,53127,conspiracy theory,1457923313,True
+424,53127,creepy,1457923337,True
+424,53127,insanity,1457923284,True
+424,53127,paranoia,1457923318,True
+424,53127,ptsd,1457923256,True
+424,60756,funny,1457846127,True
+424,60756,will ferrell,1457846129,True
+424,66097,claymation,1457844468,True
+424,66097,creepy,1457844484,True
+424,66097,dark,1457844475,True
+424,66097,dark fairy tale,1457844498,True
+424,66097,surreal,1457844481,True
+424,66097,tim burton,1457844494,True
+424,68157,black comedy,1457844667,True
+424,68157,brad pitt,1457844663,True
+424,68157,christoph waltz,1457844660,True
+424,68157,quentin tarantino,1457844652,True
+424,68157,satire,1457844670,True
+424,74458,insanity,1457843102,True
+424,74458,leonardo dicaprio,1457843110,True
+424,74458,martin scorsese,1457843107,True
+424,74458,plot twist,1457843104,True
+424,74458,psychological,1457843098,True
+424,74458,psychological thriller,1457843113,True
+424,74458,thought-provoking,1457843122,True
+424,79132,action,1457844927,True
+424,79132,alternate reality,1457844911,True
+424,79132,leonardo dicaprio,1457844916,True
+424,79132,sci-fi,1457844903,True
+424,79132,thought-provoking,1457844920,True
+424,79132,visually appealing,1457844914,True
+424,81562,stranded,1457901404,True
+424,81591,alter ego,1457845684,True
+424,81591,atmospheric,1457845658,True
+424,81591,creepy,1457845668,True
+424,81591,horror,1457845670,True
+424,81591,obsession,1457845677,True
+424,81591,surreal,1457845661,True
+424,102903,illusions,1457845623,True
+424,102903,overcomplicated,1457845593,True
+424,102903,predictable,1457845596,True
+424,102903,stupid ending,1457845587,True
+424,104879,absorbing,1457846360,True
+424,104879,acting,1457846358,True
+424,104879,atmospheric,1457846366,True
+424,104879,hugh jackman,1457846364,True
+424,104879,jake gyllenhaal,1457846355,True
+424,104879,morality,1457846368,True
+424,104879,mystery,1457846378,True
+424,104879,thriller,1457846362,True
+424,106100,jared leto,1457845924,True
+424,106100,social commentary,1457845921,True
+424,106100,uplifting,1457845933,True
+424,106489,fantasy,1457901210,True
+424,106489,tolkien,1457901214,True
+424,106489,too long,1457901201,True
+424,109487,christopher nolan,1457901805,True
+424,109487,sci-fi,1457901808,True
+424,109487,time-travel,1457901811,True
+424,112515,atmospheric,1457843258,True
+424,112515,dark,1457843256,True
+424,112515,metaphorical,1457843228,True
+424,112515,psychological,1457843261,True
+424,112556,annoying,1457845088,True
+424,112556,stupid ending,1457845155,True
+435,750,dark comedy,1366676044,True
+435,2959,dark comedy,1366676088,True
+435,58559,psychology,1366676040,True
+435,58559,superhero,1366676054,True
+439,5952,myth,1436944038,True
+439,98809,action,1436944128,True
+439,98809,myth,1436944141,True
+462,152711,cambodia,1478489688,False
+462,152711,crime,1478489709,False
+462,152711,human rights,1478489696,False
+462,152711,murder,1478489701,False
+462,152711,procedural,1478489713,False
+474,1,pixar,1137206825,True
+474,2,game,1137375552,True
+474,5,pregnancy,1137373903,True
+474,5,remake,1137373903,True
+474,7,remake,1137375642,True
+474,11,politics,1137374904,True
+474,11,president,1137374904,True
+474,14,politics,1137375623,True
+474,14,president,1137375623,True
+474,16,mafia,1137181640,True
+474,17,jane austen,1137181153,True
+474,21,hollywood,1137206178,True
+474,22,serial killer,1137375496,True
+474,25,alcoholism,1138137555,True
+474,26,shakespeare,1138137603,True
+474,28,in netflix queue,1137201942,True
+474,28,jane austen,1137180037,True
+474,29,kidnapping,1138137473,True
+474,31,high school,1137375502,True
+474,31,teacher,1137375502,True
+474,32,time travel,1137206826,True
+474,34,animal movie,1137180956,True
+474,34,pigs,1137205237,True
+474,36,death penalty,1137202363,True
+474,36,nun,1137191227,True
+474,38,twins,1137373760,True
+474,39,emma,1138137492,True
+474,39,jane austen,1138137492,True
+474,40,in netflix queue,1137202107,True
+474,40,south africa,1137202107,True
+474,41,shakespeare,1138137646,True
+474,43,england,1138137640,True
+474,45,journalism,1137206826,True
+474,46,wedding,1137375539,True
+474,47,serial killer,1137206452,True
+474,50,heist,1137206826,True
+474,52,adoption,1137206315,True
+474,52,prostitution,1137206371,True
+474,58,writing,1138137613,True
+474,62,music,1137374957,True
+474,92,jekyll and hyde,1138137574,True
+474,96,theater,1138137537,True
+474,101,crime,1138137460,True
+474,104,golf,1137374014,True
+474,107,muppets,1137375573,True
+474,110,scotland,1137180974,True
+474,111,assassination,1137206513,True
+474,116,holocaust,1138040398,True
+474,122,dating,1137373679,True
+474,140,journalism,1137375031,True
+474,150,moon,1137205234,True
+474,150,nasa,1137180977,True
+474,150,space,1137205233,True
+474,153,superhero,1137375453,True
+474,160,michael crichton,1137373726,True
+474,161,submarine,1138137497,True
+474,162,in netflix queue,1137202038,True
+474,185,computers,1137375604,True
+474,199,made me cry,1137203124,True
+474,215,generation x,1138040410,True
+474,216,school,1137373675,True
+474,222,ireland,1137181644,True
+474,223,generation x,1138137480,True
+474,224,mental illness,1138137516,True
+474,224,psychology,1138137516,True
+474,230,stephen king,1138137506,True
+474,232,in netflix queue,1137201027,True
+474,235,movie business,1137181651,True
+474,237,basketball,1138137528,True
+474,237,france,1138137528,True
+474,237,infertility,1138137528,True
+474,246,basketball,1137784780,True
+474,247,australia,1137181666,True
+474,249,beethoven,1137181672,True
+474,252,einstein,1137374021,True
+474,257,court,1137375555,True
+474,260,darth vader,1137206494,True
+474,260,luke skywalker,1137206496,True
+474,260,space opera,1137206504,True
+474,261,louisa may alcott,1137181688,True
+474,262,england,1137206203,True
+474,262,girl power,1137206203,True
+474,262,india,1137206203,True
+474,272,england,1138137566,True
+474,272,mental illness,1138137566,True
+474,277,christmas,1137374027,True
+474,279,in netflix queue,1137202159,True
+474,280,prison,1137375585,True
+474,282,disability,1137375594,True
+474,282,twins,1137375594,True
+474,290,in netflix queue,1137201907,True
+474,293,hit men,1138137619,True
+474,296,hit men,1137205001,True
+474,300,tv,1137206376,True
+474,307,death,1137203087,True
+474,308,marriage,1137206827,True
+474,316,time travel,1138137673,True
+474,317,christmas,1137374047,True
+474,318,prison,1137205060,True
+474,318,stephen king,1137181171,True
+474,318,wrongful imprisonment,1137205064,True
+474,326,in netflix queue,1137201797,True
+474,329,enterprise,1137206491,True
+474,337,mental illness,1137206828,True
+474,338,serial killer,1137375662,True
+474,339,coma,1138137781,True
+474,342,australia,1138137593,True
+474,342,weddings,1138137593,True
+474,345,cross dressing,1138040381,True
+474,345,men in drag,1138040381,True
+474,345,remade,1138040381,True
+474,349,tom clancy,1137180961,True
+474,350,john grisham,1137375482,True
+474,351,interracial romance,1137374008,True
+474,356,shrimp,1137375519,True
+474,356,vietnam,1137375519,True
+474,357,wedding,1137375527,True
+474,361,gambling,1138137551,True
+474,363,holocaust,1137202123,True
+474,363,in netflix queue,1137202123,True
+474,364,disney,1137180959,True
+474,371,journalism,1137375629,True
+474,377,bus,1137206476,True
+474,380,spies,1137206826,True
+474,381,alcoholism,1137375043,True
+474,412,edith wharton,1137181633,True
+474,421,horses,1138040415,True
+474,425,mental illness,1138040434,True
+474,425,oscar (best actress),1138040434,True
+474,440,president,1137191329,True
+474,454,john grisham,1137181658,True
+474,457,based on a tv show,1137784717,True
+474,471,hula hoop,1137375547,True
+474,474,assassination,1138137543,True
+474,475,ireland,1137181677,True
+474,477,biopic,1138137776,True
+474,480,dinosaur,1137202921,True
+474,488,japan,1137375570,True
+474,488,sexuality,1137375570,True
+474,497,shakespeare,1137181143,True
+474,500,cross dressing,1137374959,True
+474,500,divorce,1137374961,True
+474,500,men in drag,1137374967,True
+474,508,aids,1137375634,True
+474,513,radio,1138137637,True
+474,513,show business,1138137637,True
+474,515,butler,1137202599,True
+474,515,housekeeper,1137202599,True
+474,516,military,1137374250,True
+474,522,australia,1138137660,True
+474,522,racism,1138137660,True
+474,522,violence,1138137660,True
+474,524,football,1137375002,True
+474,527,holocaust,1137180970,True
+474,529,chess,1137181705,True
+474,531,in netflix queue,1137201896,True
+474,534,c.s. lewis,1137181163,True
+474,535,large cast,1137206471,True
+474,538,race,1138137665,True
+474,539,empire state building,1137203041,True
+474,541,robots,1137375464,True
+474,543,beat poetry,1137203057,True
+474,551,christmas,1137375615,True
+474,551,halloween,1137375615,True
+474,556,politics,1137375666,True
+474,562,adolescence,1137206827,True
+474,586,christmas,1137374182,True
+474,587,overrated,1137180951,True
+474,588,disney,1137180971,True
+474,589,robots,1137206517,True
+474,590,american indians,1137180976,True
+474,590,native americans,1137180976,True
+474,592,superhero,1137206164,True
+474,593,hannibal lector,1137180982,True
+474,594,disney,1137375648,True
+474,595,disney,1137180963,True
+474,596,disney,1137374224,True
+474,597,prostitution,1137206324,True
+474,608,coen brothers,1137180968,True
+474,616,disney,1138040401,True
+474,628,priest,1137375884,True
+474,638,babies,1137375798,True
+474,647,gulf war,1137375718,True
+474,648,based on a tv show,1138137584,True
+474,668,india,1138137607,True
+474,670,india,1137181320,True
+474,671,spoof,1138137597,True
+474,673,bugs bunny,1137373978,True
+474,708,veterinarian,1137203107,True
+474,720,aardman,1137206828,True
+474,728,in netflix queue,1137202096,True
+474,733,alcatraz,1137206418,True
+474,736,disaster,1137180960,True
+474,745,aardman,1137206827,True
+474,748,aliens,1138137820,True
+474,750,atomic bomb,1137202888,True
+474,778,drug abuse,1137191490,True
+474,780,aliens,1137206181,True
+474,800,in netflix queue,1137201974,True
+474,805,john grisham,1137375969,True
+474,818,based on a tv show,1137375996,True
+474,830,adultery,1137374123,True
+474,832,kidnapping,1137374242,True
+474,838,jane austen,1137375748,True
+474,852,golf,1137374262,True
+474,858,mafia,1137180955,True
+474,892,shakespeare,1137375988,True
+474,898,divorce,1137206322,True
+474,899,movie business,1137181713,True
+474,900,france,1138137809,True
+474,902,capote,1138137849,True
+474,903,falling,1137205255,True
+474,904,voyeurism,1137206380,True
+474,905,screwball,1137202499,True
+474,906,brooch,1137191231,True
+474,907,divorce,1137375780,True
+474,908,mount rushmore,1138137968,True
+474,909,adultery,1137206162,True
+474,910,men in drag,1137191481,True
+474,911,heist,1138306780,True
+474,912,start of a beautiful friendship,1137202319,True
+474,913,statue,1137206229,True
+474,914,george bernard shaw,1137202973,True
+474,915,rich guy - poor girl,1137206449,True
+474,916,italy,1137206429,True
+474,916,royalty,1137206429,True
+474,918,1900s,1138137949,True
+474,919,dorothy,1137205270,True
+474,919,toto,1137205270,True
+474,920,civil war,1137374145,True
+474,921,television,1137375857,True
+474,922,movies,1137207406,True
+474,923,rosebud,1137202868,True
+474,924,hal,1137368035,True
+474,924,space,1137368035,True
+474,926,hollywood,1137202821,True
+474,927,divorce,1137368140,True
+474,928,mrs. dewinter,1137202590,True
+474,929,europe,1140441887,True
+474,929,journalism,1140441887,True
+474,929,war,1140441887,True
+474,930,assassination,1137207035,True
+474,931,amnesia,1138137999,True
+474,934,wedding,1137375767,True
+474,936,cold war,1137521228,True
+474,936,russia,1137521228,True
+474,938,prostitution,1137374937,True
+474,940,swashbuckler,1138137798,True
+474,941,swashbuckler,1138137943,True
+474,943,ghosts,1138306878,True
+474,944,shangri-la,1137207008,True
+474,945,astaire and rogers,1137181301,True
+474,947,butler,1137521096,True
+474,947,homeless,1137521096,True
+474,947,screwball,1137521103,True
+474,948,oil,1137206938,True
+474,950,nick and nora charles,1137200994,True
+474,951,screwball,1137202906,True
+474,952,race,1137375685,True
+474,953,christmas,1138137927,True
+474,954,politics,1137202956,True
+474,955,leopard,1137368052,True
+474,955,screwball,1137368052,True
+474,956,adoption,1137207058,True
+474,965,fugitive,1137206861,True
+474,968,zombies,1137181787,True
+474,969,missionary,1137202249,True
+474,970,crime,1138306770,True
+474,971,tennessee williams,1138137870,True
+474,973,journalism,1138306956,True
+474,976,hemingway,1137375762,True
+474,986,animal movie,1137181755,True
+474,991,ireland,1137375821,True
+474,994,food,1138137832,True
+474,1006,death penalty,1138137880,True
+474,1006,john grisham,1138137880,True
+474,1010,disney,1137375809,True
+474,1010,race,1137375809,True
+474,1013,twins,1137375864,True
+474,1022,disney,1137181749,True
+474,1025,disney,1137375959,True
+474,1025,king arthur,1137375959,True
+474,1028,disney,1137375815,True
+474,1028,nanny,1137375815,True
+474,1029,disney,1137375741,True
+474,1030,disney,1137374219,True
+474,1032,disney,1137374073,True
+474,1033,disney,1137202900,True
+474,1035,rogers and hammerstein,1137181179,True
+474,1041,in netflix queue,1137201463,True
+474,1042,music,1137203070,True
+474,1059,shakespeare,1137181313,True
+474,1066,astaire and rogers,1137181830,True
+474,1068,anti-semitism,1138306851,True
+474,1076,governess,1137521394,True
+474,1079,fish,1137202895,True
+474,1080,bible,1137375841,True
+474,1080,parody,1137375841,True
+474,1080,religion,1137375841,True
+474,1081,cross dressing,1138138013,True
+474,1082,politics,1138137861,True
+474,1084,1920s,1138137844,True
+474,1084,gangsters,1138137844,True
+474,1088,dance,1138306856,True
+474,1088,music,1138306856,True
+474,1089,heist,1137207100,True
+474,1089,violence,1137207100,True
+474,1090,vietnam,1138137990,True
+474,1093,1960s,1137375736,True
+474,1093,jim morrison,1137375736,True
+474,1093,music,1137375736,True
+474,1096,holocaust,1137375015,True
+474,1097,aliens,1137521204,True
+474,1101,navy,1138138004,True
+474,1103,1950s,1137207088,True
+474,1103,adolescence,1137207088,True
+474,1104,tennessee williams,1137207146,True
+474,1124,aging,1137207041,True
+474,1125,clousseau,1137375898,True
+474,1135,military,1137374233,True
+474,1136,england,1137202949,True
+474,1136,king arthur,1137202949,True
+474,1147,boxing,1137201093,True
+474,1147,in netflix queue,1137201093,True
+474,1148,aardman,1137368133,True
+474,1171,politics,1137181738,True
+474,1177,italy,1137191228,True
+474,1178,court,1137521169,True
+474,1178,military,1137521169,True
+474,1179,crime,1138306883,True
+474,1183,adultery,1137374103,True
+474,1185,in netflix queue,1137201055,True
+474,1187,disability,1137207053,True
+474,1188,australia,1137202649,True
+474,1188,dance,1137202649,True
+474,1189,in netflix queue,1137201133,True
+474,1189,police,1137201133,True
+474,1193,mental illness,1138137985,True
+474,1196,i am your father,1137202639,True
+474,1196,space,1137205077,True
+474,1196,space opera,1137205075,True
+474,1197,inigo montoya,1137202999,True
+474,1197,six-fingered man,1137202999,True
+474,1198,archaeology,1137784496,True
+474,1198,ark of the covenant,1137207066,True
+474,1198,indiana jones,1137207064,True
+474,1200,space,1138137801,True
+474,1201,spaghetti western,1138137912,True
+474,1203,court,1137206845,True
+474,1204,middle east,1137206997,True
+474,1206,brainwashing,1138137889,True
+474,1207,harper lee,1137191542,True
+474,1207,racism,1137191542,True
+474,1208,vietnam,1138137816,True
+474,1209,spaghetti western,1138137976,True
+474,1210,darth vader,1137207127,True
+474,1210,luke skywalker,1137207127,True
+474,1210,space opera,1137207127,True
+474,1212,ferris wheel,1137201067,True
+474,1212,venice,1143683500,True
+474,1212,zither,1143683500,True
+474,1213,mafia,1138137920,True
+474,1214,aliens,1137766234,True
+474,1217,samurai,1137207077,True
+474,1219,norman bates,1137203028,True
+474,1220,saturday night live,1137375705,True
+474,1221,mafia,1137181066,True
+474,1222,vietnam,1137181761,True
+474,1223,moon,1137205261,True
+474,1224,shakespeare,1137181778,True
+474,1225,mozart,1137181247,True
+474,1225,salieri,1137181247,True
+474,1228,boxing,1137375891,True
+474,1230,new york,1137206872,True
+474,1231,nasa,1137181802,True
+474,1231,space,1137207104,True
+474,1233,submarine,1138137835,True
+474,1234,the entertainer,1137520998,True
+474,1235,may-december romance,1137206961,True
+474,1237,chess,1137375008,True
+474,1237,death,1137375008,True
+474,1240,robots,1137368088,True
+474,1242,civil war,1137181272,True
+474,1243,shakespeare sort of,1137181815,True
+474,1244,black and white,1138306904,True
+474,1245,mafia,1137375832,True
+474,1246,high school,1137191334,True
+474,1247,simon and garfunkel,1137181084,True
+474,1249,hit men,1138137899,True
+474,1250,pow,1137206891,True
+474,1252,incest,1137521080,True
+474,1253,aliens,1137206910,True
+474,1254,cold,1137203094,True
+474,1257,skiing,1137375698,True
+474,1258,stephen king,1137181824,True
+474,1259,stephen king,1137181838,True
+474,1260,serial killer,1137207017,True
+474,1262,pow,1137206951,True
+474,1263,vietnam,1137375724,True
+474,1266,revenge,1138031666,True
+474,1267,assassination,1137207027,True
+474,1267,brainwashing,1137207027,True
+474,1269,murder,1138137828,True
+474,1270,time travel,1137202832,True
+474,1272,world war ii,1137181795,True
+474,1276,prison,1137520930,True
+474,1277,in netflix queue,1137201859,True
+474,1278,spoof,1138031675,True
+474,1280,in netflix queue,1137201087,True
+474,1281,nazis,1137206944,True
+474,1282,disney,1137375752,True
+474,1283,gunfight,1138306895,True
+474,1284,hammett,1138306774,True
+474,1285,high school,1137368062,True
+474,1288,heavy metal,1137368105,True
+474,1288,mockumentary,1137368105,True
+474,1288,music,1137368105,True
+474,1291,archaeology,1137206982,True
+474,1291,holy grail,1137206982,True
+474,1292,television,1137206878,True
+474,1293,india,1137191587,True
+474,1296,e. m. forster,1137191679,True
+474,1299,cambodia,1138137933,True
+474,1299,vietnam,1138137933,True
+474,1301,shakespeare sort of,1138306870,True
+474,1301,space,1138306870,True
+474,1302,baseball,1138137903,True
+474,1303,india,1138031736,True
+474,1304,crime,1138137854,True
+474,1307,new york,1137202686,True
+474,1333,birds,1137202841,True
+474,1343,remake,1137181261,True
+474,1344,lawyer,1137202856,True
+474,1345,high school,1137784649,True
+474,1345,prom,1137784649,True
+474,1345,stephen king,1137784649,True
+474,1348,vampires,1137374972,True
+474,1350,demons,1137368289,True
+474,1353,personals ads,1137202938,True
+474,1354,religion,1137202850,True
+474,1356,borg,1137202633,True
+474,1358,ex-con,1137203050,True
+474,1361,in netflix queue,1137201059,True
+474,1363,religion,1137374986,True
+474,1366,arthur miller,1137191572,True
+474,1367,dogs,1137374063,True
+474,1367,remake,1137374063,True
+474,1372,klingons,1137203064,True
+474,1374,captain kirk,1138031870,True
+474,1376,whales,1137368320,True
+474,1377,superhero,1137374089,True
+474,1380,high school,1137368225,True
+474,1381,high school,1137374154,True
+474,1387,shark,1137202913,True
+474,1389,shark,1137373926,True
+474,1393,sports,1137205489,True
+474,1394,coen brothers,1137181415,True
+474,1396,spying,1138031853,True
+474,1398,hemingway,1137374949,True
+474,1407,slasher,1138031814,True
+474,1407,spoof,1138031814,True
+474,1408,hawkeye,1137368264,True
+474,1408,james fennimore cooper,1137368264,True
+474,1411,shakespeare,1137191597,True
+474,1413,conan,1137205643,True
+474,1416,andrew lloyd weber,1137374117,True
+474,1423,in netflix queue,1137202085,True
+474,1423,vietnam,1137202085,True
+474,1441,mental illness,1137375694,True
+474,1446,in netflix queue,1137201854,True
+474,1449,mockumentary,1137368329,True
+474,1466,mafia,1137191577,True
+474,1474,jungle,1137374191,True
+474,1485,lawyer,1137375802,True
+474,1496,tolstoy,1137191560,True
+474,1500,hit men,1137368241,True
+474,1500,reunion,1137368241,True
+474,1513,reunion,1137375929,True
+474,1537,ballroom dance,1137368308,True
+474,1542,in netflix queue,1137202048,True
+474,1544,dinosaurs,1137373781,True
+474,1545,death,1138031807,True
+474,1569,weddings,1138031775,True
+474,1573,transplants,1137205452,True
+474,1580,aliens,1137205519,True
+474,1586,military,1137374138,True
+474,1608,president,1137375681,True
+474,1610,tom clancy,1137191607,True
+474,1617,police,1137191242,True
+474,1625,twist ending,1138031717,True
+474,1635,1970s,1137191612,True
+474,1643,england,1137375849,True
+474,1643,queen victoria,1137375849,True
+474,1645,lawyers,1137374095,True
+474,1650,henry james,1138031883,True
+474,1653,future,1137205460,True
+474,1663,military,1137375949,True
+474,1672,in netflix queue,1137202154,True
+474,1674,amish,1137521041,True
+474,1680,alternate universe,1138031846,True
+474,1682,tv,1137205617,True
+474,1683,henry james,1137181445,True
+474,1711,savannah,1137374207,True
+474,1717,sequel,1138031833,True
+474,1717,slasher,1138031824,True
+474,1717,spoof,1138031824,True
+474,1719,canada,1139838573,True
+474,1719,death,1139838573,True
+474,1721,shipwreck,1138031879,True
+474,1732,coen brothers,1138306661,True
+474,1735,charles dickens,1137374163,True
+474,1748,amnesia,1138031699,True
+474,1777,1980s,1137205630,True
+474,1797,in netflix queue,1137201971,True
+474,1810,politics,1137374994,True
+474,1834,twist ending,1138031861,True
+474,1836,no dvd at netflix,1137179444,True
+474,1893,in netflix queue,1137201105,True
+474,1900,in netflix queue,1137201889,True
+474,1902,generation x,1138031706,True
+474,1909,conspiracy,1137205667,True
+474,1912,heist,1138031795,True
+474,1913,australia,1137191654,True
+474,1917,space,1137373862,True
+474,1921,mathematics,1138031797,True
+474,1931,ships,1138031771,True
+474,1938,alcoholism,1137766211,True
+474,1940,anti-semitism,1137368219,True
+474,1940,judaism,1137368219,True
+474,1942,huey long,1137201047,True
+474,1942,in netflix queue,1137201047,True
+474,1942,robert penn warren,1137201047,True
+474,1945,boxing,1137191644,True
+474,1945,coulda been a contender,1137191644,True
+474,1947,gangs,1137202674,True
+474,1950,racism,1137520942,True
+474,1951,dickens,1137191634,True
+474,1952,prostitution,1138031755,True
+474,1953,drugs,1137368199,True
+474,1953,police,1137368199,True
+474,1954,boxing,1137191671,True
+474,1954,sports,1137191671,True
+474,1955,divorce,1137181397,True
+474,1957,olympics,1137181069,True
+474,1957,sports,1137181069,True
+474,1959,adultery,1138031923,True
+474,1959,africa,1138031923,True
+474,1960,china,1137368246,True
+474,1961,autism,1137191663,True
+474,1962,rasicm,1137368186,True
+474,1975,jason,1137374129,True
+474,1976,jason,1137373611,True
+474,1977,jason,1137373908,True
+474,1978,jason,1137373605,True
+474,1979,jason,1137373625,True
+474,1983,halloween,1137374175,True
+474,1984,halloween,1137374180,True
+474,1994,ghosts,1138031804,True
+474,1995,ghosts,1137374228,True
+474,1996,ghosts,1137373825,True
+474,1997,demons,1137368191,True
+474,2006,california,1138031745,True
+474,2006,mexico,1138031745,True
+474,2011,time travel,1137374084,True
+474,2019,samurai,1137368312,True
+474,2020,adultery,1137368176,True
+474,2022,bible,1137202075,True
+474,2022,katzanzakis,1143683469,True
+474,2028,world war ii,1137180952,True
+474,2054,disney,1138032013,True
+474,2058,police,1138032116,True
+474,2059,twins,1137374214,True
+474,2064,general motors,1138032156,True
+474,2064,michigan,1138032156,True
+474,2065,in netflix queue,1137202057,True
+474,2066,memory,1138032133,True
+474,2070,music,1137191821,True
+474,2071,aids,1137200442,True
+474,2071,in netflix queue,1137200442,True
+474,2076,sexuality,1137418851,True
+474,2076,suburbia,1137418851,True
+474,2078,disney,1138032023,True
+474,2080,disney,1138032086,True
+474,2085,disney,1137191781,True
+474,2097,carnival,1138559451,True
+474,2097,ray bradbury,1138559451,True
+474,2100,mermaid,1137191808,True
+474,2108,weather forecaster,1138032081,True
+474,2114,s.e. hinton,1137191789,True
+474,2115,archaeology,1137784519,True
+474,2116,tolkein,1137374427,True
+474,2118,stephen king,1137191728,True
+474,2121,stephen king,1137374355,True
+474,2122,stephen king,1137373696,True
+474,2139,mice,1137521184,True
+474,2145,1980s,1138032148,True
+474,2145,high school,1138032148,True
+474,2160,demons,1138032159,True
+474,2167,vampires,1137374320,True
+474,2171,aquarium,1137202573,True
+474,2171,boston,1137202573,True
+474,2171,personals ads,1137202573,True
+474,2186,murder,1137205604,True
+474,2187,theater,1140467428,True
+474,2194,capone,1138032218,True
+474,2194,gangsters,1138032218,True
+474,2202,survival,1137205513,True
+474,2203,small towns,1138032173,True
+474,2206,paranoia,1137205610,True
+474,2208,train,1137271242,True
+474,2243,journalism,1137205380,True
+474,2247,mafia,1137374432,True
+474,2248,in your eyes,1137202613,True
+474,2248,lloyd dobbler,1137202613,True
+474,2249,mafia,1137374445,True
+474,2268,court,1137191761,True
+474,2268,military,1137191761,True
+474,2291,freaks,1137205437,True
+474,2295,screwball,1137202461,True
+474,2300,broadway,1137205562,True
+474,2302,court,1137374439,True
+474,2310,adolescence,1138032095,True
+474,2312,death penalty,1137374919,True
+474,2313,freaks,1137205442,True
+474,2324,holocaust,1137181119,True
+474,2329,racism,1138031951,True
+474,2334,terrorism,1138032178,True
+474,2335,football,1137374560,True
+474,2336,england,1137191737,True
+474,2351,in netflix queue,1137202131,True
+474,2355,pixar,1137191711,True
+474,2357,south america,1137205389,True
+474,2360,in netflix queue,1137201464,True
+474,2390,in netflix queue,1137202019,True
+474,2391,heist,1138032185,True
+474,2394,bible,1137191285,True
+474,2394,moses,1137202582,True
+474,2396,england,1137191800,True
+474,2410,boxing,1137374485,True
+474,2411,boxing,1137373840,True
+474,2412,boxing,1137373964,True
+474,2420,martial arts,1138032051,True
+474,2421,martial arts,1137374406,True
+474,2422,martial arts,1137374411,True
+474,2423,christmas,1137373883,True
+474,2424,e-mail,1137202717,True
+474,2424,remake,1137202717,True
+474,2431,doctors,1137373812,True
+474,2442,in netflix queue,1137201903,True
+474,2463,kidnapping,1137374497,True
+474,2467,religion,1140703344,True
+474,2470,australia,1137374348,True
+474,2471,australia,1137373731,True
+474,2491,food,1137374514,True
+474,2494,holocaust,1137179426,True
+474,2494,hungary,1137179426,True
+474,2502,stapler,1138032123,True
+474,2502,workplace,1138032129,True
+474,2506,disability,1137374460,True
+474,2517,stephen king,1137373705,True
+474,2529,twist ending,1138032140,True
+474,2550,ghosts,1138032008,True
+474,2553,evil children,1138038893,True
+474,2554,evil children,1138038892,True
+474,2565,siam,1137191238,True
+474,2571,alternate universe,1137204991,True
+474,2572,shakespeare sort of,1137374893,True
+474,2579,black and white,1138032056,True
+474,2581,high school,1138032122,True
+474,2583,southern us,1138031988,True
+474,2598,golfing,1137374470,True
+474,2600,virtual reality,1138031996,True
+474,2612,motherhood,1138032112,True
+474,2628,prequel,1138032197,True
+474,2628,the force,1138032197,True
+474,2640,superhero,1138032200,True
+474,2641,superhero,1138032201,True
+474,2642,superhero,1137373986,True
+474,2648,in netflix queue,1137200966,True
+474,2660,aliens,1137521194,True
+474,2664,1950s,1138032017,True
+474,2677,in netflix queue,1137202023,True
+474,2692,alternate endings,1138032166,True
+474,2693,star trek,1138032207,True
+474,2699,spiders,1137373650,True
+474,2710,claims to be true,1138031976,True
+474,2710,video,1138031976,True
+474,2712,sexuality,1138032003,True
+474,2716,ghosts,1137205464,True
+474,2717,ghosts,1137373633,True
+474,2719,remake,1137373916,True
+474,2723,superhero,1137205533,True
+474,2726,heist,1137205507,True
+474,2728,crucifixion,1137520905,True
+474,2728,rome,1137520896,True
+474,2728,slavery,1137520896,True
+474,2745,missionary,1137202541,True
+474,2745,priest,1137191266,True
+474,2750,nostalgia,1137443255,True
+474,2750,radio,1137443255,True
+474,2761,robots,1138032019,True
+474,2762,ghosts,1137205068,True
+474,2762,i see dead people,1137202627,True
+474,2787,stephen king,1137374342,True
+474,2791,aviation,1138031941,True
+474,2791,spoof,1138031941,True
+474,2797,children,1138032265,True
+474,2801,gambling,1137205541,True
+474,2803,lawyers,1137374982,True
+474,2804,christmas,1137191720,True
+474,2827,aliens,1137374307,True
+474,2863,beatles,1138032352,True
+474,2871,river,1138032293,True
+474,2872,england,1137191745,True
+474,2872,king arthur,1137191745,True
+474,2905,in netflix queue,1137201967,True
+474,2915,prostitution,1137374478,True
+474,2918,high school,1137191753,True
+474,2919,academy award (best supporting actress),1137367916,True
+474,2919,indonesia,1137367916,True
+474,2919,journalism,1137367916,True
+474,2927,adultery,1138032272,True
+474,2935,gambling,1138032373,True
+474,2937,screwball,1137205550,True
+474,2939,in netflix queue,1137202140,True
+474,2940,nightclub,1138032341,True
+474,2941,island,1138032457,True
+474,2943,vietnam,1138804253,True
+474,2952,gambling,1137191914,True
+474,2959,violence,1137205034,True
+474,2966,brothers,1138032507,True
+474,2966,lawn mower,1138032507,True
+474,2967,evil children,1138038912,True
+474,2968,time travel,1138032520,True
+474,2987,live action/animation,1138032544,True
+474,3000,anime,1138032418,True
+474,3006,tobacco,1138032361,True
+474,3006,true story,1138032361,True
+474,3007,in netflix queue,1137201930,True
+474,3011,dance marathon,1137191967,True
+474,3028,shakespeare,1137374544,True
+474,3030,samurai,1138032553,True
+474,3039,class,1138032532,True
+474,3040,camp,1137373789,True
+474,3044,memory,1137202357,True
+474,3044,music,1137202357,True
+474,3052,religion,1137191859,True
+474,3060,in netflix queue,1137201892,True
+474,3071,high school,1137375023,True
+474,3072,new york,1137191274,True
+474,3077,in netflix queue,1137201542,True
+474,3077,up series,1137201543,True
+474,3081,ichabod crane,1137374535,True
+474,3087,christmas,1137271226,True
+474,3087,new york,1137271222,True
+474,3095,depression,1137205475,True
+474,3095,dust bowl,1137205475,True
+474,3097,remade,1138032435,True
+474,3098,baseball,1137201875,True
+474,3098,sports,1137201875,True
+474,3101,adultery,1138032312,True
+474,3108,homeless,1137374925,True
+474,3111,racism,1138032385,True
+474,3114,pixar,1138032529,True
+474,3115,men in drag,1137191883,True
+474,3125,graham greene,1137191874,True
+474,3135,fatherhood,1138032346,True
+474,3147,stephen king,1137191901,True
+474,3152,black-and-white,1137521245,True
+474,3160,l.a.,1137202527,True
+474,3174,andy kaufman,1137191943,True
+474,3175,spoof,1138032315,True
+474,3176,europe,1137202659,True
+474,3176,murder,1137202659,True
+474,3178,boxing,1137374389,True
+474,3181,shakespeare,1137179352,True
+474,3192,in netflix queue,1137201464,True
+474,3210,high school,1137374381,True
+474,3211,a dingo ate my baby,1137191854,True
+474,3211,australia,1137191854,True
+474,3247,nuns,1137374526,True
+474,3250,in netflix queue,1137202163,True
+474,3258,plastic surgery,1137375095,True
+474,3259,ireland,1137375116,True
+474,3260,e.m. forster,1137181368,True
+474,3263,basketball,1137374566,True
+474,3270,figure skating,1137375084,True
+474,3273,slasher,1138032428,True
+474,3273,spoof,1138032428,True
+474,3281,sexuality,1137374330,True
+474,3306,big top,1137205399,True
+474,3306,circus,1137205399,True
+474,3307,blind,1137205412,True
+474,3310,orphans,1138032366,True
+474,3317,writing,1138032548,True
+474,3330,adolescence,1138032469,True
+474,3330,sexuality,1138032498,True
+474,3338,in netflix queue,1137201680,True
+474,3341,remade,1138032286,True
+474,3360,basketball,1137784798,True
+474,3384,subway,1138032512,True
+474,3385,peace corp,1137374553,True
+474,3386,politics,1137191934,True
+474,3386,president,1137191934,True
+474,3408,scandal,1138032304,True
+474,3408,true story,1138032304,True
+474,3420,lawyers,1137375055,True
+474,3421,college,1137374581,True
+474,3421,toga,1137374587,True
+474,3424,racism,1137191865,True
+474,3429,aardman,1140626569,True
+474,3435,insurance,1137520877,True
+474,3447,pearl s buck,1137191895,True
+474,3451,hepburn and tracy,1137181361,True
+474,3451,interracial marriage,1137205479,True
+474,3451,prejudice,1137205481,True
+474,3451,racism,1137205477,True
+474,3456,in netflix queue,1137201463,True
+474,3461,island,1138032377,True
+474,3462,factory,1137205526,True
+474,3468,pool,1137521005,True
+474,3469,court,1137375171,True
+474,3469,evolution,1137375171,True
+474,3469,religion,1137375171,True
+474,3475,class,1138032413,True
+474,3481,nick hornby,1137181093,True
+474,3489,peter pan,1137191920,True
+474,3498,in netflix queue,1137201900,True
+474,3502,death,1137375216,True
+474,3504,journalism,1137191950,True
+474,3507,in netflix queue,1137200453,True
+474,3512,transplants,1137205572,True
+474,3515,alternate endings,1138032711,True
+474,3526,families,1138032724,True
+474,3528,psychiatrist,1137374751,True
+474,3536,priest,1137181376,True
+474,3536,rabbi,1137181376,True
+474,3546,show business,1138032886,True
+474,3548,1920s,1137205331,True
+474,3549,gambling,1137191235,True
+474,3552,golf,1137374630,True
+474,3556,1970s,1138032871,True
+474,3556,suicide,1138032871,True
+474,3559,in netflix queue,1137202015,True
+474,3566,business,1137205342,True
+474,3566,religion,1137205342,True
+474,3608,pee wee herman,1138032732,True
+474,3629,mining,1138032660,True
+474,3675,christmas,1137205636,True
+474,3676,in netflix queue,1137202167,True
+474,3683,coen brothers,1137521124,True
+474,3712,television,1137375317,True
+474,3723,shakespeare,1137191908,True
+474,3724,vietnam,1137201954,True
+474,3730,spying,1138032598,True
+474,3735,police,1138032794,True
+474,3793,superhero,1137205670,True
+474,3801,court,1137191841,True
+474,3811,court,1138032584,True
+474,3816,missing children,1138032720,True
+474,3844,diabetes,1137375348,True
+474,3849,disability,1138032820,True
+474,3859,in netflix queue,1137201554,True
+474,3859,televangelist,1137201554,True
+474,3877,superhero,1137374791,True
+474,3897,journalism,1137205322,True
+474,3897,music,1137205322,True
+474,3897,rolling stone,1137205322,True
+474,3910,blindness,1138032613,True
+474,3910,factory,1138032613,True
+474,3911,dogs,1137181343,True
+474,3932,invisibility,1138032669,True
+474,3949,drug abuse,1137192093,True
+474,3951,in netflix queue,1137179732,True
+474,3967,ballet,1137191989,True
+474,3983,family,1137205683,True
+474,3988,dr. seuss,1137373756,True
+474,3994,superhero,1137205619,True
+474,3996,china,1138032606,True
+474,3996,martial arts,1138032600,True
+474,4007,business,1138032878,True
+474,4012,stand-up comedy,1137374767,True
+474,4019,writing,1138032630,True
+474,4024,edith wharton,1137375144,True
+474,4025,pageant,1137374719,True
+474,4027,bluegrass,1137520959,True
+474,4029,movies,1137205589,True
+474,4034,based on a tv show,1137784729,True
+474,4046,quakers,1138032635,True
+474,4077,psychopaths,1138039049,True
+474,4105,zombies,1137374672,True
+474,4113,tennessee williams,1137192025,True
+474,4117,in netflix queue,1137200919,True
+474,4138,demons,1137373794,True
+474,4160,death penalty,1137205651,True
+474,4164,homeless,1138032589,True
+474,4164,new york,1138032589,True
+474,4166,reality tv,1137374777,True
+474,4171,eugene o'neill,1137192041,True
+474,4174,in netflix queue,1137200882,True
+474,4184,christmas,1138032577,True
+474,4189,bible,1137375121,True
+474,4189,religion,1137375121,True
+474,4190,preacher,1137520919,True
+474,4190,religion,1137520919,True
+474,4191,sexuality,1138032573,True
+474,4194,in netflix queue,1137201575,True
+474,4204,virginity,1137373770,True
+474,4210,hannibal lecter,1139059882,True
+474,4210,serial killer,1139059887,True
+474,4211,von bulow,1137192103,True
+474,4214,college,1137374771,True
+474,4218,in netflix queue,1137202093,True
+474,4221,football,1137374725,True
+474,4226,backwards. memory,1137191263,True
+474,4232,spying,1138032824,True
+474,4246,singletons,1137205374,True
+474,4259,nabokov,1137192047,True
+474,4263,alcoholism,1138032622,True
+474,4292,union,1137192082,True
+474,4296,death,1137374704,True
+474,4306,fairy tales,1137205586,True
+474,4312,in netflix queue,1137202173,True
+474,4316,figure skating,1137375157,True
+474,4326,race,1137375204,True
+474,4326,rasicm,1137375204,True
+474,4333,strangers on a train,1138032832,True
+474,4347,holocaust,1138032626,True
+474,4356,in netflix queue,1137201794,True
+474,4359,adultery,1138032800,True
+474,4361,men in drag,1138032838,True
+474,4370,robots,1137205306,True
+474,4380,accident,1138032770,True
+474,4396,race,1137373684,True
+474,4404,in netflix queue,1137200537,True
+474,4447,lawyers,1138032674,True
+474,4448,heist,1138032773,True
+474,4465,rape,1138032565,True
+474,4476,twins,1137374622,True
+474,4477,circus,1137373669,True
+474,4489,africa,1137766266,True
+474,4489,immigrants,1137374636,True
+474,4495,new york,1137202342,True
+474,4526,aliens,1137373948,True
+474,4537,hippies,1137205576,True
+474,4545,robots,1137374781,True
+474,4546,kidnapping,1138032855,True
+474,4546,remade,1138032855,True
+474,4558,twins,1137374798,True
+474,4571,time travel,1137205348,True
+474,4600,doctors,1137375124,True
+474,4621,babies,1137374699,True
+474,4623,baseball,1137374712,True
+474,4638,dinosaurs,1137374692,True
+474,4639,hollywood,1137375071,True
+474,4639,movie business,1137375071,True
+474,4641,adolescence,1138032652,True
+474,4677,dogs,1137373991,True
+474,4678,television,1138032842,True
+474,4688,in netflix queue,1137201126,True
+474,4787,prodigies,1138032687,True
+474,4801,family,1138032678,True
+474,4808,remake,1137374805,True
+474,4809,nuclear disaster,1137367824,True
+474,4809,union,1137367824,True
+474,4812,nasa,1137374786,True
+474,4812,space,1137374786,True
+474,4823,wedding,1138032791,True
+474,4835,loretta lynn,1137192003,True
+474,4857,judaism,1138039170,True
+474,4857,tradition!,1137192017,True
+474,4874,aliens,1137375186,True
+474,4874,psychiatrist,1137375186,True
+474,4878,time travel,1137205781,True
+474,4881,coen brothers,1137192055,True
+474,4896,magic,1137205893,True
+474,4896,wizards,1137205893,True
+474,4902,ghosts,1137367852,True
+474,4920,psychology,1138039319,True
+474,4963,heist,1138039322,True
+474,4969,in netflix queue,1137179563,True
+474,4970,nightclub,1138039117,True
+474,4970,singers,1138039117,True
+474,4973,whimsical,1137202289,True
+474,4979,new york,1137271220,True
+474,4980,time travel,1138039109,True
+474,4993,tolkein,1137181125,True
+474,4998,racism,1139102582,True
+474,5008,agatha christie,1138039430,True
+474,5008,court,1138039430,True
+474,5012,cross dressing,1138039463,True
+474,5012,judaism,1138039463,True
+474,5015,race,1138039271,True
+474,5034,ghost,1137191298,True
+474,5064,dumas,1138039163,True
+474,5064,revenge,1138039163,True
+474,5114,movie business,1138039083,True
+474,5120,in netflix queue,1137200871,True
+474,5135,india,1137192060,True
+474,5139,baseball,1137373653,True
+474,5213,religion,1137373958,True
+474,5224,in netflix queue,1137201464,True
+474,5238,in netflix queue,1137202052,True
+474,5266,crime,1138039345,True
+474,5291,in netflix queue,1137200907,True
+474,5291,samurai,1142282530,True
+474,5294,religion,1138039177,True
+474,5304,in netflix queue,1137200961,True
+474,5316,world war ii,1137375111,True
+474,5349,superhero,1137206068,True
+474,5353,blind,1137784621,True
+474,5377,nick hornby,1137181073,True
+474,5379,anti-semitism,1137205732,True
+474,5379,judaism,1137205732,True
+474,5398,boxing,1138039410,True
+474,5404,books,1138039075,True
+474,5445,future,1137206007,True
+474,5446,australia,1137181573,True
+474,5450,sisterhood,1138039255,True
+474,5450,women,1138039255,True
+474,5451,disability,1137375287,True
+474,5451,mental illness,1137375287,True
+474,5470,oscar wilde,1137181530,True
+474,5475,in netflix queue,1137201978,True
+474,5483,movie business,1137181538,True
+474,5498,in netflix queue,1137179781,True
+474,5502,aliens,1137206065,True
+474,5505,adultery,1137205854,True
+474,5505,younger men,1137205854,True
+474,5527,as byatt,1138039372,True
+474,5527,books,1138039372,True
+474,5528,photography,1138039335,True
+474,5528,psychopaths,1138039335,True
+474,5548,homeless,1137374645,True
+474,5577,adolescence,1138039226,True
+474,5601,animal movie,1138039452,True
+474,5603,crime,1138039241,True
+474,5603,heist,1138039241,True
+474,5618,anime,1137206076,True
+474,5629,bible,1137374683,True
+474,5630,hannibal lecter,1139059884,True
+474,5633,bombs,1138039202,True
+474,5644,baseball,1138039381,True
+474,5644,lou gehrig,1138039381,True
+474,5669,violence in america,1138039133,True
+474,5673,pudding,1137206033,True
+474,5682,holocaust,1138039189,True
+474,5685,girl power,1137206048,True
+474,5690,made me cry,1137205866,True
+474,5690,orphans,1137205866,True
+474,5721,in netflix queue,1137200976,True
+474,5721,judaism,1137200976,True
+474,5747,world war i,1137181512,True
+474,5791,art,1138039181,True
+474,5792,dating,1137375296,True
+474,5802,teenagers,1138039442,True
+474,5812,salute to douglas sirk,1137181505,True
+474,5816,magic,1137205882,True
+474,5816,wizards,1137205882,True
+474,5820,music business,1138039419,True
+474,5875,short films,1137375257,True
+474,5876,graham greene,1138039395,True
+474,5878,coma,1138039423,True
+474,5899,africa,1137442538,True
+474,5952,tolkein,1137181130,True
+474,5954,crime,1138039070,True
+474,5954,nightclub,1138039070,True
+474,5971,anime,1138039281,True
+474,5989,crime,1138039137,True
+474,5991,court,1138039145,True
+474,5991,jazz,1138039140,True
+474,5991,murder,1138039142,True
+474,5994,dickens,1138039286,True
+474,5995,holocaust,1137181562,True
+474,6002,drugs,1138307168,True
+474,6002,planes,1138307168,True
+474,6002,widows/widowers,1138307168,True
+474,6003,television,1138307058,True
+474,6016,crime,1138039157,True
+474,6016,photography,1138039157,True
+474,6016,violence,1138039157,True
+474,6020,class,1138307024,True
+474,6027,in netflix queue,1137200848,True
+474,6031,motherhood,1138039234,True
+474,6031,race,1138039234,True
+474,6041,in netflix queue,1137200888,True
+474,6063,doll,1137375194,True
+474,6090,ghosts,1138307131,True
+474,6101,chile,1137900975,True
+474,6101,politics,1137900975,True
+474,6101,south america,1137900975,True
+474,6104,spoof,1138039279,True
+474,6156,england,1138307301,True
+474,6159,adolescence,1138307031,True
+474,6163,obsession,1137205905,True
+474,6170,horses,1138307048,True
+474,6178,blind,1138039358,True
+474,6178,blindness,1138039358,True
+474,6178,race,1138039358,True
+474,6181,civil war,1138039404,True
+474,6181,stephen crane,1138039404,True
+474,6183,day and hudson,1138039366,True
+474,6183,sexuality,1138039366,True
+474,6195,books,1138498655,True
+474,6195,stones of summer,1138498655,True
+474,6197,mental illness,1138307351,True
+474,6201,england,1137191244,True
+474,6216,world war ii,1138307229,True
+474,6218,soccer,1138039102,True
+474,6228,in netflix queue,1137201613,True
+474,6232,animal movie,1138039126,True
+474,6232,lions,1138039125,True
+474,6235,holocaust,1138307079,True
+474,6235,world war ii,1138307079,True
+474,6238,immigrants,1138307096,True
+474,6242,television,1138307280,True
+474,6244,in netflix queue,1137201921,True
+474,6245,prostitution,1138307361,True
+474,6254,screwball,1137181469,True
+474,6268,adolescence,1138307261,True
+474,6269,big brothers,1137206096,True
+474,6273,l.a.,1137521025,True
+474,6281,crime,1138307249,True
+474,6286,amnesia,1138039259,True
+474,6288,gangs,1138307044,True
+474,6289,titanic,1138307085,True
+474,6291,prostitution,1138039248,True
+474,6296,mockumentary,1138039267,True
+474,6297,children,1138307101,True
+474,6299,birds,1138307384,True
+474,6305,ray bradbury,1137181490,True
+474,6308,lawyers,1137374834,True
+474,6327,1970s,1138486479,True
+474,6327,movies,1137200584,True
+474,6331,spelling bee,1138039807,True
+474,6333,jean grey,1137202706,True
+474,6333,magneto,1137202706,True
+474,6333,rogue,1137202706,True
+474,6333,superhero,1137205082,True
+474,6333,wolverine,1137202706,True
+474,6334,teachers,1138039540,True
+474,6337,gambling,1138307244,True
+474,6339,trains,1138307176,True
+474,6341,art,1138307304,True
+474,6350,anime,1138039543,True
+474,6367,retro,1138039562,True
+474,6368,movies,1138307051,True
+474,6373,religion,1137375076,True
+474,6375,in netflix queue,1137200486,True
+474,6375,they might be giants,1137200486,True
+474,6377,disney,1138039593,True
+474,6377,fish,1138039593,True
+474,6378,heist,1138307128,True
+474,6380,child abuse,1137205738,True
+474,6385,girl power,1137202810,True
+474,6390,ninotchka remake,1138307320,True
+474,6400,crime,1138307197,True
+474,6407,olympics,1137374882,True
+474,6407,tokyo,1137374882,True
+474,6422,civil war,1138039799,True
+474,6440,movie business,1138307037,True
+474,6452,in netflix queue,1137201737,True
+474,6454,nazis,1138307204,True
+474,6466,in netflix queue,1137202027,True
+474,6502,zombies,1137181462,True
+474,6515,fugitive,1137206135,True
+474,6516,in netflix queue,1137202127,True
+474,6535,politics,1137374839,True
+474,6536,swashbuckler,1138307326,True
+474,6539,swashbuckler,1138307257,True
+474,6545,dodie smith,1137181524,True
+474,6547,flood,1137375241,True
+474,6552,immigration,1138039559,True
+474,6565,horses,1138307288,True
+474,6579,japan,1138307236,True
+474,6591,religion,1138039719,True
+474,6592,marriage,1138039795,True
+474,6603,othello,1137375103,True
+474,6609,bible,1138307089,True
+474,6620,cancer,1137205715,True
+474,6636,road trip,1138307356,True
+474,6639,blindness,1138307381,True
+474,6650,family,1138039708,True
+474,6650,multiple roles,1138039708,True
+474,6650,murder,1138039708,True
+474,6660,ballet,1138307265,True
+474,6662,clousseau,1137375266,True
+474,6667,fbi,1138307378,True
+474,6668,in netflix queue,1137179689,True
+474,6669,terminal illness,1138039639,True
+474,6708,con men,1138307183,True
+474,6708,fatherhood,1138307183,True
+474,6710,vertriloquism,1138307069,True
+474,6711,japan,1138307143,True
+474,6713,in netflix queue,1137201914,True
+474,6724,in netflix queue,1137201684,True
+474,6732,matchmaker,1137375130,True
+474,6744,vampire,1137375236,True
+474,6753,animal movie,1138307295,True
+474,6768,religion,1138039714,True
+474,6770,adultery,1138307212,True
+474,6770,terminal illness,1138307212,True
+474,6773,biking,1138307369,True
+474,6776,india,1137181544,True
+474,6785,lonesome polecat,1137206059,True
+474,6786,in netflix queue,1137201845,True
+474,6787,journalism,1138039529,True
+474,6787,watergate,1138039529,True
+474,6788,pregnancy,1137374818,True
+474,6791,food,1137191312,True
+474,6807,british comedy,1138307193,True
+474,6810,domestic violence,1138307335,True
+474,6820,werewolf,1138039608,True
+474,6832,amnesia,1138307274,True
+474,6849,christmas,1137374871,True
+474,6852,black and white,1138307125,True
+474,6852,capote,1138307125,True
+474,6852,crime,1138307125,True
+474,6852,death penalty,1138307125,True
+474,6852,murder,1138307125,True
+474,6856,biopic,1138039917,True
+474,6863,school,1138307284,True
+474,6867,trains,1138039811,True
+474,6870,child abuse,1138307224,True
+474,6870,kidnapping,1138307224,True
+474,6874,martial arts,1138039672,True
+474,6874,revenge,1138039672,True
+474,6881,thanksgiving,1137181567,True
+474,6890,adolescence,1138039574,True
+474,6890,violence in america,1138039574,True
+474,6909,transplants,1138039587,True
+474,6912,rita hayworth can dance!,1137179371,True
+474,6918,india,1138039870,True
+474,6932,journalism,1137181582,True
+474,6936,christmas,1138039581,True
+474,6944,remake,1137374824,True
+474,6944,wedding,1137374824,True
+474,6948,music business,1138039867,True
+474,6948,rap,1138039867,True
+474,6963,amish,1137181478,True
+474,6970,hepburn and tracy,1137521576,True
+474,6979,cold war,1138039874,True
+474,6981,religion,1138039909,True
+474,6984,dickens,1138039822,True
+474,6985,saint,1137206024,True
+474,6993,family,1138039618,True
+474,7013,good and evil,1137206020,True
+474,7018,court,1137375276,True
+474,7018,scott turow,1137375276,True
+474,7023,in netflix queue,1137179697,True
+474,7025,in netflix queue,1137179593,True
+474,7049,astaire and rogers,1137784580,True
+474,7050,astaire and rogers,1137784592,True
+474,7053,astaire and rogers,1138039791,True
+474,7055,astaire and rogers,1138039819,True
+474,7059,horses,1138039728,True
+474,7061,terminal illness,1138039554,True
+474,7062,birds,1138039535,True
+474,7062,prison,1138039535,True
+474,7069,in netflix queue,1137201628,True
+474,7069,shakespeare,1137201628,True
+474,7070,cattle drive,1138039780,True
+474,7071,in netflix queue,1137201154,True
+474,7073,clousseau,1137375451,True
+474,7079,disability,1137375406,True
+474,7086,george bernard shaw,1137201703,True
+474,7087,e.m. forster,1138039751,True
+474,7088,in netflix queue,1137202031,True
+474,7090,martial arts,1138039622,True
+474,7091,marx brothers,1138559500,True
+474,7121,hepburn and tracy,1137181204,True
+474,7132,marx brothers,1138039735,True
+474,7132,opera,1138039735,True
+474,7139,immigrants,1138039653,True
+474,7141,in netflix queue,1137201569,True
+474,7153,tolkein,1137181217,True
+474,7156,vietnam,1138039601,True
+474,7158,real estate,1137205933,True
+474,7160,serial killer,1138039725,True
+474,7162,civil war,1138039548,True
+474,7190,charlotte bronte,1140047502,True
+474,7212,cross dressing,1138039664,True
+474,7212,men in drag,1138039664,True
+474,7217,amnesia,1137521621,True
+474,7218,in netflix queue,1137179905,True
+474,7219,truckers,1138039826,True
+474,7234,circus,1137206103,True
+474,7256,mountain climbing,1138039857,True
+474,7285,adolescence,1138039837,True
+474,7301,priest,1137521429,True
+474,7301,religion,1137521429,True
+474,7318,religion,1138039757,True
+474,7323,cold war,1138039614,True
+474,7361,memory,1137205808,True
+474,7371,grace,1137205800,True
+474,7382,adolescence,1138039629,True
+474,7382,crime,1138039629,True
+474,7438,revenge,1137205948,True
+474,7440,holocaust,1142279175,True
+474,7451,high school,1137205962,True
+474,7479,world war ii,1138039893,True
+474,7493,multiple personalities,1138039850,True
+474,7572,cancer,1137181595,True
+474,7584,hepburn and tracy,1138039906,True
+474,7584,marriage,1138039906,True
+474,7614,rogers and hammerstein,1138040199,True
+474,7618,biopic,1137201647,True
+474,7618,in netflix queue,1137201648,True
+474,7619,blindness,1138040167,True
+474,7619,deaf,1138040171,True
+474,7646,stephen king,1137374860,True
+474,7649,space station,1138039958,True
+474,7700,in netflix queue,1137201116,True
+474,7705,hepburn and tracy,1137521641,True
+474,7705,sports,1137521641,True
+474,7713,sexuality,1138040011,True
+474,7714,king arthur,1138039998,True
+474,7728,adultery,1138040205,True
+474,7748,in netflix queue,1137202002,True
+474,7766,macbeth,1138040268,True
+474,7789,terrorism,1138039932,True
+474,7792,in netflix queue,1137200939,True
+474,7831,nick and nora charles,1137201638,True
+474,7832,nick and nora charles,1137201717,True
+474,7833,nick and nora charles,1137201661,True
+474,7834,nick and nora charles,1137200666,True
+474,7835,nick and nora charles,1137201747,True
+474,7924,in netflix queue,1137201677,True
+474,7926,in netflix queue,1137179753,True
+474,7932,amtrak,1137271192,True
+474,7932,homeless,1137271192,True
+474,7932,independent,1137271192,True
+474,7932,new york,1137271192,True
+474,7932,sundance award winner,1137271191,True
+474,7932,train,1137271192,True
+474,7934,psychology,1138040275,True
+474,7981,police,1138040118,True
+474,7983,show business,1138039989,True
+474,8011,politics,1143998541,True
+474,8014,in netflix queue,1137200544,True
+474,8019,remade,1138040062,True
+474,8033,in netflix queue,1137200492,True
+474,8094,in netflix queue,1137179631,True
+474,8153,van gogh,1137375419,True
+474,8167,swashbuckler,1138040004,True
+474,8183,in netflix queue,1137201001,True
+474,8188,not available from netflix,1137179956,True
+474,8190,in netflix queue,1137201864,True
+474,8191,anne boleyn,1138039949,True
+474,8197,in netflix queue,1137202144,True
+474,8207,assassination,1138040067,True
+474,8228,heist,1138040147,True
+474,8235,clock,1137202793,True
+474,8266,prince,1137375433,True
+474,8275,in netflix queue,1137201789,True
+474,8337,military,1138039993,True
+474,8338,convent,1138039973,True
+474,8338,religion,1138039973,True
+474,8341,dickens,1137200651,True
+474,8360,ogres,1138040236,True
+474,8366,pregnancy,1138040220,True
+474,8366,religion,1138040220,True
+474,8368,magic,1137202784,True
+474,8368,wizards,1137202784,True
+474,8375,politics,1137375412,True
+474,8376,high school,1138040176,True
+474,8379,in netflix queue,1137200899,True
+474,8382,death,1137375392,True
+474,8424,divorce,1138040077,True
+474,8446,world war ii,1137375442,True
+474,8463,deafness,1138040133,True
+474,8464,food,1138040254,True
+474,8464,mcdonalds,1138040254,True
+474,8507,circus,1138040090,True
+474,8530,ireland,1138040071,True
+474,8580,fairy tales,1137201021,True
+474,8580,in netflix queue,1137201021,True
+474,8607,in netflix queue,1137201077,True
+474,8609,in netflix queue,1137179727,True
+474,8622,politics,1138040083,True
+474,8622,terrorism,1138040083,True
+474,8636,doc ock,1137202798,True
+474,8638,generation x,1138039967,True
+474,8645,drugs,1138040155,True
+474,8645,immigrants,1138040155,True
+474,8695,court,1137375369,True
+474,8714,cole porter,1137375425,True
+474,8754,oscar (best actress),1142282521,True
+474,8765,in netflix queue,1137179707,True
+474,8784,psychology,1138040105,True
+474,8796,rome,1137375385,True
+474,8809,australia,1138040052,True
+474,8827,stand up,1138039969,True
+474,8838,in netflix queue,1137179758,True
+474,8874,zombies,1138040225,True
+474,8875,alcoholism,1138040042,True
+474,8875,marriage,1138040042,True
+474,8879,agatha christie,1145755135,True
+474,8879,oscar (best supporting actress),1145755138,True
+474,8879,train,1145755140,True
+474,8880,disability,1138040162,True
+474,8914,time travel,1138040211,True
+474,8920,oscar (best actress),1142282522,True
+474,8938,parenthood,1138040262,True
+474,8938,psychology,1138040262,True
+474,8943,stage,1137375373,True
+474,8949,wine,1138040242,True
+474,8950,psychology,1138040138,True
+474,8951,abortion,1138040272,True
+474,8958,biopic,1138040214,True
+474,8961,disney,1138040115,True
+474,8961,superhero,1138040115,True
+474,8970,peter pan,1138040086,True
+474,8979,hearst,1137521449,True
+474,8983,martial arts,1138040109,True
+474,8998,in netflix queue,1137179738,True
+474,9018,journalism,1138040046,True
+474,25753,gold,1139940948,True
+474,25825,revenge,1137205843,True
+474,25841,show business,1138040249,True
+474,25855,in netflix queue,1137179637,True
+474,25865,in netflix queue,1137201652,True
+474,25886,made me cry,1137206038,True
+474,25940,mirrors,1137521290,True
+474,25952,in netflix queue,1137179713,True
+474,26085,not available from netflix,1137179665,True
+474,26131,in netflix queue,1137200982,True
+474,26151,donkey,1145749895,True
+474,26242,in netflix queue,1137179570,True
+474,26662,anime,1138040136,True
+474,26776,in netflix queue,1137179786,True
+474,27731,in netflix queue,1137201122,True
+474,27741,in netflix queue,1137179587,True
+474,27790,religion,1138040326,True
+474,27790,saints,1138040326,True
+474,27820,animal movie,1138040358,True
+474,27820,camels,1138040358,True
+474,27834,fatherhood,1138040348,True
+474,27838,revenge,1137205953,True
+474,27878,india,1138038974,True
+474,27882,surfing,1139939407,True
+474,30707,boxing,1138040320,True
+474,30749,genocide,1137205917,True
+474,30793,roald dahl,1138038979,True
+474,30812,biopic,1138038949,True
+474,30812,howard hughes,1138038949,True
+474,30812,movie business,1138038949,True
+474,30820,child abuse,1137206121,True
+474,30822,busniess,1137205938,True
+474,30850,shakespeare,1137181555,True
+474,31030,motherhood,1138040311,True
+474,31437,orphans,1138040341,True
+474,31658,06 oscar nominated best movie - animation,1145451856,True
+474,31658,in netflix queue,1137201531,True
+474,31903,marriage,1138040364,True
+474,31923,in netflix queue,1137200865,True
+474,32160,in netflix queue,1137179674,True
+474,32371,in netflix queue,1137202044,True
+474,32582,birds,1138804206,True
+474,32582,parrots,1138804206,True
+474,32584,fatherhood,1138038959,True
+474,33154,business,1137766122,True
+474,33154,money,1137766122,True
+474,33154,scandal,1137766123,True
+474,33166,racism,1138038982,True
+474,33493,space,1137206087,True
+474,33493,space opera,1137206087,True
+474,33660,boxing,1137201602,True
+474,34271,hip hop,1141848751,True
+474,34359,pregnancy,1138040301,True
+474,34405,firefly,1137181624,True
+474,34437,in netflix queue,1137179720,True
+474,34482,in netflix queue,1137202180,True
+474,34528,pregnancy,1139693892,True
+474,34542,animal movie,1138039000,True
+474,34542,bears,1138039000,True
+474,35015,animal movie,1137180081,True
+474,35015,in netflix queue,1137202200,True
+474,36517,africa,1139234947,True
+474,36517,business,1139234947,True
+474,36517,politics,1139234947,True
+474,36527,mathematics,1137201998,True
+474,36535,in netflix queue,1137201162,True
+474,37240,in netflix queue,1138804230,True
+474,37729,06 oscar nominated best movie - animation,1139059938,True
+474,37733,in netflix queue,1137200955,True
+474,37736,dickens,1139940656,True
+474,37741,truman capote,1142996187,True
+474,38038,06 oscar nominated best movie - animation,1139664190,True
+474,38038,aardman,1139664221,True
+474,38061,in netflix queue,1137179624,True
+474,38886,divorce,1145451837,True
+474,39234,courtroom drama,1140576326,True
+474,39234,in netflix queue,1137202089,True
+474,39292,in netflix queue,1137201595,True
+474,39292,journalism,1137201595,True
+474,39292,mccarthy hearings,1137201595,True
+474,39292,morrow,1137201595,True
+474,40583,in netflix queue,1137200527,True
+474,40629,in netflix queue,1137179797,True
+474,40815,magic,1137202776,True
+474,40815,wizards,1137202776,True
+474,40819,johnny cash,1137200595,True
+474,41566,c.s. lewis,1137181617,True
+474,41997,in netflix queue,1137179603,True
+474,42002,in netflix queue,1137202150,True
+474,42740,in netflix queue,1138804237,True
+477,32,brad pitt,1242494310,True
+477,32,bruce willis,1242494306,True
+477,32,mindfuck,1242494321,True
+477,32,post apocalyptic,1242494300,True
+477,32,post-apocalyptic,1242494300,True
+477,32,remake,1242494315,True
+477,32,time travel,1242494304,True
+477,32,twist ending,1242494302,True
+477,34,villain nonexistent or not needed for good story,1244787845,True
+477,104,adam sandler,1244787691,True
+477,216,adam sandler,1244787718,True
+477,216,stop looking at me swan,1244787726,True
+477,318,morgan freeman,1244566076,True
+477,541,androids,1262795764,True
+477,541,artificial intelligence,1262795769,True
+477,541,atmospheric,1262795768,True
+477,541,cyberpunk,1262795770,True
+477,541,future,1262795772,True
+477,541,mindfuck,1262795778,True
+477,541,philip k. dick,1262795776,True
+477,589,scifi masterpiece,1201166474,True
+477,593,disturbing,1241396359,True
+477,593,drama,1241396391,True
+477,593,gothic,1241396378,True
+477,593,psychology,1241396367,True
+477,593,suspense,1241396389,True
+477,733,michael bay,1241938858,True
+477,733,terrorism,1241938853,True
+477,750,black comedy,1242494959,True
+477,750,dark comedy,1242494953,True
+477,750,satire,1242494951,True
+477,832,give me back my son!,1269832636,True
+477,832,it was melodramatic and kind of dumb,1269832633,True
+477,832,mel gibson,1269832629,True
+477,903,alfred hitchcock,1242577125,True
+477,903,atmospheric,1242577135,True
+477,903,imdb top 250,1242577117,True
+477,903,james stewart,1242577112,True
+477,904,imdb top 250,1242577077,True
+477,904,james stewart,1242577056,True
+477,904,mystery,1242577064,True
+477,904,photographer,1242577068,True
+477,904,photography,1242577070,True
+477,908,alfred hitchcock,1242577097,True
+477,908,imdb top 250,1242577100,True
+477,922,eerie,1245030098,True
+477,922,movie business,1245030089,True
+477,1089,humorous,1242494883,True
+477,1089,neo-noir,1242494879,True
+477,1089,quentin tarantino,1242494874,True
+477,1089,religion,1242494896,True
+477,1089,tarantino,1242494887,True
+477,1196,classic,1262795806,True
+477,1196,george lucas,1262795793,True
+477,1196,harrison ford,1262795792,True
+477,1196,music,1262795815,True
+477,1196,original plot,1262795808,True
+477,1196,sci-fi,1262795797,True
+477,1196,sequel,1262795800,True
+477,1219,alfred hitchcock,1242577153,True
+477,1219,black and white,1242577173,True
+477,1219,imdb top 250,1242577161,True
+477,1219,remade,1242577165,True
+477,1222,anti-war,1242494925,True
+477,1274,animation,1244787931,True
+477,1274,anime,1244787929,True
+477,1274,visually stunning,1244787944,True
+477,2393,cameo:whoopi goldberg,1242278473,True
+477,2393,space opera,1242278463,True
+477,2393,star trek,1242278464,True
+477,2694,adam sandler,1244787788,True
+477,2706,best comedy,1244707216,True
+477,2706,chris klein,1244707221,True
+477,2706,dumb,1244707211,True
+477,2706,jason biggs,1244707223,True
+477,2706,not funny,1244707227,True
+477,2706,pizza beer,1244707207,True
+477,2706,seann william scott,1244707224,True
+477,2706,teen,1244707202,True
+477,2761,animation,1244787872,True
+477,3000,adventure,1241396438,True
+477,3000,atmospheric,1241396434,True
+477,3000,fantasy world,1241396427,True
+477,3000,studio ghibli,1241396420,True
+477,3000,surreal,1241396422,True
+477,3527,aliens,1278683918,True
+477,3527,arnold schwarzenegger,1269832592,True
+477,3527,dialogue,1269832605,True
+477,3527,guns,1278683912,True
+477,3527,jesse ventura,1269832593,True
+477,3527,macho,1269832597,True
+477,3527,sci-fi,1269832609,True
+477,3527,scifi cult,1269832612,True
+477,3994,atmospheric,1241396301,True
+477,3994,comics,1241396280,True
+477,3994,father-son relationship,1241396313,True
+477,3994,mindfuck,1241396308,True
+477,3994,unique,1241396293,True
+477,4226,mystery,1256051072,True
+477,4226,twist ending,1256051079,True
+477,4454,claymation,1245030193,True
+477,4454,creativity,1245030187,True
+477,4454,dystopia,1245030190,True
+477,4454,free to download,1245030175,True
+477,4454,imagination,1245030178,True
+477,4454,no dialogue,1245030196,True
+477,4454,social commentary,1245030185,True
+477,4725,mental hospital,1252820163,True
+477,4725,psychology,1252820170,True
+477,4725,suspense,1252820168,True
+477,4725,well done,1252820180,True
+477,4878,dreamlike,1242494462,True
+477,4878,hallucinatory,1242494486,True
+477,4878,mental illness,1242494483,True
+477,4878,psychology,1242494469,True
+477,4878,social commentary,1242494478,True
+477,4878,teen,1242494496,True
+477,4878,thought-provoking,1242494462,True
+477,5459,crappy sequel,1262795620,True
+477,5459,first was much better,1262795632,True
+477,5459,sequel,1262795653,True
+477,7361,cult film,1242494340,True
+477,7361,imagination,1256051047,True
+477,7361,jim carrey,1242494357,True
+477,7361,love,1256051045,True
+477,7361,surreal,1256051041,True
+477,7439,comic book,1201196824,True
+477,8783,atmospheric,1242580424,True
+477,8783,good soundtrack,1242580444,True
+477,8783,m. night shyamalan,1242580441,True
+477,8961,animation,1244789192,True
+477,8961,samuel l. jackson,1244789197,True
+477,41569,big budget,1262795959,True
+477,42422,love,1252377761,True
+477,45499,halle berry,1262795979,True
+477,45499,hugh jackman,1262795972,True
+477,45730,bad,1242580531,True
+477,45730,disappointing,1242580521,True
+477,45730,faerie tale,1242580526,True
+477,45730,fairy tale,1242580523,True
+477,45730,far fetched,1242580497,True
+477,45730,m. night shyamalan,1242580504,True
+477,45730,paul giamatti,1242580508,True
+477,47610,costume drama,1242580608,True
+477,47610,edward norton,1242580578,True
+477,47610,magic,1242580595,True
+477,47610,paul giamatti,1242580580,True
+477,52885,dreamlike,1256051008,True
+477,53468,zombies,1254101434,True
+477,54503,friendship,1244566102,True
+477,54503,high school,1244566117,True
+477,54503,michael cera,1244566094,True
+477,54503,nerds,1244566133,True
+477,54503,self discovery,1244566119,True
+477,54503,shenanigans,1244566122,True
+477,54503,virginity,1244566127,True
+477,55167,anime,1282924582,True
+477,56174,alone in the world,1262795676,True
+477,56174,apocalypse,1262795677,True
+477,56174,based on a book,1262795681,True
+477,56174,last man on earth,1262795684,True
+477,56174,plot holes,1262795671,True
+477,56174,post apocalyptic,1262795695,True
+477,56174,post-apocalyptic,1262795699,True
+477,56174,religion,1262795669,True
+477,56174,vampire,1262795702,True
+477,56367,michael cera,1244566158,True
+477,56367,notable soundtrack,1244566156,True
+477,56367,pregnancy,1244566154,True
+477,56367,teenage pregnancy,1244566153,True
+477,56367,witty,1244566176,True
+477,57669,black comedy,1269832562,True
+477,57669,colin farrell,1269832561,True
+477,57669,dark comedy,1269832559,True
+477,57669,drugs,1269832564,True
+477,57669,friendship,1269832567,True
+477,57669,irreverent,1269832579,True
+477,57669,ralph fiennes,1269832572,True
+477,57669,stylized,1269832574,True
+477,59141,movies about movies,1241396155,True
+477,60069,last man on earth,1241396252,True
+477,60069,love story,1241396256,True
+477,60069,post apocalyptic,1241396239,True
+477,60069,social commentary,1241396236,True
+477,61323,brad pitt,1269832483,True
+477,61323,coen bros,1269832486,True
+477,61323,coen brothers,1269832484,True
+477,61323,dark comedy,1269832488,True
+477,61323,espionage,1269832491,True
+477,61323,george clooney,1269832490,True
+477,61323,john malkovich,1269832492,True
+477,61323,satire,1269832497,True
+477,61323,twists & turns,1269832504,True
+477,61323,weird,1269832501,True
+477,62336,2d animation,1282924611,True
+477,62336,cult film,1282924621,True
+477,62336,stylish,1282924615,True
+477,62336,surreal,1282924617,True
+477,66934,joss whedon,1244788368,True
+477,66934,nathan fillion,1244788378,True
+477,66934,neil patrick harris,1244788374,True
+477,66934,parody,1244788359,True
+477,67087,andy samberg,1269833868,True
+477,67087,bromance,1269833887,True
+477,67087,bromantic,1269833884,True
+477,67087,comedy,1269833878,True
+477,67087,jaime pressly,1269833873,True
+477,67087,jason segel,1269833863,True
+477,67087,masculinity,1269833871,True
+477,67087,paul rudd,1269833866,True
+477,68237,2001-like,1252898614,True
+477,68237,sci-fi,1252898620,True
+477,68237,solitude,1252898625,True
+477,68319,bad plot,1262795886,True
+477,68319,comic book,1241938912,True
+477,68319,hugh jackman,1262795892,True
+477,68319,ryan reynolds,1262795891,True
+477,68319,too many characters,1241941484,True
+477,68358,future,1245030304,True
+477,68358,lack of development,1262795924,True
+477,68358,lack of story,1262795926,True
+477,68358,quick cuts,1245030309,True
+477,68358,sci-fi,1262795933,True
+477,68358,simon pegg,1245030316,True
+477,68358,space,1262795932,True
+477,68358,space travel,1262795931,True
+477,68358,time travel,1262795929,True
+477,68791,artificial intelligence,1262795849,True
+477,68791,bad acting,1262795862,True
+477,68791,bad plot,1262795842,True
+477,68791,bad script,1262795859,True
+477,68791,christian bale,1262795846,True
+477,68791,fighting the system,1262795852,True
+477,68791,franchise,1262795875,True
+477,68791,new composer,1243401981,True
+477,68791,post-apocalyptic,1262795854,True
+477,68791,robots,1243401992,True
+477,68791,sci-fi,1262795871,True
+477,68791,sequel,1262795873,True
+477,68945,recap,1246349071,True
+477,69526,bad plot,1262795720,True
+477,69526,michael bay,1262795729,True
+477,69526,needed more autobots,1246346162,True
+477,69526,plot holes,1262795732,True
+477,69526,ridiculous,1262795737,True
+477,69526,shia labeouf,1246346172,True
+477,69526,stop using useless characters for filler,1246346159,True
+477,69757,artistic,1279956134,True
+477,69757,funny,1279956141,True
+477,69757,humorous,1279956124,True
+477,69757,inspiring,1279956130,True
+477,69757,intelligent,1279956132,True
+477,69757,quirky,1279956145,True
+477,69757,romance,1279956123,True
+477,69757,zooey deschanel,1279956120,True
+477,70286,intelligent sci-fi,1250476969,True
+477,72224,bad humor,1296891269,True
+477,72998,bad science,1262707524,True
+477,72998,futuristic,1262707531,True
+477,72998,graphic design,1262707532,True
+477,72998,james cameron,1262707536,True
+477,72998,military,1262707534,True
+477,72998,poor dialogue,1262707537,True
+477,72998,sci-fi,1262707551,True
+477,72998,superficial plot,1262707525,True
+477,72998,unoriginal,1262794416,True
+477,72998,white guilt,1262707542,True
+477,79132,dreamlike,1280608188,True
+477,79132,surreal,1280608178,True
+477,79132,visually appealing,1280608181,True
+477,79702,geeky,1282923864,True
+477,79702,michael cera,1282923853,True
+477,79702,stylized,1282923856,True
+477,79702,video games,1282923860,True
+477,82242,male nudity,1293690470,True
+477,82461,action choreography,1296891206,True
+477,82461,horrid characterisation,1296891200,True
+477,82461,poor plot development,1296891195,True
+477,82461,sequel,1296891202,True
+477,82461,soundtrack,1296891203,True
+487,112552,passion,1429347541,True
+487,112552,psychological,1429347541,True
+487,112552,suspense,1429347541,True
+506,112552,jazz,1424487178,True
+506,112552,music,1424487178,True
+506,112552,tense,1424487178,True
+509,80834,adventure,1435992979,True
+509,80834,animation,1435992979,True
+509,80834,fantasy,1435992979,True
+513,750,purity of essence,1159980456,True
+513,750,slim pickens,1159980456,True
+513,6787,deep throat,1159980769,True
+520,3039,dan aykroyd,1326608424,True
+520,60516,enjoyable,1326610782,True
+533,356,bubba gump shrimp,1424753866,True
+533,356,lieutenant dan,1424753866,True
+533,356,stupid is as stupid does,1424753866,True
+537,527,based on a true story,1424142072,True
+537,527,biography,1424142112,True
+537,527,disturbing,1424142113,True
+537,527,holocaust,1424142110,True
+537,1625,mystery,1424141701,True
+537,1721,romance,1424141922,True
+537,2329,edward norton,1424141449,True
+537,2329,emotional,1424141459,True
+537,2329,politics,1424141461,True
+537,2571,philosophy,1424141098,True
+537,2571,post apocalyptic,1424141101,True
+537,3949,depressing,1424141547,True
+537,3949,psychology,1424141551,True
+537,5989,cheating,1424139697,True
+537,5989,intelligent,1424139627,True
+537,5989,leonardo dicaprio,1424139605,True
+537,5989,lies,1424139629,True
+537,5989,smart,1424139670,True
+537,5989,tom hanks,1424139608,True
+537,5989,twists & turns,1424139659,True
+537,8533,memory loss,1424141963,True
+537,8533,romance,1424141953,True
+537,8533,sad,1424141974,True
+537,55765,corruption,1424139519,True
+537,55765,denzel washington,1424139515,True
+537,55765,mafia,1424139559,True
+537,55765,organized crime,1424139529,True
+537,58295,heist,1424139043,True
+537,58295,robbery,1424139058,True
+537,58295,small time criminals,1424139056,True
+537,69122,casino,1424140307,True
+537,69122,comedy,1424140299,True
+537,69122,funny,1424140317,True
+537,69122,hotel,1424140308,True
+537,69122,las vegas,1424140298,True
+537,69481,war,1424144802,True
+537,72998,beautiful scenery,1424140229,True
+537,72998,graphic design,1424140242,True
+537,72998,music,1424140259,True
+537,72998,politics,1424140263,True
+537,72998,romance,1424140252,True
+537,72998,thought-provoking,1424140286,True
+537,72998,too long,1424140237,True
+537,72998,visually stunning,1424140233,True
+537,79132,big budget,1424140151,True
+537,79132,clever,1424140142,True
+537,79132,complicated,1424140133,True
+537,79132,dead wife,1424140200,True
+537,79132,great soundtrack,1424140118,True
+537,79132,heist,1424140154,True
+537,79132,intellectual,1424140159,True
+537,79132,mindfuck,1424140185,True
+537,79132,philosophy,1424140124,True
+537,79132,psychological,1424140165,True
+537,79132,psychology,1424140162,True
+537,79132,suspense,1424140144,True
+537,79132,thought-provoking,1424140130,True
+537,80489,crime,1424139483,True
+537,80489,fbi,1424139489,True
+537,80489,romance,1424139421,True
+537,80489,too much love interest,1424139454,True
+537,80906,business,1424461859,True
+537,80906,corruption,1424461848,True
+537,80906,economics,1424461852,True
+537,80906,investor corruption,1424461854,True
+537,80906,politics,1424461849,True
+537,80906,truth,1424461857,True
+537,89745,captain america,1424140576,True
+537,89745,silly,1424140613,True
+537,89745,superhero,1424140571,True
+537,89745,superhero team,1424140598,True
+537,90439,bank,1424141059,True
+537,90439,big corporations,1424138651,True
+537,90439,business,1424138635,True
+537,90439,corruption,1424138654,True
+537,90439,financial crisis,1424138667,True
+537,90439,kevin spacey,1424138645,True
+537,90439,realistic,1424138641,True
+537,90439,suspense,1424141005,True
+537,90439,wall street,1424141052,True
+537,92259,emotional,1424141413,True
+537,92259,sexuality,1424141386,True
+537,95067,interesting scenario,1424140932,True
+537,95441,crude humor,1424140358,True
+537,97304,cia,1424138568,True
+537,97304,politics,1424138581,True
+537,97304,thrilling,1424138560,True
+537,99114,soundtrack,1424140415,True
+537,104218,adam sandler,1424317302,True
+537,104841,cliche characters,1424140813,True
+537,104841,long shots,1424140806,True
+537,104841,predictable,1424140784,True
+537,104841,simple,1424140794,True
+537,104841,slow action,1424140827,True
+537,104841,visually appealing,1424140838,True
+537,105504,hostage,1424141178,True
+537,105504,ocean,1424141170,True
+537,105504,suspense,1424141149,True
+537,106782,stock market,1424142693,True
+537,106782,wall street,1424142688,True
+543,85565,comedy,1377022063,True
+567,1,fun,1525286013,False
+567,101,off-beat comedy,1525287216,False
+567,101,quirky,1525287214,False
+567,308,cynical,1525287798,False
+567,356,bittersweet,1525287545,False
+567,356,emotional,1525287537,False
+567,356,heartwarming,1525287541,False
+567,356,touching,1525287539,False
+567,541,atmospheric,1525286590,False
+567,541,dreamlike,1525286588,False
+567,541,existentialism,1525286583,False
+567,541,philosophical,1525286586,False
+567,750,black comedy,1525287727,False
+567,750,dark comedy,1525287724,False
+567,750,quirky,1525287729,False
+567,1203,claustrophobic,1525283652,False
+567,1203,confrontational,1525283610,False
+567,1203,earnest,1525283658,False
+567,1203,good dialogue,1525283605,False
+567,1203,great screenplay,1525283612,False
+567,1203,gritty,1525283636,False
+567,1203,motivational,1525283631,False
+567,1203,thought-provoking,1525283607,False
+567,1237,atmospheric,1525286526,False
+567,1237,cerebral,1525286536,False
+567,1237,existentialism,1525286523,False
+567,1237,philosophical,1525286544,False
+567,1237,reflective,1525286538,False
+567,1260,atmospheric,1525285649,False
+567,1260,chilly,1525285661,False
+567,1260,creepy,1525285667,False
+567,1260,menacing,1525285665,False
+567,1260,mental illness,1525285654,False
+567,1260,oninous,1525285670,False
+567,1653,intelligent,1525287116,False
+567,1653,thought-provoking,1525287118,False
+567,1704,heartwarming,1525287326,False
+567,1704,inspirational,1525287323,False
+567,1916,avant-garde romantic comedy,1525282933,False
+567,1916,elegiac,1525282961,False
+567,1916,melancholy,1525282935,False
+567,1916,quirky,1525282930,False
+567,1916,wry,1525282972,False
+567,1921,artsy,1525287302,False
+567,1921,atmospheric,1525287273,False
+567,1921,cerebral,1525287286,False
+567,1921,enigmatic,1525287289,False
+567,1921,existentialism,1525287275,False
+567,1921,hallucinatory,1525287271,False
+567,1921,insanity,1525287293,False
+567,1921,paranoia,1525287295,False
+567,1921,paranoid,1525287277,False
+567,1921,surreal,1525287281,False
+567,1921,tense,1525287285,False
+567,1921,visually appealing,1525287283,False
+567,2138,atmospheric,1525283760,False
+567,2138,beautiful,1525283752,False
+567,2324,bittersweet,1525285789,False
+567,2324,emotional,1525285791,False
+567,2324,heartwarming,1525285795,False
+567,2324,poignant,1525285800,False
+567,2324,sentimental,1525285793,False
+567,2324,tear jerker,1525285797,False
+567,2324,tearjerking,1525285787,False
+567,2731,emotional,1525285761,False
+567,2731,gentle,1525285768,False
+567,2731,heartwarming,1525285770,False
+567,2731,lyrical,1525285763,False
+567,2731,reflective,1525285753,False
+567,3134,downbeat,1525287634,False
+567,3134,poignant,1525287636,False
+567,3266,black comedy,1525283004,False
+567,3266,crazy,1525283002,False
+567,3266,dark,1525282999,False
+567,3266,dark comedy,1525282995,False
+567,3266,dark humor,1525283008,False
+567,3266,serial killer,1525283012,False
+567,3424,great cinematography,1525284096,False
+567,3671,dark humor,1525283215,False
+567,3671,easygoing,1525283227,False
+567,3671,silly,1525283225,False
+567,3676,art house,1525282858,False
+567,3676,atmospheric,1525282843,False
+567,3676,creepy,1525282842,False
+567,3676,cryptic,1525282831,False
+567,3676,dark,1525282860,False
+567,3676,disturbing,1525282840,False
+567,3676,dreamlike,1525282845,False
+567,3676,enigmatic,1525282838,False
+567,3676,fucked up,1525282866,False
+567,3676,gruesome,1525282863,False
+567,3676,hallucinatory,1525282848,False
+567,3676,insane,1525282856,False
+567,3676,paranoid,1525282868,False
+567,3676,strange,1525282854,False
+567,3676,surreal,1525282828,False
+567,3676,weird,1525282851,False
+567,3994,atmospheric,1525285498,False
+567,3994,somber,1525285503,False
+567,4144,atmospheric,1525283524,False
+567,4144,beautiful,1525283566,False
+567,4144,bittersweet,1525283563,False
+567,4144,dreamy,1525283557,False
+567,4144,elegant,1525283529,False
+567,4144,heartbreaking,1525283540,False
+567,4144,intimate,1525283535,False
+567,4144,loneliness,1525283527,False
+567,4144,long takes,1525283572,False
+567,4144,longing,1525283542,False
+567,4144,melancholic,1525283526,False
+567,4144,melancholy,1525283531,False
+567,4144,moody,1525283533,False
+567,4144,nocturnal,1525283537,False
+567,4144,romantic,1525283568,False
+567,4144,unique,1525283560,False
+567,4144,visually appealing,1525283544,False
+567,4144,visually stunning,1525283550,False
+567,4226,cerebral,1525282541,False
+567,4226,dreamlike,1525282545,False
+567,4552,"""artsy""",1525285878,False
+567,4552,atmospheric,1525285874,False
+567,4552,gritty,1525285880,False
+567,4552,hallucinatory,1525285875,False
+567,4552,surreal,1525285865,False
+567,4552,visually stunning,1525285872,False
+567,4878,atmospheric,1525282581,False
+567,4878,cerebral,1525282593,False
+567,4878,dreamlike,1525282577,False
+567,4878,enigmatic,1525282598,False
+567,4878,hallucinatory,1525282590,False
+567,4878,mental illness,1525282579,False
+567,4878,mindfuck,1525282602,False
+567,4878,philosophy,1525282583,False
+567,4878,psychological,1525282595,False
+567,4878,quirky,1525282588,False
+567,4878,surreal,1525282571,False
+567,4878,thought-provoking,1525282573,False
+567,4878,weird,1525282585,False
+567,5673,anger,1525282648,False
+567,5673,awkward,1525282635,False
+567,5673,bittersweet,1525282627,False
+567,5673,hallucinatory,1525282650,False
+567,5673,quirky,1525282629,False
+567,5673,sad,1525282646,False
+567,5673,surreal,1525282654,False
+567,5673,symbolism,1525282652,False
+567,5673,tense,1525282631,False
+567,5673,unconventional,1525282616,False
+567,5673,unique,1525282637,False
+567,5673,wistful,1525282643,False
+567,5690,beautiful,1525283799,False
+567,5690,downbeat,1525283801,False
+567,5690,grim,1525283797,False
+567,5690,poignant,1525283788,False
+567,5690,tear jerker,1525283804,False
+567,5690,tragedy,1525283795,False
+567,5690,tragic,1525283809,False
+567,6214,dark,1525283391,False
+567,6214,disturbing,1525283383,False
+567,6291,depressing,1525287038,False
+567,6291,melancholy,1525287040,False
+567,6291,sad,1525287050,False
+567,6377,heartwarming,1525286742,False
+567,6669,meditative,1525286218,False
+567,6669,philosophical,1525286214,False
+567,6669,poignant,1525286220,False
+567,6669,purposefulness,1525286216,False
+567,6818,atmospheric,1525282332,False
+567,6818,bleak,1525282333,False
+567,6818,disturbing,1525282337,False
+567,6818,gritty,1525282340,False
+567,6818,harsh,1525282335,False
+567,7024,bleak,1525283990,False
+567,7024,confrontational,1525284016,False
+567,7024,disturbing,1525283975,False
+567,7024,harsh,1525283987,False
+567,7024,haunting,1525284009,False
+567,7024,inhumane,1525284013,False
+567,7024,thought-provoking,1525283979,False
+567,7361,arthouse,1525282744,False
+567,7361,artistic,1525282751,False
+567,7361,atmospheric,1525282731,False
+567,7361,beautiful,1525282670,False
+567,7361,bittersweet,1525282677,False
+567,7361,colourful,1525282696,False
+567,7361,comedy,1525282701,False
+567,7361,dreamlike,1525282681,False
+567,7361,emotional,1525282667,False
+567,7361,feel-good,1525282786,False
+567,7361,happpiness,1525282735,False
+567,7361,humane,1525282811,False
+567,7361,insightful,1525282724,False
+567,7361,intelligent,1525282746,False
+567,7361,lovely,1525282737,False
+567,7361,melancholy,1525282692,False
+567,7361,mind-bending,1525282728,False
+567,7361,philosophy,1525282673,False
+567,7361,quirky,1525282687,False
+567,7361,quirky romantic,1525282715,False
+567,7361,romantic,1525282694,False
+567,7361,surreal,1525282704,False
+567,7361,surrealism,1525282683,False
+567,7361,thought-provoking,1525282689,False
+567,8335,heartbreaking,1525285746,False
+567,8477,post-apocalyptic,1525282477,False
+567,25771,mindfuck,1525282469,False
+567,25771,surreal,1525282464,False
+567,25771,surrealism,1525282466,False
+567,26717,boring,1525285892,False
+567,26717,psychedelic,1525285894,False
+567,26717,symbolic,1525285896,False
+567,27773,bizarre,1525283311,False
+567,27773,claustrophobic,1525283317,False
+567,27773,depressing,1525283303,False
+567,27773,disturbing,1525283306,False
+567,27773,hallucinatory,1525283304,False
+567,27773,paranoid,1525283318,False
+567,27773,surreal,1525283313,False
+567,27773,twisted,1525283339,False
+567,30810,heartwarming,1525284057,False
+567,30810,off-beat comedy,1525284048,False
+567,30810,quirky,1525284031,False
+567,30810,trippy,1525284067,False
+567,30810,visually appealing,1525284041,False
+567,30810,whimsical,1525284034,False
+567,40491,depression,1525282384,False
+567,45880,cinematography,1525287347,False
+567,45880,lyrical,1525287351,False
+567,48394,atmospheric,1525286824,False
+567,48394,bittersweet,1525286830,False
+567,48394,visually appealing,1525286827,False
+567,48780,atmospheric,1525286470,False
+567,48780,enigmatic,1525286468,False
+567,50872,clever,1525283885,False
+567,50872,inspirational,1525283888,False
+567,56782,atmospheric,1525283248,False
+567,56782,cerebral,1525283239,False
+567,56782,character study,1525283288,False
+567,56782,gritty,1525283242,False
+567,56782,intense,1525283245,False
+567,56782,long shots,1525283253,False
+567,56782,morality,1525283268,False
+567,56782,visually appealing,1525283236,False
+567,57502,abstract,1525285566,False
+567,57502,dark,1525285567,False
+567,57502,psychedelic,1525285561,False
+567,57502,surreal,1525285558,False
+567,58301,dark,1525283356,False
+567,58301,dark humor,1525283360,False
+567,58301,intelligent,1525283358,False
+567,58301,thought-provoking,1525283367,False
+567,58559,dark,1525285594,False
+567,58559,gritty,1525285601,False
+567,63062,emotional,1525286194,False
+567,68954,bittersweet,1525286758,False
+567,68954,emotional,1525286759,False
+567,68954,heartbreaking,1525286755,False
+567,68954,touching,1525286762,False
+567,71899,bittersweet,1525283044,False
+567,71899,black comedy,1525283050,False
+567,71899,character study,1525283036,False
+567,71899,dark comedy,1525283033,False
+567,71899,friendship,1525283029,False
+567,71899,loneliness,1525283039,False
+567,71899,mental illness,1525283031,False
+567,71899,philosophical,1525283034,False
+567,71899,poignant,1525283043,False
+567,71899,quirky,1525283048,False
+567,71899,sad,1525283041,False
+567,71899,sweet,1525283052,False
+567,71899,touching,1525283027,False
+567,74791,surreal,1525286112,False
+567,74791,whimsical,1525286110,False
+567,79132,cerebral,1525287390,False
+567,79132,dreamlike,1525287383,False
+567,79132,philosophy,1525287385,False
+567,79132,thought-provoking,1525287380,False
+567,80463,good dialogue,1525286347,False
+567,80463,loneliness,1525286325,False
+567,80463,witty,1525286317,False
+567,89745,fun,1525285537,False
+567,89745,great humor,1525285534,False
+567,89745,visually appealing,1525285532,False
+567,94959,quirky,1525286360,False
+567,95558,beautiful,1525287504,False
+567,95558,emotional,1525287499,False
+567,95558,poetic,1525287506,False
+567,96079,beautiful cinematography,1525287362,False
+567,96079,beautifully filmed,1525287364,False
+567,96079,cinematography,1525287366,False
+567,99764,moving,1525282453,False
+567,99764,philosopical,1525282451,False
+567,99764,surreal,1525282456,False
+567,99764,weird,1525282455,False
+567,99917,artistic,1525286643,False
+567,99917,artsy,1525286654,False
+567,99917,atmospheric,1525286652,False
+567,99917,beautiful,1525286645,False
+567,99917,dreamlike,1525286649,False
+567,99917,existentialism,1525286647,False
+567,104875,quirky,1525285913,False
+567,104944,emotional,1525285982,False
+567,104944,feel-good,1525285975,False
+567,104944,heartwarming,1525285984,False
+567,104944,mental illness,1525285990,False
+567,104944,touching,1525285973,False
+567,105504,suspense,1525286930,False
+567,105504,tense,1525286932,False
+567,106766,atmospheric,1525283920,False
+567,106766,cinematography,1525283924,False
+567,106766,depressing,1525283919,False
+567,106766,funny,1525283917,False
+567,107406,fatalistic,1525286785,False
+567,108932,cheeky,1525283702,False
+567,108932,clever,1525283675,False
+567,108932,colorful,1525283676,False
+567,108932,feel-good,1525283700,False
+567,108932,fun,1525283672,False
+567,108932,imaginative,1525283681,False
+567,108932,quirky,1525283678,False
+567,109487,bad dialogue,1525287562,False
+567,109487,philosophical issues,1525287571,False
+567,109487,thought-provoking,1525287567,False
+567,109487,visually appealing,1525287559,False
+567,112421,adorable,1525283433,False
+567,112421,black comedy,1525283421,False
+567,112421,eccentric,1525283427,False
+567,112421,introspection,1525283425,False
+567,112421,mental illness,1525283417,False
+567,112421,quirky,1525283419,False
+567,112552,inspirational,1525286276,False
+567,112552,inspiring,1525286278,False
+567,112552,intense,1525286274,False
+567,112852,funny,1525285382,False
+567,112852,great visuals,1525285333,False
+567,112852,humorous,1525285336,False
+567,112852,unlikely hero,1525285378,False
+567,113705,bittersweet,1525286093,False
+567,114627,atmospheric,1525286623,False
+567,114627,bizzare,1525286627,False
+567,114627,eerie,1525286621,False
+567,114627,symbolism,1525286619,False
+567,116797,inspirational,1525286868,False
+567,116797,intelligent,1525286865,False
+567,117877,philosophical,1525287615,False
+567,117877,trippy,1525287611,False
+567,117887,heartwarming,1525285938,False
+567,119145,slick,1525286728,False
+567,122882,beautiful,1525283844,False
+567,122882,cinematography,1525283853,False
+567,122882,visually appealing,1525283836,False
+567,122912,dark,1525282411,False
+567,122912,emotional,1525282392,False
+567,122912,sad,1525282400,False
+567,122912,visually appealing,1525282405,False
+567,122912,visually stunning,1525282403,False
+567,122916,awesome,1525285267,False
+567,122916,humor,1525285285,False
+567,122916,quirky,1525285291,False
+567,122916,unconventional,1525285265,False
+567,122916,white guilt,1525285281,False
+567,122918,fun,1525286132,False
+567,122922,visually appealing,1525287157,False
+567,127298,depressing,1525286249,False
+567,127298,understated,1525286256,False
+567,134130,smart,1525287677,False
+567,134170,funny,1525283492,False
+567,134170,ridiculous,1525283483,False
+567,134170,silly,1525283502,False
+567,138036,slick,1525287196,False
+567,138036,stylish,1525287190,False
+567,139385,cinematography,1525287409,False
+567,139385,visually appealing,1525287413,False
+567,139385,visually striking,1525287426,False
+567,139644,atmospheric,1525286568,False
+567,139644,tension,1525286565,False
+567,140174,moving,1525287480,False
+567,140174,touching,1525287482,False
+567,141890,moving,1525286977,False
+567,143367,contemplative,1525283159,False
+567,143367,philosophical,1525283157,False
+567,143367,thought-provoking,1525283155,False
+567,143367,tragic,1525283168,False
+567,148626,funny,1525287708,False
+567,148626,interesting,1525287704,False
+567,148626,witty,1525287702,False
+567,148881,existential,1525282419,False
+567,148881,surreal,1525282422,False
+567,152077,creepy,1525287447,False
+567,152077,suspense,1525287443,False
+567,153070,nightmare,1525282902,False
+567,155288,suspense,1525286165,False
+567,155288,thought-provoking,1525286163,False
+567,156605,quirky,1525283453,False
+567,156605,sweet,1525283455,False
+567,156605,understated,1525283456,False
+567,161634,intense,1525287241,False
+567,164179,beautiful visuals,1525285690,False
+567,164179,cerebral,1525285686,False
+567,164179,cinematography,1525285696,False
+567,164179,good cinematography,1525285706,False
+567,164179,smart,1525285699,False
+567,164179,thought-provoking,1525285688,False
+567,164179,visually appealing,1525285693,False
+567,164909,bittersweet,1525287656,False
+567,164909,visually appealing,1525287658,False
+567,167746,funny,1525285825,False
+567,167746,heartwarming,1525285833,False
+567,168252,dark,1525283942,False
+567,168252,emotional,1525283946,False
+567,168252,gritty,1525283940,False
+567,168252,heartbreaking,1525283948,False
+567,168252,predictible plot,1525283957,False
+567,170945,paranoia,1525286504,False
+567,170945,suspenseful,1525286501,False
+567,174055,brilliant,1525285239,False
+567,174055,inspiring,1525285236,False
+567,174055,tense,1525285229,False
+567,176371,atmospheric,1525283076,False
+567,176371,beautiful,1525283078,False
+567,176371,cinematography,1525283075,False
+567,176371,dark,1525283093,False
+567,176371,dreamlike,1525283084,False
+567,176371,existentialism,1525283080,False
+567,176371,moody,1525283086,False
+567,176371,philosophical,1525283089,False
+567,176419,allegorical,1525287584,False
+567,176419,uncomfortable,1525287588,False
+567,176419,unsettling,1525287586,False
+567,180031,atmospheric,1525284150,False
+567,180031,dreamlike,1525284163,False
+567,180985,bad music,1525285320,False
+573,248,bad,1186589145,True
+573,248,sinbad,1186589145,True
+573,413,comedy,1186588856,True
+573,540,bad,1186588897,True
+573,707,bad,1186588902,True
+573,836,seen at the cinema,1186588944,True
+573,1441,not seen,1186588856,True
+573,1779,good,1186588894,True
+573,1801,seen more than once,1186588917,True
+573,2116,classic,1186588944,True
+573,2431,bad,1186588902,True
+573,2662,classic,1186588962,True
+573,2951,bad,1186588901,True
+573,4015,bad,1186589039,True
+573,4343,really bad,1186589079,True
+573,4343,seann william scott,1186589079,True
+573,4446,sci-fi,1186588886,True
+573,4448,boring,1186589048,True
+573,5064,remake,1186589036,True
+573,5254,great movie,1186589125,True
+573,5254,wesley snipes,1186589125,True
+573,6016,not seen,1186588853,True
+573,6157,bad,1186589133,True
+573,6157,ben affleck,1186589133,True
+573,6373,classic,1186588855,True
+573,35836,best picture,1186589105,True
+573,35836,classic,1186589105,True
+573,35836,hilarious,1186589105,True
+573,35836,steve carell,1186589105,True
+573,52712,horrible acting,1186722048,True
+573,52712,interesting,1186722060,True
+599,293,action,1498456142,False
+599,293,assassin,1498456106,False
+599,293,assassination,1498456192,False
+599,293,assassins,1498456184,False
+599,293,awkward romance,1498456167,False
+599,293,corruption,1498456155,False
+599,293,crime,1498456141,False
+599,293,disturbing,1498456144,False
+599,293,drama,1498456149,False
+599,293,french,1498456150,False
+599,293,friendship,1498456139,False
+599,293,gary oldman,1498456130,False
+599,293,great acting,1498456128,False
+599,293,guns,1498456179,False
+599,293,hit men,1498456165,False
+599,293,hitman,1498456113,False
+599,293,humorous,1498456177,False
+599,293,imdb top 250,1498456175,False
+599,293,jean reno,1498456121,False
+599,293,lolita theme,1498456188,False
+599,293,loneliness,1498456186,False
+599,293,love story,1498456132,False
+599,293,luc besson,1498456137,False
+599,293,natalie portman,1498456126,False
+599,293,organized crime,1498456152,False
+599,293,police,1498456181,False
+599,293,police corruption,1498456159,False
+599,293,quirky,1498456135,False
+599,293,sniper,1498456182,False
+599,293,tense,1498456190,False
+599,293,touching,1498456147,False
+599,293,unique,1498456157,False
+599,296,1990s,1498456537,False
+599,296,achronological,1498456475,False
+599,296,action,1498456356,False
+599,296,action packed,1498456535,False
+599,296,aggressive,1498456533,False
+599,296,amazing,1498456678,False
+599,296,amazing dialogues,1498456473,False
+599,296,anthology,1498456531,False
+599,296,assassin,1498456382,False
+599,296,atmospheric,1498456376,False
+599,296,awesome,1498456559,False
+599,296,bad ass,1498456471,False
+599,296,bad language,1498456469,False
+599,296,bad-ass,1498456676,False
+599,296,bible,1498456675,False
+599,296,biblical references,1498456529,False
+599,296,big boys with guns,1498456673,False
+599,296,big name actors,1498456671,False
+599,296,black comedy,1498456350,False
+599,296,black humor,1498456481,False
+599,296,black humour,1498456670,False
+599,296,blood,1498456448,False
+599,296,blood splatters,1498456467,False
+599,296,bloody,1498456431,False
+599,296,bruce willis,1498456352,False
+599,296,brutality,1498456543,False
+599,296,casual violence,1498456669,False
+599,296,character development,1498456527,False
+599,296,characters,1498456466,False
+599,296,classic,1498456360,False
+599,296,classic movie,1498456667,False
+599,296,coke,1498456666,False
+599,296,comedy,1498456378,False
+599,296,conversation,1498456524,False
+599,296,cool,1498456405,False
+599,296,cool style,1498456664,False
+599,296,crime,1498456353,False
+599,296,crime scene scrubbing,1498456663,False
+599,296,cult,1498456391,False
+599,296,cult classic,1498456522,False
+599,296,cult film,1498456345,False
+599,296,dance,1498456661,False
+599,296,dancing,1498456464,False
+599,296,dark,1498456404,False
+599,296,dark comedy,1498456339,False
+599,296,dark humor,1498456385,False
+599,296,dialogue,1498456395,False
+599,296,different,1498456660,False
+599,296,diner,1498456658,False
+599,296,disjointed timeline,1498456444,False
+599,296,disturbing,1498456521,False
+599,296,drama,1498456561,False
+599,296,drug overdose,1498456656,False
+599,296,drugs,1498456348,False
+599,296,drugs & music,1498456655,False
+599,296,ensemble cast,1498456419,False
+599,296,entertaining,1498456519,False
+599,296,entirely dialogue,1498456429,False
+599,296,episodic,1498456517,False
+599,296,exciting,1498456427,False
+599,296,fast paced,1498456436,False
+599,296,fast-paced,1498456515,False
+599,296,film noir,1498456653,False
+599,296,film-noir,1498456622,False
+599,296,foul language,1498456686,False
+599,296,fun,1498456421,False
+599,296,funny,1498456383,False
+599,296,gangster,1498456389,False
+599,296,gangsters,1498456406,False
+599,296,genius,1498456589,False
+599,296,golden watch,1498456513,False
+599,296,good dialogue,1498456372,False
+599,296,good music,1498456396,False
+599,296,gore,1498456511,False
+599,296,great acting,1498456509,False
+599,296,great dialogue,1498456402,False
+599,296,great soundtrack,1498456380,False
+599,296,gritty,1498456426,False
+599,296,guns,1498456450,False
+599,296,harvey keitel,1498456684,False
+599,296,heroin,1498456483,False
+599,296,highly quotable,1498456400,False
+599,296,hit men,1498456412,False
+599,296,hitman,1498456505,False
+599,296,homosexuality,1498456562,False
+599,296,humour,1498456564,False
+599,296,iconic,1498456488,False
+599,296,imdb top 250,1498456388,False
+599,296,innovative,1498456490,False
+599,296,intellectual,1498456565,False
+599,296,intelligent,1498456462,False
+599,296,intense,1498456411,False
+599,296,interesting,1498456541,False
+599,296,intertwining storylines,1498456460,False
+599,296,interwoven storylines,1498456567,False
+599,296,ironic,1498456491,False
+599,296,irony,1498456458,False
+599,296,john travolta,1498456374,False
+599,296,killer-as-protagonist,1498456494,False
+599,296,los angeles,1498456569,False
+599,296,mafia,1498456414,False
+599,296,masterpiece,1498456371,False
+599,296,meaningless violence,1498456571,False
+599,296,milkshake,1498456572,False
+599,296,mobster,1498456574,False
+599,296,mobsters,1498456575,False
+599,296,monologue,1498456577,False
+599,296,motherfucker,1498456497,False
+599,296,multiple stories,1498456498,False
+599,296,multiple storylines,1498456343,False
+599,296,neo-noir,1498456486,False
+599,296,noir,1498456408,False
+599,296,non-linear,1498456367,False
+599,296,non-linear timeline,1498456578,False
+599,296,nonlinear,1498456341,False
+599,296,nonlinear narrative,1498456457,False
+599,296,nonlinear storyline,1498456580,False
+599,296,nonlinear timeline,1498456581,False
+599,296,notable soundtrack,1498456393,False
+599,296,offensive,1498456583,False
+599,296,organised crime,1498456585,False
+599,296,organized crime,1498456363,False
+599,296,original,1498456479,False
+599,296,original plot,1498456455,False
+599,296,out of order,1498456586,False
+599,296,palme d'or,1498456690,False
+599,296,parody,1498456591,False
+599,296,philosophical,1498456500,False
+599,296,pop culture references,1498456478,False
+599,296,psychological,1498456593,False
+599,296,pulp,1498456484,False
+599,296,quentin tarantino,1498456338,False
+599,296,quirky,1498456364,False
+599,296,quotable,1498456446,False
+599,296,r:disturbing violent content including rape,1498456502,False
+599,296,r:disturbing violent images,1498456595,False
+599,296,r:graphic sexuality,1498456597,False
+599,296,r:some violence,1498456599,False
+599,296,r:strong bloody violence,1498456601,False
+599,296,r:strong language,1498456452,False
+599,296,r:sustained strong stylized violence,1498456603,False
+599,296,r:violence,1498456424,False
+599,296,random,1498456503,False
+599,296,rape,1498456417,False
+599,296,retro,1498456442,False
+599,296,roger avary,1498456682,False
+599,296,royal with cheese,1498456610,False
+599,296,samuel l. jackson,1498456342,False
+599,296,sarcasm,1498456612,False
+599,296,satire,1498456614,False
+599,296,sexy,1498456615,False
+599,296,smart writing,1498456617,False
+599,296,sophisticated,1498456618,False
+599,296,soundtrack,1498456439,False
+599,296,splatter,1498456620,False
+599,296,steve buscemi,1498456694,False
+599,296,storytelling,1498456375,False
+599,296,stylish,1498456398,False
+599,296,stylized,1498456354,False
+599,296,suspense,1498456680,False
+599,296,tarantino,1498456358,False
+599,296,thought-provoking,1498456638,False
+599,296,thriller,1498456415,False
+599,296,travolta,1498456539,False
+599,296,twist ending,1498456639,False
+599,296,uma thurman,1498456370,False
+599,296,unique,1498456641,False
+599,296,unpredictable,1498456476,False
+599,296,unusual,1498456642,False
+599,296,very funny,1498456434,False
+599,296,violence,1498456347,False
+599,296,violent,1498456366,False
+599,296,witty,1498456437,False
+599,924,aliens,1498456783,False
+599,924,apes,1498456822,False
+599,924,arthur c. clarke,1498456786,False
+599,924,artificial intelligence,1498456752,False
+599,924,atmospheric,1498456757,False
+599,924,cinematography,1498456766,False
+599,924,classic,1498456774,False
+599,924,computer,1498456793,False
+599,924,confusing ending,1498456779,False
+599,924,cult film,1498456771,False
+599,924,dull,1498456811,False
+599,924,future,1498456770,False
+599,924,futuristic,1498456776,False
+599,924,imdb top 250,1498456804,False
+599,924,masterpiece,1498456762,False
+599,924,meditative,1498456768,False
+599,924,music,1498456773,False
+599,924,mystery,1498456802,False
+599,924,oscar (best effects - visual effects),1498456791,False
+599,924,overrated,1498456813,False
+599,924,philosophical,1498456759,False
+599,924,relaxing,1498456798,False
+599,924,revolutionary,1498456794,False
+599,924,robots,1498456781,False
+599,924,sci-fi,1498456751,False
+599,924,setting:space/space ship,1498456796,False
+599,924,slow,1498456765,False
+599,924,slow paced,1498456806,False
+599,924,soundtrack,1498456785,False
+599,924,space,1498456756,False
+599,924,space travel,1498456790,False
+599,924,spacecraft,1498456788,False
+599,924,stanley kubrick,1498456754,False
+599,924,superb soundtrack,1498456825,False
+599,924,surreal,1498456763,False
+599,924,technology,1498456827,False
+599,924,tedious,1498456814,False
+599,924,visual,1498456799,False
+599,924,visually appealing,1498456760,False
+599,1732,black comedy,1498456261,False
+599,1732,bowling,1498456271,False
+599,1732,classic,1498456304,False
+599,1732,coen brothers,1498456256,False
+599,1732,comedy,1498456268,False
+599,1732,crime,1498456292,False
+599,1732,cult classic,1498456280,False
+599,1732,cult film,1498456260,False
+599,1732,dark comedy,1498456258,False
+599,1732,deadpan,1498456303,False
+599,1732,drugs,1498456286,False
+599,1732,funny,1498456291,False
+599,1732,great dialogue,1498456264,False
+599,1732,great soundtrack,1498456283,False
+599,1732,highly quotable,1498456296,False
+599,1732,imdb top 250,1498456301,False
+599,1732,jeff bridges,1498456269,False
+599,1732,john goodman,1498456278,False
+599,1732,julianne moore,1498456294,False
+599,1732,kidnapping,1498456299,False
+599,1732,marijuana,1498456281,False
+599,1732,nudity (full frontal),1498456288,False
+599,1732,off-beat comedy,1498456273,False
+599,1732,philip seymour hoffman,1498456275,False
+599,1732,quirky,1498456263,False
+599,1732,ransom,1498456308,False
+599,1732,rug,1498456306,False
+599,1732,sarcasm,1498456285,False
+599,1732,satirical,1498456266,False
+599,1732,steve buscemi,1498456276,False
+599,1732,violence,1498456297,False
+599,2959,action,1498456930,False
+599,2959,atmospheric,1498456906,False
+599,2959,based on a book,1498456916,False
+599,2959,brad pitt,1498456893,False
+599,2959,challenging,1498456963,False
+599,2959,chuck palahniuk,1498456949,False
+599,2959,classic,1498456925,False
+599,2959,clever,1498456960,False
+599,2959,complicated,1498456923,False
+599,2959,consumerism,1498456965,False
+599,2959,crime,1498456935,False
+599,2959,dark,1498456928,False
+599,2959,dark comedy,1498456891,False
+599,2959,david fincher,1498456926,False
+599,2959,disturbing,1498456908,False
+599,2959,double life,1498456958,False
+599,2959,edward norton,1498456896,False
+599,2959,fighting,1498456937,False
+599,2959,great acting,1498456951,False
+599,2959,helena bonham carter,1498456939,False
+599,2959,imaginary friend,1498456945,False
+599,2959,imdb top 250,1498456941,False
+599,2959,mental illness,1498456903,False
+599,2959,mind-blowing,1498456955,False
+599,2959,mindfuck,1498456912,False
+599,2959,narrated,1498456934,False
+599,2959,nudity (topless),1498456962,False
+599,2959,palahnuik,1498456948,False
+599,2959,philosophical,1498456911,False
+599,2959,philosophy,1498456898,False
+599,2959,postmodern,1498456954,False
+599,2959,powerful ending,1498456921,False
+599,2959,psychological,1498456909,False
+599,2959,psychological thriller,1498456953,False
+599,2959,psychology,1498456890,False
+599,2959,quirky,1498456918,False
+599,2959,satirical,1498456920,False
+599,2959,schizophrenia,1498456967,False
+599,2959,social commentary,1498456894,False
+599,2959,societal criticism,1498456946,False
+599,2959,stylized,1498456932,False
+599,2959,surreal,1498456900,False
+599,2959,terrorism,1498456966,False
+599,2959,thought-provoking,1498456901,False
+599,2959,twist,1498456943,False
+599,2959,twist ending,1498456888,False
+599,2959,violence,1498456904,False
+599,2959,violent,1498456914,False
+600,273,gothic,1237739064,True
+606,1357,music,1176765393,True
+606,1948,british,1177512649,True
+606,3578,romans,1173212944,True
+606,5694,70mm,1175638092,True
+606,6107,world war ii,1178473747,True
+606,7382,for katie,1171234019,True
+606,7936,austere,1173392334,True
+610,3265,gun fu,1493843984,False
+610,3265,heroic bloodshed,1493843978,False
+610,168248,heroic bloodshed,1493844270,False

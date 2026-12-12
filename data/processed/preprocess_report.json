@@ -1,0 +1,84 @@
+{
+  "dataset_sha256": "696d65a3dfceac7c45750ad32df2c259311949efec81f0f144fdfb91ebc9e436",
+  "generated_at_utc": "2026-12-11T09:04:06+00:00",
+  "ratings_validation": {
+    "rows_in": 100836,
+    "missing_values": 0,
+    "invalid_rating_values": 0,
+    "invalid_timestamps": 0,
+    "duplicate_user_movie_rows": 0,
+    "rows_out": 100836,
+    "ratings_with_unknown_movie": 0
+  },
+  "movies": {
+    "rows": 9742,
+    "movies_without_year": 12,
+    "movies_without_genres": 34,
+    "movies_without_tmdb_id": 8,
+    "duplicate_tmdb_ids": [
+      {
+        "movieId": 6003,
+        "title": "Confessions of a Dangerous Mind (2002)",
+        "tmdbId": 4912.0
+      },
+      {
+        "movieId": 144606,
+        "title": "Confessions of a Dangerous Mind (2002)",
+        "tmdbId": 4912.0
+      }
+    ]
+  },
+  "tags": {
+    "rows": 3683,
+    "train_eligible_rows": 2443
+  },
+  "split": {
+    "method": "global chronological cutoffs (timestamp quantiles)",
+    "target_fractions": {
+      "train": 0.8,
+      "val": 0.1,
+      "test": 0.1
+    },
+    "train_cutoff_ts": 1458635171,
+    "val_cutoff_ts": 1498029450,
+    "train_cutoff_utc": "2016-03-22T08:26:11+00:00",
+    "val_cutoff_utc": "2017-06-21T07:17:30+00:00",
+    "train": {
+      "ratings": 80668,
+      "fraction": 0.8,
+      "users": 522,
+      "movies": 7867,
+      "first_utc": "1996-03-29T18:36:55+00:00",
+      "last_utc": "2016-03-22T08:26:02+00:00"
+    },
+    "val": {
+      "ratings": 10084,
+      "fraction": 0.1,
+      "users": 62,
+      "movies": 3261,
+      "first_utc": "2016-03-22T08:26:11+00:00",
+      "last_utc": "2017-06-21T07:17:25+00:00",
+      "cold_start_users": 41,
+      "warm_users": 21,
+      "cold_start_items_not_in_train": 719,
+      "ratings_on_cold_items": 1015
+    },
+    "test": {
+      "ratings": 10084,
+      "fraction": 0.1,
+      "users": 74,
+      "movies": 4428,
+      "first_utc": "2017-06-21T07:17:30+00:00",
+      "last_utc": "2018-09-24T14:27:30+00:00",
+      "cold_start_users": 47,
+      "warm_users": 27,
+      "cold_start_items_not_in_train": 1347,
+      "ratings_on_cold_items": 2029
+    }
+  },
+  "sparsity": {
+    "users": 610,
+    "movies_rated": 9724,
+    "density": 0.016999683055613623
+  }
+}

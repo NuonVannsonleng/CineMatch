@@ -1,0 +1,24 @@
+# Optional containerised run. Train the models first (scripts/run_pipeline.*), then:
+#   docker compose up --build
+# Web: http://localhost:8080   API docs: http://localhost:8000/docs
+services:
+  api:
+    build: { context: ., dockerfile: docker/backend.Dockerfile }
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////app/data/app/cinematch.db
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+    volumes:
+      - appdata:/app/data/app
+      - tmdbcache:/app/data/cache
+    ports: ["8000:8000"]
+  web:
+    build:
+      context: frontend
+      dockerfile: ../docker/frontend.Dockerfile
+      args: { VITE_API_URL: "http://localhost:8000/api/v1" }
+    ports: ["8080:80"]
+    depends_on: [api]
+volumes:
+  appdata:
+  tmdbcache:

@@ -1,0 +1,29 @@
+{
+  "purpose": "person-driven features only (If you like <person>); not tuned on ratings",
+  "credit_weight": 1.0,
+  "group_weights": {
+    "cast": 1.0,
+    "director": 1.0,
+    "writer": 0.6,
+    "producer": 0.4,
+    "studio": 0.3,
+    "composer": 0.4,
+    "crew": 0.3
+  },
+  "min_person_df": 2,
+  "n_features": 17641,
+  "people_features": {
+    "cast": 8050,
+    "director": 1599,
+    "writer": 2268,
+    "producer": 2036,
+    "studio": 701,
+    "composer": 865,
+    "crew": 1706
+  },
+  "catalog_ids_sha256": "3bbdc196c02941277aa1c52e44d6382e72204f656c2b276ad052563bcf328d3b",
+  "file_sha256": {
+    "content_model": "f351a9aa0dbdf476ba99fe8fa6b3107c92c00c4c46c6c4f947d59d152fcb431d",
+    "features": "9720f39b31122744289ef4ee4e5e717ba1ee0417e6a16e39174db1b3b8ae49ca"
+  }
+}

@@ -1,0 +1,11 @@
+[project]
+name = "cinematch"
+version = "1.0.0"
+description = "CineMatch — hybrid movie recommendation system (MovieLens + optional TMDB metadata)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["ml/tests", "backend/tests"]
+pythonpath = [".", "backend"]
+addopts = "-q"
+filterwarnings = ["ignore::UserWarning"]

@@ -1,0 +1,59 @@
+{
+  "rating_counts": {
+    "0.5": 1370,
+    "1.0": 2811,
+    "1.5": 1791,
+    "2.0": 7551,
+    "2.5": 5550,
+    "3.0": 20047,
+    "3.5": 13136,
+    "4.0": 26818,
+    "4.5": 8551,
+    "5.0": 13211
+  },
+  "rating_mean": 3.501556983616962,
+  "ratings_per_genre": {
+    "Drama": 41928,
+    "Comedy": 39053,
+    "Action": 30635,
+    "Thriller": 26452,
+    "Adventure": 24161,
+    "Romance": 18124,
+    "Sci-Fi": 17243,
+    "Crime": 16681,
+    "Fantasy": 11834,
+    "Children": 9208,
+    "Mystery": 7674,
+    "Horror": 7291,
+    "Animation": 6988,
+    "War": 4859,
+    "IMAX": 4145,
+    "Musical": 4138,
+    "Western": 1930,
+    "Documentary": 1219,
+    "Film-Noir": 870
+  },
+  "ratings_per_user": {
+    "min": 20,
+    "median": 70.5,
+    "max": 2698
+  },
+  "ratings_per_movie": {
+    "min": 1,
+    "median": 3.0,
+    "max": 329,
+    "movies_with_1_rating": 3446
+  },
+  "matrix": {
+    "users": 610,
+    "movies": 9724,
+    "nnz": 100836,
+    "density": 0.016999683055613623,
+    "sparsity": 0.9830003169443864
+  },
+  "split_counts": {
+    "train": 80668,
+    "val": 10084,
+    "test": 10084
+  }
+}

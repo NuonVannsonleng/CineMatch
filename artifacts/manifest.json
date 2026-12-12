@@ -1,0 +1,371 @@
+{
+  "model_version": "1.2.0+696d65a3.s42",
+  "created_at_utc": "2026-12-11T13:22:50+00:00",
+  "dataset": {
+    "name": "ml-latest-small",
+    "sha256": "696d65a3dfceac7c45750ad32df2c259311949efec81f0f144fdfb91ebc9e436",
+    "row_counts": {
+      "movies": 9742,
+      "ratings": 100836,
+      "unique_users": 610,
+      "unique_rated_movies": 9724,
+      "tags": 3683,
+      "links": 9742
+    }
+  },
+  "config": {
+    "seed": 42,
+    "split": {
+      "train_frac": 0.8,
+      "val_frac": 0.1
+    },
+    "popularity": {
+      "min_votes_quantile": 0.8,
+      "quantile_grid": [
+        0.5,
+        0.8,
+        0.9,
+        0.95,
+        0.99,
+        0.995,
+        0.999
+      ],
+      "half_life_grid_days": [
+        null,
+        90.0,
+        180.0,
+        365.0,
+        730.0,
+        1460.0
+      ]
+    },
+    "content": {
+      "genre_weight": 1.0,
+      "tag_weight": 0.6,
+      "year_weight": 0.25,
+      "min_tag_df": 2,
+      "like_threshold": 4.0,
+      "credit_weight_grid": [
+        0.0,
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "min_person_df": 2
+    },
+    "mf": {
+      "factors_grid": [
+        16,
+        32,
+        64
+      ],
+      "lr_grid": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "reg_grid": [
+        0.02,
+        0.05,
+        0.1
+      ],
+      "max_epochs": 60,
+      "patience": 5,
+      "init_std": 0.1,
+      "foldin_lambda_grid": [
+        0.5,
+        1.0,
+        2.0,
+        5.0,
+        10.0,
+        20.0,
+        50.0
+      ]
+    },
+    "hybrid": {
+      "alpha_grid": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "min_support_grid": [
+        1,
+        5,
+        10,
+        20,
+        50
+      ],
+      "pop_weight_grid": [
+        0.0,
+        0.25,
+        0.5
+      ]
+    },
+    "eval": {
+      "ks": [
+        1,
+        3,
+        5,
+        10,
+        20
+      ],
+      "primary_k": 10,
+      "min_history_for_warm": 1
+    },
+    "refit": {
+      "enabled": true
+    }
+  },
+  "quick_mode": false,
+  "catalog_movies": 9742,
+  "mf": {
+    "n_factors": 16,
+    "lr": 0.02,
+    "reg": 0.02,
+    "best_epoch": 9,
+    "best_val_rmse": 0.9411188776303366
+  },
+  "validation_ndcg@10_warm": {
+    "popularity": 0.07940506767860674,
+    "content": 0.01514308055466895,
+    "mf": 0.010666931500722645,
+    "hybrid": 0.06453432997240381
+  },
+  "default_personalized_mode": "hybrid",
+  "hybrid_selection": {
+    "alpha": 0.5,
+    "pop_weight": 0.5,
+    "min_support": 1,
+    "rule": "one-standard-error rule on validation NDCG@10 (warm users); prefer alpha nearest 0.5, then smallest min_support, then smallest popularity blend",
+    "best_mean_setting": {
+      "alpha": 0.25,
+      "pop_weight": 0.5,
+      "min_support": 10,
+      "ndcg@10": 0.07413682641146906,
+      "ndcg@10_se": 0.026379078076724547,
+      "precision@10": 0.06190476190476192,
+      "recall@10": 0.04680293387427075
+    },
+    "within_one_se": 29
+  },
+  "selection_rule": "default mode = highest validation NDCG@10 on warm users (ties prefer hybrid); default personalized mode = best of content/mf/hybrid on the same metric; test set unused",
+  "stage": "final (refit on train + validation with every setting frozen; served and tested)",
+  "training_window": {
+    "ratings": 90752,
+    "end_utc": "2017-06-21T07:17:30+00:00"
+  },
+  "training_catalog_movies": 8586,
+  "training_users": 563,
+  "content": {
+    "n_features": 416,
+    "genre_vocab": [
+      "action",
+      "adventure",
+      "animation",
+      "children",
+      "comedy",
+      "crime",
+      "documentary",
+      "drama",
+      "fantasy",
+      "film_noir",
+      "horror",
+      "imax",
+      "musical",
+      "mystery",
+      "romance",
+      "sci_fi",
+      "thriller",
+      "war",
+      "western"
+    ],
+    "credit_weight": 0.0,
+    "people_features": {}
+  },
+  "popularity": {
+    "min_votes_quantile": 0.999,
+    "half_life_days": 1460.0,
+    "min_votes": 67.23427352776356,
+    "global_mean": 3.518963769393512
+  },
+  "refit": {
+    "window": "train + validation",
+    "end_utc": "2017-06-21T07:17:30+00:00",
+    "ratings": 90752,
+    "users": 563,
+    "items": 8586,
+    "epochs": 9
+  },
+  "training_seconds": 314.1605950999999,
+  "alpha": 0.5,
+  "foldin_lambda": 20.0,
+  "min_cf_ratings": 3,
+  "min_support": 1,
+  "pop_weight": 0.5,
+  "default_mode": "popularity",
+  "file_sha256": {
+    "content_model": "62288a1e15ad53c654e856affc631d6be832170955318bfb07f7d800ee946ff8",
+    "content_features": "625b47ade4876c74e79875ba3261806e59138aa0dc7a74b0d26d012d5c519acd",
+    "catalog": "5e7bf64ba75535eca47548ef98b2bee3004364f705b82d23937ee0aed1f70c45",
+    "mf": "61dfb26b25cb52ab435de9e68f2d382510eba47a65c50253504536698a1bfce2",
+    "popularity": "73dc32bba1159b2bc85d5da16d045c0c0548c2510dfbb4efd16e9edb67e2db24"
+  },
+  "evaluation": {
+    "test_warm": {
+      "popularity": {
+        "precision@1": 0.24,
+        "recall@1": 0.02126135265700483,
+        "ndcg@1": 0.24,
+        "precision@3": 0.14666666666666664,
+        "recall@3": 0.029956280193236717,
+        "ndcg@3": 0.16447017068409614,
+        "precision@5": 0.128,
+        "recall@5": 0.0379405719183419,
+        "ndcg@5": 0.14834583383848401,
+        "precision@10": 0.11199999999999999,
+        "recall@10": 0.05771889349419336,
+        "ndcg@10": 0.13576788074564367,
+        "precision@20": 0.11,
+        "recall@20": 0.08375232975932059,
+        "ndcg@20": 0.14100373618140916,
+        "users": 25,
+        "catalog_coverage_at_10": 0.00803633822501747,
+        "fallback_rate": 0.0,
+        "latency_ms_mean": 0.8096239999940735,
+        "latency_ms_p95": 0.981339999816555
+      },
+      "content": {
+        "precision@1": 0.08,
+        "recall@1": 0.0025970149253731344,
+        "ndcg@1": 0.08,
+        "precision@3": 0.04,
+        "recall@3": 0.002922218177405655,
+        "ndcg@3": 0.049385574520455125,
+        "precision@5": 0.032,
+        "recall@5": 0.012922218177405655,
+        "ndcg@5": 0.0417330517403826,
+        "precision@10": 0.024000000000000004,
+        "recall@10": 0.014116248028151923,
+        "ndcg@10": 0.03478734961005077,
+        "precision@20": 0.016,
+        "recall@20": 0.015038466205557578,
+        "ndcg@20": 0.027467530999533352,
+        "users": 25,
+        "catalog_coverage_at_10": 0.017936175168879572,
+        "fallback_rate": 0.0,
+        "latency_ms_mean": 1.2389040000016394,
+        "latency_ms_p95": 1.6030199999477186
+      },
+      "mf": {
+        "precision@1": 0.04,
+        "recall@1": 0.0008,
+        "ndcg@1": 0.04,
+        "precision@3": 0.06666666666666667,
+        "recall@3": 0.0036421762156957148,
+        "ndcg@3": 0.05877114904091025,
+        "precision@5": 0.055999999999999994,
+        "recall@5": 0.00888662066014016,
+        "ndcg@5": 0.05416093910415923,
+        "precision@10": 0.04000000000000001,
+        "recall@10": 0.01712575109492277,
+        "ndcg@10": 0.04362994710308739,
+        "precision@20": 0.03,
+        "recall@20": 0.022948931708916844,
+        "ndcg@20": 0.037919757968642796,
+        "users": 25,
+        "catalog_coverage_at_10": 0.011996273002562311,
+        "fallback_rate": 0.0,
+        "latency_ms_mean": 1.1967519999598153,
+        "latency_ms_p95": 1.414680000016233
+      },
+      "hybrid": {
+        "precision@1": 0.24,
+        "recall@1": 0.02126135265700483,
+        "ndcg@1": 0.24,
+        "precision@3": 0.21333333333333332,
+        "recall@3": 0.03509547133430556,
+        "ndcg@3": 0.21385574520455125,
+        "precision@5": 0.2,
+        "recall@5": 0.048182023198526346,
+        "ndcg@5": 0.20621997503815825,
+        "precision@10": 0.14800000000000002,
+        "recall@10": 0.06191315680120022,
+        "ndcg@10": 0.1724278240663928,
+        "precision@20": 0.10200000000000001,
+        "recall@20": 0.08085700664574759,
+        "ndcg@20": 0.14756695900499756,
+        "users": 25,
+        "catalog_coverage_at_10": 0.01001630561378989,
+        "fallback_rate": 0.0,
+        "latency_ms_mean": 1.6320799999812152,
+        "latency_ms_p95": 1.8828799999027976
+      }
+    },
+    "rating_test": {
+      "n_ratings": 1290,
+      "n_users": 27,
+      "global_mean": {
+        "rmse": 0.9079763299844366,
+        "mae": 0.72479583169329
+      },
+      "popularity_bayesian_mean": {
+        "rmse": 0.8901532005355685,
+        "mae": 0.7115956085233159
+      },
+      "mf": {
+        "rmse": 0.8341578919052809,
+        "mae": 0.6222007862951456
+      },
+      "accuracy": {
+        "global_mean": {
+          "rmse": 0.9079763299844366,
+          "mae": 0.72479583169329,
+          "within_0_5": 0.46744186046511627,
+          "within_1": 0.7821705426356589,
+          "like_accuracy": 0.4077519379844961,
+          "majority_like_baseline": 0.5922480620155038,
+          "n": 1290
+        },
+        "popularity_bayesian_mean": {
+          "rmse": 0.8901532005355685,
+          "mae": 0.7115956085233159,
+          "within_0_5": 0.4573643410852713,
+          "within_1": 0.7689922480620155,
+          "like_accuracy": 0.42403100775193797,
+          "majority_like_baseline": 0.5922480620155038,
+          "n": 1290
+        },
+        "mf": {
+          "rmse": 0.8341578919052809,
+          "mae": 0.6222007862951456,
+          "within_0_5": 0.5093023255813953,
+          "within_1": 0.8147286821705426,
+          "like_accuracy": 0.6488372093023256,
+          "majority_like_baseline": 0.5922480620155038,
+          "n": 1290
+        }
+      }
+    },
+    "cohorts": {
+      "validation": {
+        "eligible_users": 62,
+        "warm_users": 21,
+        "cold_users": 41,
+        "users_in_split": 62,
+        "excluded_users_no_relevant_training_catalog_items": 0
+      },
+      "test": {
+        "eligible_users": 72,
+        "warm_users": 25,
+        "cold_users": 47,
+        "users_in_split": 74,
+        "excluded_users_no_relevant_training_catalog_items": 2
+      }
+    },
+    "evaluated_at_utc": "2026-12-11T13:24:18+00:00"
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "model_version": "1.0.0+696d65a3.s42",
+  "created_at_utc": "2026-12-11T08:44:17+00:00",
+  "dataset": {
+    "name": "ml-latest-small",
+    "sha256": "696d65a3dfceac7c45750ad32df2c259311949efec81f0f144fdfb91ebc9e436",
+    "row_counts": {
+      "movies": 9742,
+      "ratings": 100836,
+      "unique_users": 610,
+      "unique_rated_movies": 9724,
+      "tags": 3683,
+      "links": 9742
+    }
+  },
+  "config": {
+    "seed": 42,
+    "split": {
+      "train_frac": 0.8,
+      "val_frac": 0.1
+    },
+    "popularity": {
+      "min_votes_quantile": 0.8,
+      "quantile_grid": [
+        0.5,
+        0.8,
+        0.9,
+        0.95,
+        0.99,
+        0.995,
+        0.999
+      ]
+    },
+    "content": {
+      "genre_weight": 1.0,
+      "tag_weight": 0.6,
+      "year_weight": 0.25,
+      "min_tag_df": 2,
+      "like_threshold": 4.0
+    },
+    "mf": {
+      "factors_grid": [
+        16,
+        32,
+        64
+      ],
+      "lr_grid": [
+        0.005,
+        0.01
+      ],
+      "reg_grid": [
+        0.02,
+        0.05
+      ],
+      "max_epochs": 40,
+      "patience": 3,
+      "init_std": 0.1,
+      "foldin_lambda_grid": [
+        0.5,
+        1.0,
+        2.0,
+        5.0,
+        10.0,
+        20.0,
+        50.0
+      ]
+    },
+    "hybrid": {
+      "alpha_grid": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "min_support_grid": [
+        1,
+        5,
+        10,
+        20,
+        50
+      ]
+    },
+    "eval": {
+      "ks": [
+        1,
+        3,
+        5,
+        10,
+        20
+      ],
+      "primary_k": 10,
+      "min_history_for_warm": 1
+    }
+  },
+  "quick_mode": false,
+  "catalog_movies": 9742,
+  "training_catalog_movies": 7867,
+  "training_users": 522,
+  "content": {
+    "n_features": 402,
+    "genre_vocab": [
+      "action",
+      "adventure",
+      "animation",
+      "children",
+      "comedy",
+      "crime",
+      "documentary",
+      "drama",
+      "fantasy",
+      "film_noir",
+      "horror",
+      "imax",
+      "musical",
+      "mystery",
+      "romance",
+      "sci_fi",
+      "thriller",
+      "war",
+      "western"
+    ]
+  },
+  "mf": {
+    "n_factors": 16,
+    "lr": 0.01,
+    "reg": 0.02,
+    "best_epoch": 19,
+    "best_val_rmse": 0.9453227180425186
+  },
+  "popularity": {
+    "min_votes_quantile": 0.999,
+    "min_votes": 200.8040000000001,
+    "global_mean": 3.5084791986909307
+  },
+  "validation_ndcg@10_warm": {
+    "popularity": 0.04458855220016936,
+    "content": 0.020523737246930168,
+    "mf": 0.012908974808237137,
+    "hybrid": 0.02581153835651805
+  },
+  "default_personalized_mode": "hybrid",
+  "hybrid_selection": {
+    "alpha": 0.5,
+    "min_support": 10,
+    "rule": "one-standard-error rule on validation NDCG@10 (warm users); prefer alpha nearest 0.5, then smallest min_support",
+    "best_mean_setting": {
+      "alpha": 0.0,
+      "min_support": 50,
+      "ndcg@10": 0.04377811885711039,
+      "ndcg@10_se": 0.022685524809748926,
+      "precision@10": 0.047619047619047616,
+      "recall@10": 0.021056827415712433
+    },
+    "within_one_se": 11
+  },
+  "selection_rule": "default mode = highest validation NDCG@10 on warm users (ties prefer hybrid); default personalized mode = best of content/mf/hybrid on the same metric; test set unused",
+  "training_seconds": 95.13071090000085,
+  "alpha": 0.5,
+  "foldin_lambda": 20.0,
+  "min_cf_ratings": 3,
+  "min_support": 10,
+  "default_mode": "popularity",
+  "file_sha256": {
+    "content_model": "434901fed962c552c25488bb61f8a1df4320da8cba7eba904e5c1626d81bdbc1",
+    "content_features": "5880830c6b03cc2aeae16109c3630af5e2a4915c895ccd32865a3d1e9b4e24b0",
+    "catalog": "5e7bf64ba75535eca47548ef98b2bee3004364f705b82d23937ee0aed1f70c45",
+    "mf": "e2b400de6879f3a78a54d521d4d32caeb8c2f6e9e2a35346013412755898313d",
+    "popularity": "993c66a5753f5449c39098732e41a84d883609230a90366dde3b0fc40bbcf938"
+  },
+  "evaluation": {
+    "test_warm": {
+      "popularity": {
+        "precision@1": 0.12,
+        "recall@1": 0.005263440860215054,
+        "ndcg@1": 0.12,
+        "precision@3": 0.12,
+        "recall@3": 0.018566471163245356,
+        "ndcg@3": 0.12,
+        "precision@5": 0.12,
+        "recall@5": 0.033937284560374543,
+        "ndcg@5": 0.12118906178642916,
+        "precision@10": 0.09600000000000002,
+        "recall@10": 0.05172251237191815,
+        "ndcg@10": 0.10758422805094207,
+        "precision@20": 0.086,
+        "recall@20": 0.07874298700880868,
+        "ndcg@20": 0.11054439597648331,
+        "users": 25,
+        "catalog_coverage_at_10": 0.00864370153807042,
+        "fallback_rate": 0.0,
+        "latency_ms_mean": 0.592251999914879,
+        "latency_ms_p95": 0.7263000014063437
+      },
+      "content": {
+        "precision@1": 0.08,
+        "recall@1": 0.002689655172413793,
+        "ndcg@1": 0.08,
+        "precision@3": 0.04,
+        "recall@3": 0.0030229885057471264,
+        "ndcg@3": 0.049385574520455125,
+        "precision@5": 0.032,
+        "recall@5": 0.0037126436781609196,
+        "ndcg@5": 0.04153500100497865,
+        "precision@10": 0.024000000000000004,
+        "recall@10": 0.004476084538375973,
+        "ndcg@10": 0.03204303668948676,
+        "precision@20": 0.030000000000000006,
+        "recall@20": 0.015489649140547799,
+        "ndcg@20": 0.034342191817305155,
+        "users": 25,
+        "catalog_coverage_at_10": 0.01665183678657684,
+        "fallback_rate": 0.0,
+        "latency_ms_mean": 0.5991999997058883,
+        "latency_ms_p95": 0.8207600018067748
+      },
+      "mf": {
+        "precision@1": 0.04,
+        "recall@1": 0.0008333333333333333,
+        "ndcg@1": 0.04,
+        "precision@3": 0.026666666666666665,
+        "recall@3": 0.0012634408602150537,
+        "ndcg@3": 0.030614425479544866,
+        "precision@5": 0.024000000000000004,
+        "recall@5": 0.0023160724391624223,
+        "ndcg@5": 0.027374061900819417,
+        "precision@10": 0.028000000000000004,
+        "recall@10": 0.018277794927200698,
+        "ndcg@10": 0.03105191558696588,
+        "precision@20": 0.036000000000000004,
+        "recall@20": 0.03387704655276812,
+        "ndcg@20": 0.039247044327251325,
+        "users": 25,
+        "catalog_coverage_at_10": 0.009279267827634422,
+        "fallback_rate": 0.0,
+        "latency_ms_mean": 0.4709759999241214,
+        "latency_ms_p95": 0.5914200010010972
+      },
+      "hybrid": {
+        "precision@1": 0.04,
+        "recall@1": 0.000689655172413793,
+        "ndcg@1": 0.04,
+        "precision@3": 0.06666666666666667,
+        "recall@3": 0.002712643678160919,
+        "ndcg@3": 0.06368655287726921,
+        "precision@5": 0.064,
+        "recall@5": 0.0061953827839900085,
+        "ndcg@5": 0.062367104279255875,
+        "precision@10": 0.068,
+        "recall@10": 0.017112173192613447,
+        "ndcg@10": 0.06478950039138096,
+        "precision@20": 0.05,
+        "recall@20": 0.022929428054918363,
+        "ndcg@20": 0.05449494788617979,
+        "users": 25,
+        "catalog_coverage_at_10": 0.014745137917884836,
+        "fallback_rate": 0.0,
+        "latency_ms_mean": 0.7114400003047194,
+        "latency_ms_p95": 0.8593000005930659
+      }
+    },
+    "rating_test": {
+      "n_ratings": 1142,
+      "n_users": 26,
+      "global_mean": {
+        "rmse": 0.9103236578262355,
+        "mae": 0.7256440030474088
+      },
+      "popularity_bayesian_mean": {
+        "rmse": 0.8922016997437924,
+        "mae": 0.7136323370584868
+      },
+      "mf": {
+        "rmse": 0.8432501656072324,
+        "mae": 0.6406741041255593
+      }
+    },
+    "cohorts": {
+      "validation": {
+        "eligible_users": 62,
+        "warm_users": 21,
+        "cold_users": 41,
+        "users_in_split": 62,
+        "excluded_users_no_relevant_training_catalog_items": 0
+      },
+      "test": {
+        "eligible_users": 72,
+        "warm_users": 25,
+        "cold_users": 47,
+        "users_in_split": 74,
+        "excluded_users_no_relevant_training_catalog_items": 2
+      }
+    },
+    "evaluated_at_utc": "2026-12-11T08:44:19+00:00"
+  }
+}

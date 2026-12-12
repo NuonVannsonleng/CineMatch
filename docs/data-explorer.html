@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch — Training Data Explorer</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131822;
+      --border: #232b3a;
+      --border-soft: #1b2230;
+      --fg: #eef2f8;
+      --muted: #9aa6bc;
+      --primary: #e50914;
+      --primary-fg: #ffffff;
+      --secondary: #1e2636;
+      --secondary-fg: #d7e0ef;
+      --accent: #2563eb;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --chart-1: #e50914;
+      --chart-2: #3b82f6;
+      --chart-3: #f59e0b;
+      --chart-4: #10b981;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #dde3ee;
+      --border-soft: #edf1f7;
+      --fg: #111827;
+      --muted: #5b667a;
+      --primary: #d10812;
+      --primary-fg: #ffffff;
+      --secondary: #eef2f8;
+      --secondary-fg: #1f2937;
+      --accent: #2563eb;
+      --success: #15803d;
+      --warning: #b45309;
+      --chart-1: #d10812;
+      --chart-2: #2563eb;
+      --chart-3: #d97706;
+      --chart-4: #059669;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 18px 40px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h1 { margin: 4px 0 0; font-size: 24px; letter-spacing: -0.02em; }
+    h2 { margin: 0; font-size: 15px; font-weight: 600; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--muted); }
+    nav.tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      margin-top: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    nav.tabs button {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 8px 8px 0 0;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    nav.tabs button:hover { color: var(--fg); }
+    nav.tabs button.active {
+      color: var(--fg);
+      background: var(--card);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+    main { margin-top: 18px; display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-val { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .split-bar {
+      width: 100%;
+      height: 32px;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-top: 12px;
+    }
+    .split-seg { display: flex; align-items: center; justify-content: center; }
+    .mini-box {
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .vbars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      margin-top: 14px;
+      overflow-x: auto;
+    }
+    .vbar-col {
+      flex: 1;
+      min-width: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .vbar-track {
+      width: 100%;
+      height: 144px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .vbar-fill {
+      width: 100%;
+      border-radius: 5px 5px 0 0;
+      background: var(--chart-1);
+    }
+    .hbar-list { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
+    .hbar-row {
+      display: grid;
+      grid-template-columns: 88px 1fr 56px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .hbar-track {
+      height: 11px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    .hbar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--chart-2);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .seg-group button {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 6px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .seg-group button.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+    }
+    input[type="search"], select {
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      outline: none;
+    }
+    input[type="search"]:focus, select:focus { border-color: var(--accent); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th {
+      padding: 8px 10px 8px 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 10px 9px 0;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .right { text-align: right; }
+    .bold { font-weight: 600; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+    }
+    .pill-train { background: var(--secondary); color: var(--secondary-fg); }
+    .pill-val { background: rgba(245, 158, 11, 0.18); color: var(--warning); font-weight: 600; }
+    .pill-test { background: var(--primary); color: var(--primary-fg); font-weight: 600; }
+    .pills { display: flex; flex-wrap: wrap; gap: 4px; }
+    .ok { color: var(--success); font-weight: 500; font-size: 12px; }
+    .warn { color: var(--warning); font-weight: 500; font-size: 12px; }
+    .legend { display: flex; gap: 16px; font-size: 12px; align-items: center; }
+    .swatch { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">MovieLens ml-latest-small · Model v1.2.0</div>
+        <h1>CineMatch Training Data Explorer</h1>
+        <div class="sub">Real processed datasets and measured evaluation metrics from the CineMatch pipeline</div>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn" type="button">Light Mode</button>
+      </div>
+    </header>
+
+    <nav id="tabs" class="tabs" aria-label="Data sections"></nav>
+    <main id="view"></main>
+  </div>
+
+  <script>
+    const DATA = {"summary": {"ratings": 100836, "users": 610, "movies": 9742, "tags": 3683, "credits": 140896, "people": 35985, "sparsity": 98.3, "meanRating": 3.5, "splits": {"train": 80668, "val": 10084, "test": 10084}}, "ratingCounts": {"0.5": 1370, "1.0": 2811, "1.5": 1791, "2.0": 7551, "2.5": 5550, "3.0": 20047, "3.5": 13136, "4.0": 26818, "4.5": 8551, "5.0": 13211}, "topGenres": [["Drama", 41928], ["Comedy", 39053], ["Action", 30635], ["Thriller", 26452], ["Adventure", 24161], ["Romance", 18124], ["Sci-Fi", 17243], ["Crime", 16681], ["Fantasy", 11834], ["Children", 9208], ["Mystery", 7674], ["Horror", 7291]], "movies": [{"id": 356, "title": "Forrest Gump", "year": 1994, "genres": "Comedy|Drama|Romance|War", "ratings": 329, "avg": 4.16}, {"id": 318, "title": "The Shawshank Redemption", "year": 1994, "genres": "Crime|Drama", "ratings": 317, "avg": 4.43}, {"id": 296, "title": "Pulp Fiction", "year": 1994, "genres": "Comedy|Crime|Drama|Thriller", "ratings": 307, "avg": 4.2}, {"id": 593, "title": "The Silence of the Lambs", "year": 1991, "genres": "Crime|Horror|Thriller", "ratings": 279, "avg": 4.16}, {"id": 2571, "title": "The Matrix", "year": 1999, "genres": "Action|Sci-Fi|Thriller", "ratings": 278, "avg": 4.19}, {"id": 260, "title": "Star Wars: Episode IV - A New Hope", "year": 1977, "genres": "Action|Adventure|Sci-Fi", "ratings": 251, "avg": 4.23}, {"id": 480, "title": "Jurassic Park", "year": 1993, "genres": "Action|Adventure|Sci-Fi|Thriller", "ratings": 238, "avg": 3.75}, {"id": 110, "title": "Braveheart", "year": 1995, "genres": "Action|Drama|War", "ratings": 237, "avg": 4.03}, {"id": 589, "title": "Terminator 2: Judgment Day", "year": 1991, "genres": "Action|Sci-Fi", "ratings": 224, "avg": 3.97}, {"id": 527, "title": "Schindler's List", "year": 1993, "genres": "Drama|War", "ratings": 220, "avg": 4.22}, {"id": 2959, "title": "Fight Club", "year": 1999, "genres": "Action|Crime|Drama|Thriller", "ratings": 218, "avg": 4.27}, {"id": 1, "title": "Toy Story", "year": 1995, "genres": "Adventure|Animation|Children|Comedy|Fantasy", "ratings": 215, "avg": 3.92}, {"id": 1196, "title": "Star Wars: Episode V - The Empire Strikes Back", "year": 1980, "genres": "Action|Adventure|Sci-Fi", "ratings": 211, "avg": 4.22}, {"id": 50, "title": "The Usual Suspects", "year": 1995, "genres": "Crime|Mystery|Thriller", "ratings": 204, "avg": 4.24}, {"id": 2858, "title": "American Beauty", "year": 1999, "genres": "Drama|Romance", "ratings": 204, "avg": 4.06}, {"id": 47, "title": "Seven", "year": 1995, "genres": "Mystery|Thriller", "ratings": 203, "avg": 3.98}, {"id": 780, "title": "Independence Day", "year": 1996, "genres": "Action|Adventure|Sci-Fi|Thriller", "ratings": 202, "avg": 3.45}, {"id": 150, "title": "Apollo 13", "year": 1995, "genres": "Adventure|Drama|IMAX", "ratings": 201, "avg": 3.85}, {"id": 1198, "title": "Raiders of the Lost Ark", "year": 1981, "genres": "Action|Adventure", "ratings": 200, "avg": 4.21}, {"id": 4993, "title": "The Lord of the Rings: The Fellowship of the Ring", "year": 2001, "genres": "Adventure|Fantasy", "ratings": 198, "avg": 4.11}, {"id": 1210, "title": "Star Wars: Episode VI - Return of the Jedi", "year": 1983, "genres": "Action|Adventure|Sci-Fi", "ratings": 196, "avg": 4.14}, {"id": 858, "title": "The Godfather", "year": 1972, "genres": "Crime|Drama", "ratings": 192, "avg": 4.29}, {"id": 457, "title": "The Fugitive", "year": 1993, "genres": "Thriller", "ratings": 190, "avg": 3.99}, {"id": 592, "title": "Batman", "year": 1989, "genres": "Action|Crime|Thriller", "ratings": 189, "avg": 3.43}, {"id": 5952, "title": "The Lord of the Rings: The Two Towers", "year": 2002, "genres": "Adventure|Fantasy", "ratings": 188, "avg": 4.02}, {"id": 2028, "title": "Saving Private Ryan", "year": 1998, "genres": "Action|Drama|War", "ratings": 188, "avg": 4.15}, {"id": 7153, "title": "The Lord of the Rings: The Return of the King", "year": 2003, "genres": "Action|Adventure|Drama|Fantasy", "ratings": 185, "avg": 4.12}, {"id": 588, "title": "Aladdin", "year": 1992, "genres": "Adventure|Animation|Children|Comedy|Musical", "ratings": 183, "avg": 3.79}, {"id": 608, "title": "Fargo", "year": 1996, "genres": "Comedy|Crime|Drama|Thriller", "ratings": 181, "avg": 4.12}, {"id": 2762, "title": "The Sixth Sense", "year": 1999, "genres": "Drama|Horror|Mystery", "ratings": 179, "avg": 3.89}, {"id": 380, "title": "True Lies", "year": 1994, "genres": "Action|Adventure|Comedy|Romance|Thriller", "ratings": 178, "avg": 3.5}, {"id": 32, "title": "Twelve Monkeys", "year": 1995, "genres": "Mystery|Sci-Fi|Thriller", "ratings": 177, "avg": 3.98}, {"id": 364, "title": "The Lion King", "year": 1994, "genres": "Adventure|Animation|Children|Drama|Musical|IMAX", "ratings": 172, "avg": 3.94}, {"id": 377, "title": "Speed", "year": 1994, "genres": "Action|Romance|Thriller", "ratings": 171, "avg": 3.53}, {"id": 1270, "title": "Back to the Future", "year": 1985, "genres": "Adventure|Comedy|Sci-Fi", "ratings": 171, "avg": 4.04}, {"id": 3578, "title": "Gladiator", "year": 2000, "genres": "Action|Adventure|Drama", "ratings": 170, "avg": 3.94}, {"id": 4306, "title": "Shrek", "year": 2001, "genres": "Adventure|Animation|Children|Comedy|Fantasy|Romance", "ratings": 170, "avg": 3.87}, {"id": 1580, "title": "Men in Black", "year": 1997, "genres": "Action|Comedy|Sci-Fi", "ratings": 165, "avg": 3.49}, {"id": 590, "title": "Dances with Wolves", "year": 1990, "genres": "Adventure|Drama|Western", "ratings": 164, "avg": 3.84}, {"id": 648, "title": "Mission: Impossible", "year": 1996, "genres": "Action|Adventure|Mystery|Thriller", "ratings": 162, "avg": 3.54}, {"id": 122904, "title": "Deadpool", "year": 2016, "genres": "Action|Adventure|Comedy|Sci-Fi", "ratings": 54, "avg": 3.83}, {"id": 134130, "title": "The Martian", "year": 2015, "genres": "Adventure|Drama|Sci-Fi", "ratings": 48, "avg": 4.0}, {"id": 122882, "title": "Mad Max: Fury Road", "year": 2015, "genres": "Action|Adventure|Sci-Fi|Thriller", "ratings": 47, "avg": 3.82}, {"id": 134853, "title": "Inside Out", "year": 2015, "genres": "Adventure|Animation|Children|Comedy|Drama|Fantasy", "ratings": 43, "avg": 3.81}, {"id": 122886, "title": "Star Wars: Episode VII - The Force Awakens", "year": 2015, "genres": "Action|Adventure|Fantasy|Sci-Fi|IMAX", "ratings": 41, "avg": 3.85}, {"id": 119145, "title": "Kingsman: The Secret Service", "year": 2015, "genres": "Action|Adventure|Comedy|Crime", "ratings": 36, "avg": 3.99}, {"id": 152081, "title": "Zootopia", "year": 2016, "genres": "Action|Adventure|Animation|Children|Comedy", "ratings": 32, "avg": 3.89}, {"id": 139385, "title": "The Revenant", "year": 2015, "genres": "Adventure|Drama", "ratings": 31, "avg": 3.9}, {"id": 115713, "title": "Ex Machina", "year": 2015, "genres": "Drama|Sci-Fi|Thriller", "ratings": 28, "avg": 3.91}, {"id": 122918, "title": "Guardians of the Galaxy 2", "year": 2017, "genres": "Action|Adventure|Sci-Fi", "ratings": 27, "avg": 3.93}, {"id": 122900, "title": "Ant-Man", "year": 2015, "genres": "Action|Adventure|Sci-Fi", "ratings": 27, "avg": 3.72}, {"id": 122892, "title": "Avengers: Age of Ultron", "year": 2015, "genres": "Action|Adventure|Sci-Fi", "ratings": 27, "avg": 3.52}, {"id": 166528, "title": "Rogue One: A Star Wars Story", "year": 2016, "genres": "Action|Adventure|Fantasy|Sci-Fi", "ratings": 27, "avg": 3.93}, {"id": 148626, "title": "The Big Short", "year": 2015, "genres": "Drama", "ratings": 26, "avg": 3.96}, {"id": 164179, "title": "Arrival", "year": 2016, "genres": "Sci-Fi", "ratings": 26, "avg": 3.98}, {"id": 168252, "title": "Logan", "year": 2017, "genres": "Action|Sci-Fi", "ratings": 25, "avg": 4.28}, {"id": 117529, "title": "Jurassic World", "year": 2015, "genres": "Action|Adventure|Drama|Sci-Fi|Thriller", "ratings": 23, "avg": 3.26}, {"id": 122922, "title": "Doctor Strange", "year": 2016, "genres": "Action|Adventure|Sci-Fi", "ratings": 22, "avg": 3.7}, {"id": 122920, "title": "Captain America: Civil War", "year": 2016, "genres": "Action|Sci-Fi|Thriller", "ratings": 22, "avg": 3.61}, {"id": 122916, "title": "Thor: Ragnarok", "year": 2017, "genres": "Action|Adventure|Sci-Fi", "ratings": 20, "avg": 4.03}], "ratings": [{"userId": 1, "movieId": 1, "movie": "Toy Story", "rating": 4.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 3, "movie": "Grumpier Old Men", "rating": 4.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 6, "movie": "Heat", "rating": 4.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 47, "movie": "Seven", "rating": 5.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 50, "movie": "The Usual Suspects", "rating": 5.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 70, "movie": "From Dusk Till Dawn", "rating": 3.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 101, "movie": "Bottle Rocket", "rating": 5.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 110, "movie": "Braveheart", "rating": 4.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 151, "movie": "Rob Roy", "rating": 5.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 157, "movie": "Canadian Bacon", "rating": 5.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 163, "movie": "Desperado", "rating": 5.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 216, "movie": "Billy Madison", "rating": 5.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 223, "movie": "Clerks", "rating": 3.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 231, "movie": "Dumb & Dumber", "rating": 5.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 235, "movie": "Ed Wood", "rating": 4.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 260, "movie": "Star Wars: Episode IV - A New Hope", "rating": 5.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 296, "movie": "Pulp Fiction", "rating": 3.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 316, "movie": "Stargate", "rating": 3.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 333, "movie": "Tommy Boy", "rating": 5.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 349, "movie": "Clear and Present Danger", "rating": 4.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 356, "movie": "Forrest Gump", "rating": 4.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 362, "movie": "The Jungle Book", "rating": 5.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 367, "movie": "The Mask", "rating": 4.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 423, "movie": "Blown Away", "rating": 3.0, "date": "2000-07-30", "split": "train"}, {"userId": 1, "movieId": 441, "movie": "Dazed and Confused", "rating": 4.0, "date": "2000-07-30", "split": "train"}, {"userId": 18, "movieId": 6, "movie": "Heat", "rating": 4.0, "date": "2016-04-08", "split": "val"}, {"userId": 18, "movieId": 16, "movie": "Casino", "rating": 4.5, "date": "2016-04-22", "split": "val"}, {"userId": 18, "movieId": 431, "movie": "Carlito's Way", "rating": 4.0, "date": "2016-05-01", "split": "val"}, {"userId": 18, "movieId": 435, "movie": "Coneheads", "rating": 2.0, "date": "2016-04-06", "split": "val"}, {"userId": 18, "movieId": 457, "movie": "The Fugitive", "rating": 3.5, "date": "2016-10-25", "split": "val"}, {"userId": 18, "movieId": 466, "movie": "Hot Shots! Part Deux", "rating": 2.5, "date": "2016-04-06", "split": "val"}, {"userId": 18, "movieId": 628, "movie": "Primal Fear", "rating": 3.5, "date": "2016-04-01", "split": "val"}, {"userId": 18, "movieId": 745, "movie": "Wallace & Gromit: A Close Shave", "rating": 4.0, "date": "2016-04-09", "split": "val"}, {"userId": 18, "movieId": 1086, "movie": "Dial M for Murder", "rating": 4.0, "date": "2016-09-08", "split": "val"}, {"userId": 18, "movieId": 1221, "movie": "The Godfather: Part II", "rating": 5.0, "date": "2016-04-09", "split": "val"}, {"userId": 18, "movieId": 1227, "movie": "Once Upon a Time in America", "rating": 4.5, "date": "2017-01-22", "split": "val"}, {"userId": 18, "movieId": 1466, "movie": "Donnie Brasco", "rating": 4.0, "date": "2016-10-19", "split": "val"}, {"userId": 18, "movieId": 1617, "movie": "L.A. Confidential", "rating": 4.0, "date": "2016-03-30", "split": "val"}, {"userId": 18, "movieId": 1625, "movie": "The Game", "rating": 3.5, "date": "2016-10-18", "split": "val"}, {"userId": 18, "movieId": 1729, "movie": "Jackie Brown", "rating": 4.0, "date": "2016-06-09", "split": "val"}, {"userId": 18, "movieId": 1892, "movie": "A Perfect Murder", "rating": 4.0, "date": "2016-03-22", "split": "val"}, {"userId": 18, "movieId": 2058, "movie": "The Negotiator", "rating": 3.5, "date": "2016-10-19", "split": "val"}, {"userId": 18, "movieId": 2194, "movie": "The Untouchables", "rating": 3.5, "date": "2016-06-03", "split": "val"}, {"userId": 18, "movieId": 2278, "movie": "Ronin", "rating": 3.5, "date": "2016-06-02", "split": "val"}, {"userId": 18, "movieId": 2324, "movie": "Life Is Beautiful", "rating": 4.5, "date": "2016-09-27", "split": "val"}, {"userId": 18, "movieId": 3462, "movie": "Modern Times", "rating": 4.0, "date": "2016-10-13", "split": "val"}, {"userId": 18, "movieId": 3793, "movie": "X-Men", "rating": 4.0, "date": "2016-06-03", "split": "val"}, {"userId": 18, "movieId": 4239, "movie": "Blow", "rating": 4.0, "date": "2016-10-19", "split": "val"}, {"userId": 18, "movieId": 4383, "movie": "The Crimson Rivers", "rating": 4.0, "date": "2017-02-11", "split": "val"}, {"userId": 18, "movieId": 5464, "movie": "Road to Perdition", "rating": 4.0, "date": "2016-03-22", "split": "val"}, {"userId": 15, "movieId": 1, "movie": "Toy Story", "rating": 2.5, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 47, "movie": "Seven", "rating": 3.5, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 260, "movie": "Star Wars: Episode IV - A New Hope", "rating": 5.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 293, "movie": "Léon: The Professional (a.k.a. The Professional)", "rating": 3.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 296, "movie": "Pulp Fiction", "rating": 4.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 318, "movie": "The Shawshank Redemption", "rating": 5.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 356, "movie": "Forrest Gump", "rating": 5.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 364, "movie": "The Lion King", "rating": 3.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 527, "movie": "Schindler's List", "rating": 5.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 588, "movie": "Aladdin", "rating": 3.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 589, "movie": "Terminator 2: Judgment Day", "rating": 5.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 596, "movie": "Pinocchio", "rating": 2.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 780, "movie": "Independence Day", "rating": 3.5, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 858, "movie": "The Godfather", "rating": 4.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 1196, "movie": "Star Wars: Episode V - The Empire Strikes Back", "rating": 5.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 1198, "movie": "Raiders of the Lost Ark", "rating": 4.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 1200, "movie": "Aliens", "rating": 5.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 1210, "movie": "Star Wars: Episode VI - Return of the Jedi", "rating": 5.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 1214, "movie": "Alien", "rating": 5.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 1240, "movie": "The Terminator", "rating": 4.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 1265, "movie": "Groundhog Day", "rating": 3.5, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 1270, "movie": "Back to the Future", "rating": 5.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 1527, "movie": "The Fifth Element", "rating": 3.0, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 1653, "movie": "Gattaca", "rating": 4.5, "date": "2017-11-13", "split": "test"}, {"userId": 15, "movieId": 2011, "movie": "Back to the Future Part II", "rating": 5.0, "date": "2017-11-13", "split": "test"}], "tags": [{"userId": 2, "movie": "Step Brothers", "tag": "funny", "date": "2015-10-24", "trainEligible": true}, {"userId": 2, "movie": "Step Brothers", "tag": "highly quotable", "date": "2015-10-24", "trainEligible": true}, {"userId": 2, "movie": "Step Brothers", "tag": "will ferrell", "date": "2015-10-24", "trainEligible": true}, {"userId": 2, "movie": "Warrior", "tag": "boxing story", "date": "2015-10-24", "trainEligible": true}, {"userId": 2, "movie": "Warrior", "tag": "mma", "date": "2015-10-24", "trainEligible": true}, {"userId": 2, "movie": "Warrior", "tag": "tom hardy", "date": "2015-10-24", "trainEligible": true}, {"userId": 2, "movie": "The Wolf of Wall Street", "tag": "drugs", "date": "2015-10-24", "trainEligible": true}, {"userId": 2, "movie": "The Wolf of Wall Street", "tag": "leonardo dicaprio", "date": "2015-10-24", "trainEligible": true}, {"userId": 2, "movie": "The Wolf of Wall Street", "tag": "martin scorsese", "date": "2015-10-24", "trainEligible": true}, {"userId": 7, "movie": "The Departed", "tag": "way too long", "date": "2007-01-25", "trainEligible": true}, {"userId": 18, "movie": "Carlito's Way", "tag": "al pacino", "date": "2016-05-01", "trainEligible": false}, {"userId": 18, "movie": "Carlito's Way", "tag": "gangster", "date": "2016-05-01", "trainEligible": false}, {"userId": 18, "movie": "Carlito's Way", "tag": "mafia", "date": "2016-05-01", "trainEligible": false}, {"userId": 18, "movie": "The Godfather: Part II", "tag": "al pacino", "date": "2016-04-26", "trainEligible": false}, {"userId": 18, "movie": "The Godfather: Part II", "tag": "mafia", "date": "2016-04-26", "trainEligible": false}, {"userId": 18, "movie": "The Pianist", "tag": "holocaust", "date": "2016-02-17", "trainEligible": true}, {"userId": 18, "movie": "The Pianist", "tag": "true story", "date": "2016-02-17", "trainEligible": true}, {"userId": 18, "movie": "Lucky Number Slevin", "tag": "twist ending", "date": "2016-03-02", "trainEligible": true}, {"userId": 18, "movie": "Fracture", "tag": "anthony hopkins", "date": "2016-03-10", "trainEligible": true}, {"userId": 18, "movie": "Fracture", "tag": "courtroom drama", "date": "2016-03-10", "trainEligible": true}, {"userId": 18, "movie": "Fracture", "tag": "twist ending", "date": "2016-03-10", "trainEligible": true}, {"userId": 18, "movie": "Upside Down: The Creation Records Story", "tag": "britpop", "date": "2016-03-08", "trainEligible": true}, {"userId": 18, "movie": "Upside Down: The Creation Records Story", "tag": "indie record label", "date": "2016-03-08", "trainEligible": true}, {"userId": 18, "movie": "Upside Down: The Creation Records Story", "tag": "music", "date": "2016-03-08", "trainEligible": true}, {"userId": 18, "movie": "Just Eat It: A Food Waste Story", "tag": "dumpster diving", "date": "2016-02-09", "trainEligible": true}, {"userId": 18, "movie": "Just Eat It: A Food Waste Story", "tag": "sustainability", "date": "2016-02-09", "trainEligible": true}, {"userId": 21, "movie": "My Best Friend's Wedding", "tag": "romantic comedy", "date": "2014-12-28", "trainEligible": true}, {"userId": 21, "movie": "My Best Friend's Wedding", "tag": "wedding", "date": "2014-12-28", "trainEligible": true}, {"userId": 21, "movie": "Big Eyes", "tag": "painter", "date": "2014-12-28", "trainEligible": true}, {"userId": 21, "movie": "The Interview", "tag": "bloody", "date": "2014-12-28", "trainEligible": true}, {"userId": 49, "movie": "Interstellar", "tag": "black hole", "date": "2017-04-25", "trainEligible": false}, {"userId": 49, "movie": "Interstellar", "tag": "sci-fi", "date": "2017-04-25", "trainEligible": false}, {"userId": 49, "movie": "Interstellar", "tag": "time-travel", "date": "2017-04-25", "trainEligible": false}, {"userId": 62, "movie": "Jumanji", "tag": "fantasy", "date": "2018-06-12", "trainEligible": false}, {"userId": 62, "movie": "Jumanji", "tag": "magic board game", "date": "2018-06-12", "trainEligible": false}, {"userId": 62, "movie": "Jumanji", "tag": "robin williams", "date": "2018-06-12", "trainEligible": false}, {"userId": 62, "movie": "Braveheart", "tag": "beautiful scenery", "date": "2018-06-04", "trainEligible": false}, {"userId": 62, "movie": "Braveheart", "tag": "epic", "date": "2018-06-04", "trainEligible": false}, {"userId": 62, "movie": "Braveheart", "tag": "historical", "date": "2018-06-04", "trainEligible": false}, {"userId": 62, "movie": "Braveheart", "tag": "inspirational", "date": "2018-06-04", "trainEligible": false}, {"userId": 62, "movie": "Braveheart", "tag": "medieval", "date": "2018-06-04", "trainEligible": false}, {"userId": 62, "movie": "Braveheart", "tag": "mel gibson", "date": "2018-06-04", "trainEligible": false}, {"userId": 62, "movie": "Braveheart", "tag": "oscar (best cinematography)", "date": "2018-06-04", "trainEligible": false}, {"userId": 62, "movie": "Braveheart", "tag": "revenge", "date": "2018-06-04", "trainEligible": false}, {"userId": 62, "movie": "Braveheart", "tag": "sword fight", "date": "2018-06-04", "trainEligible": false}, {"userId": 62, "movie": "Addams Family Values", "tag": "black comedy", "date": "2018-05-06", "trainEligible": false}, {"userId": 62, "movie": "Addams Family Values", "tag": "christina ricci", "date": "2018-05-06", "trainEligible": false}, {"userId": 62, "movie": "Addams Family Values", "tag": "christopher lloyd", "date": "2018-05-06", "trainEligible": false}, {"userId": 62, "movie": "Addams Family Values", "tag": "dark comedy", "date": "2018-05-06", "trainEligible": false}, {"userId": 62, "movie": "Addams Family Values", "tag": "family", "date": "2018-05-06", "trainEligible": false}], "credits": [{"movie": "Toy Story", "group": "cast", "role": "Voice cast", "name": "Tom Hanks", "personId": "Q2263"}, {"movie": "Toy Story", "group": "cast", "role": "Voice cast", "name": "Don Rickles", "personId": "Q269890"}, {"movie": "Toy Story", "group": "cast", "role": "Voice cast", "name": "Jim Varney", "personId": "Q276181"}, {"movie": "Toy Story", "group": "cast", "role": "Voice cast", "name": "Tim Allen", "personId": "Q208408"}, {"movie": "Toy Story", "group": "cast", "role": "Voice cast", "name": "Wallace Shawn", "personId": "Q311068"}, {"movie": "Toy Story", "group": "cast", "role": "Voice cast", "name": "Laurie Metcalf", "personId": "Q236711"}, {"movie": "Toy Story", "group": "cast", "role": "Voice cast", "name": "Annie Potts", "personId": "Q253536"}, {"movie": "Toy Story", "group": "cast", "role": "Voice cast", "name": "John Ratzenberger", "personId": "Q374093"}, {"movie": "Toy Story", "group": "composer", "role": "Composer", "name": "Randy Newman", "personId": "Q318475"}, {"movie": "Toy Story", "group": "crew", "role": "Film editor", "name": "Lee Unkrich", "personId": "Q380920"}, {"movie": "Toy Story", "group": "director", "role": "Director", "name": "John Lasseter", "personId": "Q269214"}, {"movie": "Toy Story", "group": "producer", "role": "Executive producer", "name": "Steve Jobs", "personId": "Q19837"}, {"movie": "Toy Story", "group": "producer", "role": "Executive producer / Producer", "name": "Edwin Catmull", "personId": "Q93161"}, {"movie": "Toy Story", "group": "producer", "role": "Producer", "name": "Bonnie Arnold", "personId": "Q1132913"}, {"movie": "Toy Story", "group": "producer", "role": "Producer", "name": "Ralph Guggenheim", "personId": "Q3418257"}, {"movie": "Toy Story", "group": "studio", "role": "Production company", "name": "Pixar", "personId": "Q127552"}, {"movie": "Toy Story", "group": "studio", "role": "Production company", "name": "Walt Disney Pictures", "personId": "Q191224"}, {"movie": "Toy Story", "group": "writer", "role": "Screenwriter", "name": "Joss Whedon", "personId": "Q298025"}, {"movie": "Toy Story", "group": "writer", "role": "Screenwriter", "name": "John Lasseter", "personId": "Q269214"}, {"movie": "Toy Story", "group": "writer", "role": "Screenwriter", "name": "Andrew Stanton", "personId": "Q328723"}, {"movie": "Toy Story", "group": "writer", "role": "Screenwriter", "name": "Pete Docter", "personId": "Q357627"}, {"movie": "The Usual Suspects", "group": "cast", "role": "Cast", "name": "Kevin Spacey", "personId": "Q25144"}, {"movie": "The Usual Suspects", "group": "cast", "role": "Cast", "name": "Benicio del Toro", "personId": "Q193668"}, {"movie": "The Usual Suspects", "group": "cast", "role": "Cast", "name": "Clark Gregg", "personId": "Q113206"}, {"movie": "The Usual Suspects", "group": "cast", "role": "Cast", "name": "Giancarlo Esposito", "personId": "Q726142"}, {"movie": "The Usual Suspects", "group": "cast", "role": "Cast", "name": "Gabriel Byrne", "personId": "Q296616"}, {"movie": "The Usual Suspects", "group": "cast", "role": "Cast", "name": "Pete Postlethwaite", "personId": "Q217137"}, {"movie": "The Usual Suspects", "group": "cast", "role": "Cast", "name": "Stephen Baldwin", "personId": "Q310947"}, {"movie": "The Usual Suspects", "group": "cast", "role": "Cast", "name": "Chazz Palminteri", "personId": "Q338812"}, {"movie": "The Usual Suspects", "group": "composer", "role": "Composer", "name": "John Ottman", "personId": "Q956822"}, {"movie": "The Usual Suspects", "group": "crew", "role": "Film editor", "name": "John Ottman", "personId": "Q956822"}, {"movie": "The Usual Suspects", "group": "crew", "role": "Cinematographer", "name": "Newton Thomas Sigel", "personId": "Q1367452"}, {"movie": "The Usual Suspects", "group": "director", "role": "Director", "name": "Bryan Singer", "personId": "Q220751"}, {"movie": "The Usual Suspects", "group": "producer", "role": "Producer", "name": "Bryan Singer", "personId": "Q220751"}, {"movie": "The Usual Suspects", "group": "producer", "role": "Producer", "name": "Kenneth Kokin", "personId": "Q6390328"}, {"movie": "The Usual Suspects", "group": "studio", "role": "Production company", "name": "PolyGram Filmed Entertainment", "personId": "Q1983457"}, {"movie": "The Usual Suspects", "group": "writer", "role": "Screenwriter", "name": "Christopher McQuarrie", "personId": "Q337658"}, {"movie": "Braveheart", "group": "cast", "role": "Cast", "name": "Mel Gibson", "personId": "Q42229"}, {"movie": "Braveheart", "group": "cast", "role": "Cast", "name": "Sophie Marceau", "personId": "Q162753"}, {"movie": "Braveheart", "group": "cast", "role": "Cast", "name": "Brendan Gleeson", "personId": "Q206659"}, {"movie": "Braveheart", "group": "cast", "role": "Cast", "name": "Brian Cox", "personId": "Q34975"}, {"movie": "Braveheart", "group": "cast", "role": "Cast", "name": "Patrick McGoohan", "personId": "Q298908"}, {"movie": "Braveheart", "group": "cast", "role": "Cast", "name": "Catherine McCormack", "personId": "Q138327"}, {"movie": "Braveheart", "group": "cast", "role": "Cast", "name": "James Cosmo", "personId": "Q733122"}, {"movie": "Braveheart", "group": "cast", "role": "Cast", "name": "Ian Bannen", "personId": "Q499097"}, {"movie": "Braveheart", "group": "composer", "role": "Composer", "name": "James Horner", "personId": "Q106221"}, {"movie": "Braveheart", "group": "crew", "role": "Cinematographer", "name": "John Toll", "personId": "Q585668"}, {"movie": "Braveheart", "group": "crew", "role": "Film editor", "name": "Steven Rosenblum", "personId": "Q2347669"}, {"movie": "Braveheart", "group": "director", "role": "Director", "name": "Mel Gibson", "personId": "Q42229"}, {"movie": "Braveheart", "group": "producer", "role": "Executive producer / Producer", "name": "Mel Gibson", "personId": "Q42229"}], "mfBest": {"n_factors": 16, "lr": 0.02, "reg": 0.02, "best_epoch": 9, "best_val_rmse": 0.9411, "history": [{"epoch": 1, "train_rmse": 0.8749, "val_rmse": 0.9898, "val_mae": 0.7573}, {"epoch": 2, "train_rmse": 0.8493, "val_rmse": 0.9808, "val_mae": 0.7386}, {"epoch": 3, "train_rmse": 0.8317, "val_rmse": 0.9652, "val_mae": 0.7104}, {"epoch": 4, "train_rmse": 0.8139, "val_rmse": 0.9645, "val_mae": 0.7028}, {"epoch": 5, "train_rmse": 0.7935, "val_rmse": 0.9799, "val_mae": 0.7106}, {"epoch": 6, "train_rmse": 0.7677, "val_rmse": 0.9765, "val_mae": 0.7067}, {"epoch": 7, "train_rmse": 0.7358, "val_rmse": 0.9518, "val_mae": 0.6877}, {"epoch": 8, "train_rmse": 0.7048, "val_rmse": 0.947, "val_mae": 0.6891}, {"epoch": 9, "train_rmse": 0.6729, "val_rmse": 0.9411, "val_mae": 0.6848}, {"epoch": 10, "train_rmse": 0.6454, "val_rmse": 0.949, "val_mae": 0.6864}, {"epoch": 11, "train_rmse": 0.6208, "val_rmse": 0.9526, "val_mae": 0.6888}, {"epoch": 12, "train_rmse": 0.5993, "val_rmse": 0.9514, "val_mae": 0.6893}, {"epoch": 13, "train_rmse": 0.5803, "val_rmse": 0.9466, "val_mae": 0.6878}, {"epoch": 14, "train_rmse": 0.5641, "val_rmse": 0.9522, "val_mae": 0.6886}]}, "testMetrics": {"warm": {"popularity": {"precision@10": 0.112, "recall@10": 0.0577, "ndcg@10": 0.1358, "coverage": 0.8, "latency": 0.81}, "content": {"precision@10": 0.024, "recall@10": 0.0141, "ndcg@10": 0.0348, "coverage": 1.8, "latency": 1.24}, "mf": {"precision@10": 0.04, "recall@10": 0.0171, "ndcg@10": 0.0436, "coverage": 1.2, "latency": 1.2}, "hybrid": {"precision@10": 0.148, "recall@10": 0.0619, "ndcg@10": 0.1724, "coverage": 1.0, "latency": 1.63}}, "rating": {"global": {"rmse": 0.908, "mae": 0.7248, "within1": 78.2, "likeAcc": 40.8}, "bayes": {"rmse": 0.8902, "mae": 0.7116, "within1": 76.9, "likeAcc": 42.4}, "mf": {"rmse": 0.8342, "mae": 0.6222, "within1": 81.5, "likeAcc": 64.9}}}};
+
+    const TABS = [
+      { id: "overview", label: "Overview & Charts" },
+      { id: "ratings", label: "Ratings (100,836)" },
+      { id: "movies", label: "Movies (9,742)" },
+      { id: "tags", label: "Tags (3,683)" },
+      { id: "credits", label: "Cast & Crew (140,896)" },
+      { id: "results", label: "Training & Test Results" },
+    ];
+
+    const state = {
+      tab: "overview",
+      ratingSplit: "all",
+      ratingQuery: "",
+      movieQuery: "",
+      movieGenre: "All",
+      movieSort: "ratings",
+      tagQuery: "",
+      tagEligible: "all",
+      creditQuery: "",
+      creditGroup: "all",
+    };
+
+    const fmt = (n) => Number(n).toLocaleString();
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.onclick = () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+    };
+
+    function renderTabs() {
+      const nav = document.getElementById("tabs");
+      nav.innerHTML = TABS.map((t) =>
+        `<button data-tab="${t.id}" class="${state.tab === t.id ? "active" : ""}" type="button">${t.label}</button>`
+      ).join("");
+      nav.querySelectorAll("button").forEach((b) => {
+        b.onclick = () => { state.tab = b.dataset.tab; render(); };
+      });
+    }
+
+    function renderOverview() {
+      const s = DATA.summary;
+      const maxRatingCount = Math.max(...Object.values(DATA.ratingCounts));
+      const maxGenre = Math.max(...DATA.topGenres.map((g) => g[1]));
+      const kpis = [
+        ["Total Ratings", fmt(s.ratings), "0.5★ to 5.0★"],
+        ["Users", fmt(s.users), "avg 165 ratings/user"],
+        ["Movies", fmt(s.movies), "avg 10 ratings/movie"],
+        ["Matrix Sparsity", s.sparsity + "%", "1.70% filled"],
+        ["User Tags", fmt(s.tags), "used in TF-IDF"],
+        ["Cast & Crew Credits", fmt(s.credits), fmt(s.people) + " people"],
+      ];
+
+      const ratingBars = Object.entries(DATA.ratingCounts).map(([star, count]) => {
+        const pct = Math.max(4, Math.round((count / maxRatingCount) * 100));
+        return `
+          <div class="vbar-col">
+            <div class="sub mono">${(count / 1000).toFixed(1)}k</div>
+            <div class="vbar-track">
+              <div class="vbar-fill" style="height:${pct}%" title="${star}★: ${fmt(count)} ratings"></div>
+            </div>
+            <div class="bold" style="font-size:12px">${star}★</div>
+          </div>`;
+      }).join("");
+
+      const genreBars = DATA.topGenres.map(([genre, count]) => {
+        const pct = Math.round((count / maxGenre) * 100);
+        return `
+          <div class="hbar-row">
+            <span class="bold" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(genre)}</span>
+            <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%"></div></div>
+            <span class="right mono sub">${fmt(count)}</span>
+          </div>`;
+      }).join("");
+
+      return `
+        <section class="kpi-grid">
+          ${kpis.map(([label, val, sub]) => `
+            <div class="kpi">
+              <div class="sub">${label}</div>
+              <div class="kpi-val">${val}</div>
+              <div class="sub">${sub}</div>
+            </div>
+          `).join("")}
+        </section>
+
+        <section class="card">
+          <div class="toolbar" style="margin-bottom:0">
+            <h2>Chronological Train / Validation / Test Split</h2>
+            <span class="sub">Older ratings train the model; future ratings test it</span>
+          </div>
+          <div class="split-bar">
+            <div class="split-seg" style="width:80%;background:var(--chart-1)">Train · 80%</div>
+            <div class="split-seg" style="width:10%;background:var(--chart-3)">Val</div>
+            <div class="split-seg" style="width:10%;background:var(--chart-4)">Test</div>
+          </div>
+          <div class="three-col">
+            <div class="mini-box">
+              <div class="bold" style="font-size:12px">Train · ${fmt(s.splits.train)} ratings (522 users)</div>
+              <div class="sub">Mar 1996 – Mar 2016 · Models learn here</div>
+            </div>
+            <div class="mini-box">
+              <div class="bold" style="font-size:12px">Validation · ${fmt(s.splits.val)} ratings (62 users)</div>
+              <div class="sub">Mar 2016 – Jun 2017 · Tunes settings &amp; early stop</div>
+            </div>
+            <div class="mini-box">
+              <div class="bold" style="font-size:12px">Test · ${fmt(s.splits.test)} ratings (74 users)</div>
+              <div class="sub">Jun 2017 – Sep 2018 · Locked; scored once</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="two-col">
+          <div class="card">
+            <div class="toolbar" style="margin-bottom:0">
+              <h2>Rating Distribution (Mean: ${s.meanRating}★)</h2>
+              <span class="sub">Most common: 4.0★</span>
+            </div>
+            <div class="vbars">${ratingBars}</div>
+          </div>
+          <div class="card">
+            <div class="toolbar" style="margin-bottom:0">
+              <h2>Top 12 Genres by Rating Count</h2>
+              <span class="sub">Movies can have multiple genres</span>
+            </div>
+            <div class="hbar-list">${genreBars}</div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderRatings() {
+      const q = state.ratingQuery.trim().toLowerCase();
+      const rows = DATA.ratings.filter((r) => {
+        if (state.ratingSplit !== "all" && r.split !== state.ratingSplit) return false;
+        if (q && !r.movie.toLowerCase().includes(q) && !String(r.userId).includes(q)) return false;
+        return true;
+      });
+      return `
+        <section class="card">
+          <div class="toolbar">
+            <div>
+              <h2>Ratings Table (Sample from data/processed/ratings_split.csv)</h2>
+              <div class="sub">Showing ${rows.length} of ${DATA.ratings.length} preview rows (25 train · 25 val · 25 test out of 100,836 total)</div>
+            </div>
+            <div class="controls">
+              <div class="seg-group">
+                ${["all", "train", "val", "test"].map((sp) =>
+                  `<button data-split="${sp}" class="${state.ratingSplit === sp ? "active" : ""}" style="text-transform:capitalize" type="button">${sp}</button>`
+                ).join("")}
+              </div>
+              <input id="rating-search" type="search" value="${esc(state.ratingQuery)}" placeholder="Search movie or user ID..." />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>User ID</th><th>Movie</th><th>Rating</th><th>Date</th><th>Split</th></tr>
+              </thead>
+              <tbody>
+                ${rows.map((r) => `
+                  <tr>
+                    <td class="mono">#${r.userId}</td>
+                    <td class="bold">${esc(r.movie)}</td>
+                    <td class="mono bold">${r.rating.toFixed(1)} ★</td>
+                    <td class="mono sub">${r.date}</td>
+                    <td><span class="pill pill-${r.split}" style="text-transform:uppercase">${esc(r.split)}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMovies() {
+      const genresSet = new Set(["All"]);
+      DATA.movies.forEach((m) => m.genres.split("|").forEach((g) => g && genresSet.add(g)));
+      const genres = Array.from(genresSet);
+      const q = state.movieQuery.trim().toLowerCase();
+      let rows = DATA.movies.filter((m) => {
+        if (state.movieGenre !== "All" && !m.genres.split("|").includes(state.movieGenre)) return false;
+        if (q && !m.title.toLowerCase().includes(q) && !m.genres.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      rows = rows.slice().sort((a, b) => {
+        if (state.movieSort === "avg") return b.avg - a.avg;
+        if (state.movieSort === "year") return (b.year || 0) - (a.year || 0);
+        return b.ratings - a.ratings;
+      });
+      return `
+        <section class="card">
+          <div class="toolbar">
+            <div>
+              <h2>Movies Catalog (Top &amp; Recent Titles from data/processed/movies.csv)</h2>
+              <div class="sub">Showing ${rows.length} of ${DATA.movies.length} preview movies (9,742 in MovieLens + 150 recent hits in app DB)</div>
+            </div>
+            <div class="controls">
+              <select id="movie-genre">
+                ${genres.map((g) => `<option value="${esc(g)}" ${state.movieGenre === g ? "selected" : ""}>Genre: ${esc(g)}</option>`).join("")}
+              </select>
+              <select id="movie-sort">
+                <option value="ratings" ${state.movieSort === "ratings" ? "selected" : ""}>Sort: Most Rated</option>
+                <option value="avg" ${state.movieSort === "avg" ? "selected" : ""}>Sort: Highest Avg ★</option>
+                <option value="year" ${state.movieSort === "year" ? "selected" : ""}>Sort: Newest Year</option>
+              </select>
+              <input id="movie-search" type="search" value="${esc(state.movieQuery)}" placeholder="Search title..." />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Title</th><th>Year</th><th>Genres</th><th class="right">Ratings</th><th class="right">Avg ★</th></tr>
+              </thead>
+              <tbody>
+                ${rows.map((m) => `
+                  <tr>
+                    <td class="mono sub">${m.id}</td>
+                    <td class="bold">${esc(m.title)}</td>
+                    <td class="mono">${m.year || "—"}</td>
+                    <td><div class="pills">${m.genres.split("|").map((g) => `<span class="pill">${esc(g)}</span>`).join("")}</div></td>
+                    <td class="mono right">${fmt(m.ratings)}</td>
+                    <td class="mono right bold">${m.avg.toFixed(2)} ★</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTags() {
+      const q = state.tagQuery.trim().toLowerCase();
+      const rows = DATA.tags.filter((t) => {
+        if (state.tagEligible === "yes" && !t.trainEligible) return false;
+        if (state.tagEligible === "no" && t.trainEligible) return false;
+        if (q && !t.tag.toLowerCase().includes(q) && !t.movie.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      return `
+        <section class="card">
+          <div class="toolbar">
+            <div>
+              <h2>User Tags (Sample from data/processed/tags.csv)</h2>
+              <div class="sub">Tags created after the training cutoff are marked "Excluded" to prevent future data leakage</div>
+            </div>
+            <div class="controls">
+              <div class="seg-group">
+                ${[["all", "All"], ["yes", "Used in Train"], ["no", "Excluded (Future)"]].map(([k, lbl]) =>
+                  `<button data-elig="${k}" class="${state.tagEligible === k ? "active" : ""}" type="button">${lbl}</button>`
+                ).join("")}
+              </div>
+              <input id="tag-search" type="search" value="${esc(state.tagQuery)}" placeholder="Search tag or movie..." />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>User</th><th>Movie</th><th>Tag</th><th>Date</th><th>Train Eligible?</th></tr>
+              </thead>
+              <tbody>
+                ${rows.map((t) => `
+                  <tr>
+                    <td class="mono">#${t.userId}</td>
+                    <td class="bold">${esc(t.movie)}</td>
+                    <td><span class="pill">${esc(t.tag)}</span></td>
+                    <td class="mono sub">${t.date}</td>
+                    <td class="${t.trainEligible ? "ok" : "warn"}">${t.trainEligible ? "✓ Used in training" : "✗ Excluded (post-cutoff)"}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCredits() {
+      const groups = ["all", "cast", "director", "writer", "producer", "composer", "studio", "crew"];
+      const q = state.creditQuery.trim().toLowerCase();
+      const rows = DATA.credits.filter((c) => {
+        if (state.creditGroup !== "all" && c.group !== state.creditGroup) return false;
+        if (q && !c.name.toLowerCase().includes(q) && !c.movie.toLowerCase().includes(q) && !c.role.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      return `
+        <section class="card">
+          <div class="toolbar">
+            <div>
+              <h2>Cast &amp; Crew Credits (Sample from data/processed/credits.csv)</h2>
+              <div class="sub">140,896 MovieLens credits from Wikidata matched by IMDb ID (powers person pages &amp; explanations)</div>
+            </div>
+            <div class="controls">
+              <select id="credit-group">
+                ${groups.map((g) => `<option value="${g}" ${state.creditGroup === g ? "selected" : ""}>Group: ${g}</option>`).join("")}
+              </select>
+              <input id="credit-search" type="search" value="${esc(state.creditQuery)}" placeholder="Search person or movie..." />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Movie</th><th>Person / Studio</th><th>Group</th><th>Role</th><th>Wikidata ID</th></tr>
+              </thead>
+              <tbody>
+                ${rows.map((c) => `
+                  <tr>
+                    <td class="bold">${esc(c.movie)}</td>
+                    <td>${esc(c.name)}</td>
+                    <td><span class="pill" style="text-transform:capitalize">${esc(c.group)}</span></td>
+                    <td class="sub">${esc(c.role)}</td>
+                    <td class="mono sub">${esc(c.personId)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderResults() {
+      const h = DATA.mfBest.history;
+      const W = 640, H = 220, padL = 48, padR = 20, padT = 18, padB = 34;
+      const minY = 0.50, maxY = 1.02;
+      const xOf = (ep) => padL + ((ep - 1) / (h.length - 1)) * (W - padL - padR);
+      const yOf = (v) => padT + ((maxY - v) / (maxY - minY)) * (H - padT - padB);
+      const trainPts = h.map((p) => `${xOf(p.epoch).toFixed(1)},${yOf(p.train_rmse).toFixed(1)}`).join(" ");
+      const valPts = h.map((p) => `${xOf(p.epoch).toFixed(1)},${yOf(p.val_rmse).toFixed(1)}`).join(" ");
+      const bestX = xOf(DATA.mfBest.best_epoch);
+      const bestY = yOf(DATA.mfBest.best_val_rmse);
+      const yTicks = [0.55, 0.70, 0.85, 1.00];
+
+      const ratingRows = [
+        ["Always guess average rating", DATA.testMetrics.rating.global, false],
+        ["Movie's Bayesian average", DATA.testMetrics.rating.bayes, false],
+        ["Matrix Factorization (trained)", DATA.testMetrics.rating.mf, true],
+      ];
+      const topkRows = [
+        ["Popularity (Bayesian)", DATA.testMetrics.warm.popularity, false],
+        ["Content-Based (TF-IDF)", DATA.testMetrics.warm.content, false],
+        ["Matrix Factorization (SGD)", DATA.testMetrics.warm.mf, false],
+        ["Hybrid (Best on Test)", DATA.testMetrics.warm.hybrid, true],
+      ];
+
+      return `
+        <section class="card">
+          <div class="toolbar">
+            <div>
+              <h2>Matrix Factorization Training Curve (k=16, lr=0.02, reg=0.02)</h2>
+              <div class="sub">Best validation RMSE reached at Epoch 9 (0.9411); early stopping ended at Epoch 14</div>
+            </div>
+            <div class="legend">
+              <span><span class="swatch" style="background:var(--chart-1)"></span>Train RMSE</span>
+              <span><span class="swatch" style="background:var(--chart-2)"></span>Validation RMSE</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:460px;height:auto" role="img" aria-label="MF Training and Validation RMSE Curve">
+              ${yTicks.map((t) => `
+                <line x1="${padL}" y1="${yOf(t)}" x2="${W - padR}" y2="${yOf(t)}" stroke="var(--border)" stroke-dasharray="3,3" />
+                <text x="${padL - 8}" y="${yOf(t) + 4}" text-anchor="end" fill="var(--muted)" font-size="12">${t.toFixed(2)}</text>
+              `).join("")}
+              ${h.filter((_, i) => i % 2 === 0 || i === h.length - 1).map((p) => `
+                <text x="${xOf(p.epoch)}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="12">E${p.epoch}</text>
+              `).join("")}
+              <line x1="${bestX}" y1="${padT}" x2="${bestX}" y2="${H - padB}" stroke="var(--success)" stroke-dasharray="4,3" stroke-width="1.5" />
+              <polyline fill="none" stroke="var(--chart-1)" stroke-width="2.5" points="${trainPts}" />
+              <polyline fill="none" stroke="var(--chart-2)" stroke-width="2.5" points="${valPts}" />
+              <circle cx="${bestX}" cy="${bestY}" r="5" fill="var(--success)" />
+              <text x="${bestX + 8}" y="${bestY - 6}" fill="var(--fg)" font-size="12" font-weight="600">Best: 0.9411 (E9)</text>
+            </svg>
+          </div>
+        </section>
+
+        <section class="two-col">
+          <div class="card">
+            <h2 style="margin-bottom:12px">Star Rating Accuracy (1,290 Locked Test Ratings)</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Predictor</th><th class="right">RMSE ↓</th><th class="right">Within ±1★ ↑</th><th class="right">Like/Dislike ↑</th></tr>
+                </thead>
+                <tbody>
+                  ${ratingRows.map(([name, m, best]) => `
+                    <tr class="${best ? "bold" : ""}">
+                      <td>${name}</td>
+                      <td class="mono right">${m.rmse.toFixed(3)}</td>
+                      <td class="mono right">${m.within1.toFixed(1)}%</td>
+                      <td class="mono right">${m.likeAcc.toFixed(1)}%</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin-bottom:12px">Top-10 Recommendation Quality (25 Warm Test Users)</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Model</th><th class="right">P@10</th><th class="right">R@10</th><th class="right">NDCG@10</th><th class="right">Latency</th></tr>
+                </thead>
+                <tbody>
+                  ${topkRows.map(([name, m, best]) => `
+                    <tr class="${best ? "bold" : ""}">
+                      <td>${name}</td>
+                      <td class="mono right">${m["precision@10"].toFixed(3)}</td>
+                      <td class="mono right">${m["recall@10"].toFixed(3)}</td>
+                      <td class="mono right">${m["ndcg@10"].toFixed(3)}</td>
+                      <td class="mono right">${m.latency.toFixed(2)} ms</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function wireEvents() {
+      const rSearch = document.getElementById("rating-search");
+      if (rSearch) rSearch.oninput = (e) => { state.ratingQuery = e.target.value; renderViewOnly("rating-search"); };
+      document.querySelectorAll("[data-split]").forEach((b) => {
+        b.onclick = () => { state.ratingSplit = b.dataset.split; render(); };
+      });
+      const mGenre = document.getElementById("movie-genre");
+      if (mGenre) mGenre.onchange = (e) => { state.movieGenre = e.target.value; render(); };
+      const mSort = document.getElementById("movie-sort");
+      if (mSort) mSort.onchange = (e) => { state.movieSort = e.target.value; render(); };
+      const mSearch = document.getElementById("movie-search");
+      if (mSearch) mSearch.oninput = (e) => { state.movieQuery = e.target.value; renderViewOnly("movie-search"); };
+
+      document.querySelectorAll("[data-elig]").forEach((b) => {
+        b.onclick = () => { state.tagEligible = b.dataset.elig; render(); };
+      });
+      const tSearch = document.getElementById("tag-search");
+      if (tSearch) tSearch.oninput = (e) => { state.tagQuery = e.target.value; renderViewOnly("tag-search"); };
+
+      const cGroup = document.getElementById("credit-group");
+      if (cGroup) cGroup.onchange = (e) => { state.creditGroup = e.target.value; render(); };
+      const cSearch = document.getElementById("credit-search");
+      if (cSearch) cSearch.oninput = (e) => { state.creditQuery = e.target.value; renderViewOnly("credit-search"); };
+    }
+
+    function getViewHtml() {
+      if (state.tab === "overview") return renderOverview();
+      if (state.tab === "ratings") return renderRatings();
+      if (state.tab === "movies") return renderMovies();
+      if (state.tab === "tags") return renderTags();
+      if (state.tab === "credits") return renderCredits();
+      return renderResults();
+    }
+
+    function renderViewOnly(focusId) {
+      document.getElementById("view").innerHTML = getViewHtml();
+      wireEvents();
+      const el = document.getElementById(focusId);
+      if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+    }
+
+    function render() {
+      renderTabs();
+      document.getElementById("view").innerHTML = getViewHtml();
+      wireEvents();
+    }
+
+    render();
+  </script>
+</body>
+</html>

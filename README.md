@@ -87,7 +87,7 @@ RMSE is the typical error in stars. The trained model's error is 8.1% lower than
 
 **Cast & crew as features (v1.2):** actors, directors, writers, producers, studios and composers were added to the content model and their weight was tuned on validation. No weight beat leaving them out, so the ranking model doesn't use them. They power the person pages and favourite people instead.
 
-📄 The full write-up is in [`reports/REPORT.md`](reports/REPORT.md). The epoch-by-epoch training and accuracy tables are in [`notebooks/03_training_results_presentation.ipynb`](notebooks/03_training_results_presentation.ipynb).
+📄 The full write-up is in [`reports/REPORT.md`](reports/REPORT.md). The epoch-by-epoch training and accuracy tables are in [`notebooks/03_training_results_presentation.ipynb`](notebooks/03_training_results_presentation.ipynb), and a standalone interactive data & results viewer is in [`docs/data-explorer.html`](docs/data-explorer.html).
 
 ## How it works
 
@@ -217,6 +217,7 @@ If the model files are missing, recommendation endpoints return **503** with the
 | [`backend/`](backend) | FastAPI app, database models and migrations, Wikipedia/Wikidata/TMDB sync, tests |
 | [`frontend/`](frontend) | React 19 + TypeScript + Vite + Tailwind web app and tests |
 | [`presentation/`](presentation) | The PowerPoint deck with speaker notes |
+| [`docs/`](docs) | Screenshots and the standalone interactive [`data-explorer.html`](docs/data-explorer.html) viewer |
 | [`scripts/`](scripts) | Pipeline and dev-server scripts for Windows and macOS/Linux |
 | [`data/`](data) | MovieLens data and processed files (the app database is created locally and not committed) |
 

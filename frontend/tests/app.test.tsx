@@ -122,6 +122,15 @@ describe("PosterCard", () => {
     expect(img.getAttribute("srcset")).toContain("/w500/abc.jpg 500w");
   });
 
+  it("frames wide landscape posters with object-contain instead of cropping titles", () => {
+    wrap(<PosterCard movie={movie(11, "GoldenEye", { poster_url: "https://upload.wikimedia.org/wikipedia/en/2/24/GoldenEye_-_UK_cinema_poster.jpg" })} />);
+    const img = screen.getByRole("img", { name: /Poster for GoldenEye/ });
+    Object.defineProperty(img, "naturalWidth", { value: 369, configurable: true });
+    Object.defineProperty(img, "naturalHeight", { value: 270, configurable: true });
+    fireEvent.load(img);
+    expect(img.className).toContain("object-contain");
+  });
+
   it("labels Asian dramas by country and leaves films unlabelled", () => {
     const { unmount } = wrap(<PosterCard movie={movie(9, "Crash Landing on You", { kind: "series", country: "KR", episodes: 16 })} />);
     expect(screen.getByText("K-drama")).toBeInTheDocument();

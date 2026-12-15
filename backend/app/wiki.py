@@ -113,6 +113,7 @@ class WikiClient:
             http = requests.Session()
             http.headers["User-Agent"] = USER_AGENT
         self.http = http
+        self._last_net = 0.0
 
     def _get(self, url: str, params: dict) -> dict:
         key = hashlib.sha256((url + json.dumps(params, sort_keys=True)).encode()).hexdigest()[:32]
@@ -121,6 +122,10 @@ class WikiClient:
             return json.loads(path.read_text(encoding="utf-8"))
         delay = 2.0
         for attempt in range(6):
+            gap = 0.35 - (time.time() - self._last_net)
+            if gap > 0:
+                time.sleep(gap)
+            self._last_net = time.time()
             try:
                 r = self.http.get(url, params=params, timeout=90)
             except requests.RequestException as e:
@@ -154,16 +159,66 @@ class WikiClient:
         data = self._get(SPARQL_URL, {"query": query, "format": "json"})
         return [{k: v["value"] for k, v in b.items()} for b in data["results"]["bindings"]]
 
-    def pages(self, titles: list[str]) -> dict[str, dict]:
+    def cached_pages(self) -> dict[str, dict]:
+        """Index any Wikipedia page payloads already stored in the local cache directory."""
+        indexed: dict[str, dict] = {}
+        if not self.cache.exists():
+            return indexed
+        for path in self.cache.glob("*.json"):
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            pages = (data.get("query") or {}).get("pages")
+            if not isinstance(pages, list):
+                continue
+            for p in pages:
+                title = p.get("title")
+                if title and not p.get("missing") and "extract" in p:
+                    indexed[title] = p
+        return indexed
+
+    def pages(self, titles: list[str], api_url: str = WIKI_API) -> dict[str, dict]:
         """Wikipedia pages (poster + intro) keyed by the *requested* title. Max 20 titles per call."""
         out: dict[str, dict] = {}
-        for i in range(0, len(titles), 20):
-            chunk = titles[i : i + 20]
-            data = self._get(WIKI_API, {
+        if api_url == WIKI_API:
+            local = self.cached_pages()
+            remaining = []
+            for t in titles:
+                if t in local:
+                    out[t] = local[t]
+                else:
+                    remaining.append(t)
+        else:
+            remaining = list(titles)
+        for i in range(0, len(remaining), 20):
+            chunk = remaining[i : i + 20]
+            data = self._get(api_url, {
                 "action": "query", "format": "json", "formatversion": 2, "redirects": 1,
                 "titles": "|".join(chunk), "prop": "pageimages|extracts|pageprops",
                 "piprop": "original|thumbnail|name", "pithumbsize": 500, "pilicense": "any",
                 "exintro": 1, "explaintext": 1, "exsentences": 3, "exlimit": 20, "ppprop": "disambiguation",
+            })
+            q = data.get("query", {})
+            alias = {t: t for t in chunk}
+            for step in ("normalized", "redirects"):
+                hop = {x["from"]: x["to"] for x in q.get(step, [])}
+                alias = {req: hop.get(cur, cur) for req, cur in alias.items()}
+            by_title = {p["title"]: p for p in q.get("pages", []) if not p.get("missing")}
+            for req, final in alias.items():
+                if final in by_title:
+                    out[req] = by_title[final]
+        return out
+
+    def page_images(self, titles: list[str], api_url: str = WIKI_API) -> dict[str, dict]:
+        """Lightweight Wikipedia pageimages lookup (no extracts). Used for non-English poster fallbacks."""
+        out: dict[str, dict] = {}
+        for i in range(0, len(titles), 20):
+            chunk = titles[i : i + 20]
+            data = self._get(api_url, {
+                "action": "query", "format": "json", "formatversion": 2, "redirects": 1,
+                "titles": "|".join(chunk), "prop": "pageimages",
+                "piprop": "original|thumbnail|name", "pithumbsize": 500, "pilicense": "any",
             })
             q = data.get("query", {})
             alias = {t: t for t in chunk}
@@ -204,6 +259,52 @@ WHERE {
 GROUP BY ?imdb ?film
 """
 
+TMDB_FACTS_QUERY = """
+SELECT ?tmdb ?film (SAMPLE(?label) AS ?name) (SAMPLE(?article) AS ?art)
+  (GROUP_CONCAT(DISTINCT ?iso; separator="|") AS ?langs)
+  (GROUP_CONCAT(DISTINCT ?cc; separator="|") AS ?countries)
+  (GROUP_CONCAT(DISTINCT ?dl; separator="|") AS ?directors)
+  (GROUP_CONCAT(DISTINCT ?gl; separator="|") AS ?genres)
+  (MIN(?dur) AS ?duration) (MIN(?date) AS ?first)
+WHERE {
+  VALUES ?tmdb { %s }
+  ?film wdt:P4947 ?tmdb .
+  OPTIONAL { ?film rdfs:label ?le FILTER(LANG(?le) = "en") }
+  OPTIONAL { ?film rdfs:label ?lm FILTER(LANG(?lm) = "mul") }
+  BIND(COALESCE(?le, ?lm) AS ?label)
+  OPTIONAL { ?film wdt:P495 ?c . ?c wdt:P297 ?cc }
+  OPTIONAL { ?article schema:about ?film ; schema:isPartOf <https://en.wikipedia.org/> }
+  OPTIONAL { ?film wdt:P364 ?l . OPTIONAL { ?l wdt:P218 ?iso1 } OPTIONAL { ?l wdt:P220 ?iso3 } BIND(COALESCE(?iso1, ?iso3) AS ?iso) }
+  OPTIONAL { ?film wdt:P57 ?d . ?d rdfs:label ?dl FILTER(LANG(?dl) IN ("en", "mul")) }
+  OPTIONAL { ?film wdt:P136 ?g . ?g rdfs:label ?gl FILTER(LANG(?gl) IN ("en", "mul")) }
+  OPTIONAL { ?film wdt:P2047 ?dur }
+  OPTIONAL { ?film wdt:P577 ?date }
+}
+GROUP BY ?tmdb ?film
+"""
+
+FALLBACK_POSTER_QUERY = """
+SELECT ?film (SAMPLE(?p3383) AS ?commons_poster) (SAMPLE(?p18) AS ?commons_img)
+       (GROUP_CONCAT(DISTINCT ?art; separator="|") AS ?sitelinks)
+WHERE {
+  VALUES ?film { %s }
+  OPTIONAL { ?film wdt:P3383 ?p3383 }
+  OPTIONAL { ?film wdt:P18 ?p18 }
+  OPTIONAL {
+    ?art schema:about ?film ; schema:isPartOf ?wiki .
+    FILTER(?wiki IN (
+      <https://fr.wikipedia.org/>, <https://es.wikipedia.org/>, <https://de.wikipedia.org/>,
+      <https://it.wikipedia.org/>, <https://pt.wikipedia.org/>, <https://ru.wikipedia.org/>,
+      <https://ko.wikipedia.org/>, <https://ja.wikipedia.org/>, <https://zh.wikipedia.org/>,
+      <https://pl.wikipedia.org/>, <https://nl.wikipedia.org/>
+    ))
+  }
+}
+GROUP BY ?film
+"""
+
+FALLBACK_WIKI_LANGS = ("fr", "es", "de", "it", "pt", "ru", "ko", "ja", "zh", "pl", "nl")
+
 BOX_OFFICE_QUERY = """
 SELECT ?film ?imdb ?bo ?first WHERE {
   {
@@ -227,32 +328,60 @@ def _split(v: str | None) -> list[str]:
 ISO3_TO_ISO1 = {"cmn": "zh", "yue": "cn"}  # TMDB's codes for Mandarin / Cantonese
 
 
+def _row_to_fact(r: dict, tmdb_override: str | None = None) -> dict:
+    first = r.get("first")
+    dur = r.get("duration")
+    article = title_from_article(r.get("art"))
+    tmdb_raw = tmdb_override or r.get("tmdbid", "")
+    return {
+        "qid": r["film"].rsplit("/", 1)[1],
+        # fallback: the Wikipedia title without its "(2019 film)" disambiguator
+        "label": r.get("name") or (re.sub(r"\s*\([^)]*\bfilm\)$", "", article) if article else None),
+        "article": article,
+        "language": pick_language(_split(r.get("langs")), _split(r.get("countries"))),
+        "directors": _split(r.get("directors"))[:2],
+        "genres": map_genres(_split(r.get("genres"))),
+        # finer labels ("superhero", "space opera") become content tags for films outside MovieLens
+        "keywords": list(dict.fromkeys(re.sub(r"\s+film$", "", g.lower()) for g in _split(r.get("genres"))))[:12],
+        "runtime": int(float(dur)) if dur and 40 <= float(dur) <= 400 else None,
+        "release_date": first[:10] if first else None,
+        "tmdb_id": int(tmdb_raw) if str(tmdb_raw).isdigit() else None,
+    }
+
+
 def fetch_facts(client: WikiClient, tt_ids: list[str], batch: int = 60) -> dict[str, dict]:
     facts: dict[str, dict] = {}
     for i in range(0, len(tt_ids), batch):
         chunk = tt_ids[i : i + batch]
         rows = client.sparql(FACTS_QUERY % " ".join(f'"{t}"' for t in chunk))
         for r in rows:
-            if r["imdb"] in facts:  # rare: several items share an IMDb id — keep the first
+            fact = _row_to_fact(r)
+            prev = facts.get(r["imdb"])
+            # When several Wikidata items share an IMDb id, prefer one with an English Wikipedia article.
+            if prev is not None and (prev["article"] or not fact["article"]):
                 continue
-            first = r.get("first")
-            dur = r.get("duration")
-            article = title_from_article(r.get("art"))
-            facts[r["imdb"]] = {
-                "qid": r["film"].rsplit("/", 1)[1],
-                # fallback: the Wikipedia title without its "(2019 film)" disambiguator
-                "label": r.get("name") or (re.sub(r"\s*\([^)]*\bfilm\)$", "", article) if article else None),
-                "article": article,
-                "language": pick_language(_split(r.get("langs")), _split(r.get("countries"))),
-                "directors": _split(r.get("directors"))[:2],
-                "genres": map_genres(_split(r.get("genres"))),
-                # finer labels ("superhero", "space opera") become content tags for films outside MovieLens
-                "keywords": list(dict.fromkeys(re.sub(r"\s+film$", "", g.lower()) for g in _split(r.get("genres"))))[:12],
-                "runtime": int(float(dur)) if dur and 40 <= float(dur) <= 400 else None,
-                "release_date": first[:10] if first else None,
-                "tmdb_id": int(r["tmdbid"]) if r.get("tmdbid", "").isdigit() else None,
-            }
+            facts[r["imdb"]] = fact
         log.info("wikidata facts: %d/%d", min(i + batch, len(tt_ids)), len(tt_ids))
+    return facts
+
+
+def fetch_facts_by_tmdb(client: WikiClient, tmdb_ids: list[int], batch: int = 60) -> dict[int, dict]:
+    """ID-only Wikidata lookup by TMDB id (wdt:P4947) for movies whose MovieLens IMDb id missed."""
+    facts: dict[int, dict] = {}
+    for i in range(0, len(tmdb_ids), batch):
+        chunk = tmdb_ids[i : i + batch]
+        rows = client.sparql(TMDB_FACTS_QUERY % " ".join(f'"{t}"' for t in chunk))
+        for r in rows:
+            tid_raw = r.get("tmdb", "")
+            if not tid_raw.isdigit():
+                continue
+            tid = int(tid_raw)
+            fact = _row_to_fact(r, tmdb_override=tid_raw)
+            prev = facts.get(tid)
+            if prev is not None and (prev["article"] or not fact["article"]):
+                continue
+            facts[tid] = fact
+        log.info("wikidata facts (tmdb): %d/%d", min(i + batch, len(tmdb_ids)), len(tmdb_ids))
     return facts
 
 
@@ -267,14 +396,34 @@ def fetch_box_office(client: WikiClient, limit: int) -> list[dict]:
     return out
 
 
+_POSTER_NAME_HINTS = (
+    "poster", "cover", "title", "logo", "banner", "promo", "intertitle",
+    "dvd", "vhs", "bluray", "blu-ray", "quad", "theatrical", "key_art",
+    "ver2", "ver3", "ver4", "film", "movie", "drama", "series",
+)
+_BAD_IMAGE_HINTS = ("flag_of_", "commons-logo", "ambox", "question_book", "wiki_letter", "nuvola_", "crystal_clear")
+
+
 def poster_from_page(page: dict) -> str | None:
-    """Use the article's lead image only if it is portrait-shaped (i.e. looks like a poster)."""
+    """Use the article's lead image when it looks like a poster or official title artwork.
+
+    Accepts portrait, square and standard 4:3 theatrical quad / drama posters (height/width >= 0.65),
+    plus wider official posters/title cards/logos (height/width >= 0.35) whose filename explicitly
+    identifies artwork rather than a random landscape photo.
+    """
     img = page.get("thumbnail") or page.get("original")
     if not img or not img.get("width") or not img.get("height"):
         return None
-    if img["height"] < img["width"] * 1.2:
+    url = clean_image_url(img["source"])
+    name = (page.get("pageimage") or (url.rsplit("/", 1)[-1] if url else "")).lower()
+    if any(bad in name for bad in _BAD_IMAGE_HINTS):
         return None
-    return clean_image_url(img["source"])
+    ratio = img["height"] / img["width"]
+    if ratio >= 0.65:
+        return url
+    if ratio >= 0.35 and any(k in name for k in _POSTER_NAME_HINTS):
+        return url
+    return None
 
 
 def summary_from_page(page: dict) -> str | None:
@@ -382,4 +531,128 @@ def sync(db: Session, client: WikiClient | None = None, recent: int = 150, limit
     stats["posters"] = count(Movie.poster_source == "wikipedia")
     stats["summaries"] = count(Movie.overview_source == "wikipedia")
     stats["languages"] = count(Movie.original_language.is_not(None))
+    return stats
+
+
+def _commons_thumb_url(commons_uri: str | None) -> str | None:
+    """Convert a Wikidata Special:FilePath URI into a clean HTTPS Wikimedia URL."""
+    if not commons_uri:
+        return None
+    url = clean_image_url(commons_uri.replace("http://", "https://", 1))
+    name = url.rsplit("/", 1)[-1].lower()
+    if any(bad in name for bad in _BAD_IMAGE_HINTS):
+        return None
+    return url
+
+
+def fill_missing_posters(db: Session, client: WikiClient | None = None) -> dict:
+    """Fill missing posters across movies and dramas using ID-matched Wikipedia + Wikidata sources.
+
+    1. Re-evaluate existing English Wikipedia pages (recovers UK quad / square / drama posters).
+    2. Match movies missing an English Wikipedia article via Wikidata TMDB id (wdt:P4947).
+    3. For items still missing a poster that have a Wikidata id, check Wikimedia Commons P3383
+       (film poster) and other-language Wikipedia sitelinks (fr, es, de, it, pt, ru, ko, ja, zh, pl, nl).
+    """
+    client = client or WikiClient()
+    missing = db.scalars(
+        select(Movie).where((Movie.poster_path.is_(None)) | (Movie.poster_path == ""))
+    ).all()
+    before = len(missing)
+    stats = {"missing_before": before, "from_enwiki": 0, "from_tmdb_match": 0, "from_commons": 0, "from_other_wiki": 0}
+
+    # Pass 1: existing English Wikipedia titles
+    with_en = [m for m in missing if m.wiki_title]
+    if with_en:
+        pages = client.pages(sorted({m.wiki_title for m in with_en}))
+        for m in with_en:
+            page = pages.get(m.wiki_title)
+            if not page:
+                continue
+            poster = poster_from_page(page)
+            if poster and m.poster_source != "tmdb":
+                m.poster_path, m.poster_source = poster, "wikipedia"
+                stats["from_enwiki"] += 1
+            if not m.overview:
+                summary = summary_from_page(page)
+                if summary and m.overview_source != "tmdb":
+                    m.overview, m.overview_source = summary, "wikipedia"
+        db.flush()
+
+    # Pass 2: TMDB id -> Wikidata for movies without wiki_title
+    still = [m for m in missing if not m.poster_path]
+    need_tmdb = [m for m in still if not m.wiki_title and m.tmdb_id]
+    if need_tmdb:
+        tmdb_facts = fetch_facts_by_tmdb(client, sorted({int(m.tmdb_id) for m in need_tmdb}))
+        articles = sorted({f["article"] for f in tmdb_facts.values() if f["article"]})
+        pages = client.pages(articles) if articles else {}
+        wikidata_taken = set(db.scalars(select(Movie.wikidata_id).where(Movie.wikidata_id.is_not(None))))
+        for m in need_tmdb:
+            f = tmdb_facts.get(int(m.tmdb_id))
+            if not f:
+                continue
+            if m.wikidata_id == f["qid"]:
+                wikidata_taken.discard(f["qid"])
+            had_poster = bool(m.poster_path)
+            apply_facts(m, f, pages.get(f["article"]) if f["article"] else None, wikidata_taken)
+            if not had_poster and m.poster_path:
+                stats["from_tmdb_match"] += 1
+        db.flush()
+
+    # Pass 3: Wikidata P3383 film poster + non-English Wikipedia sitelinks
+    still = [m for m in missing if not m.poster_path and m.wikidata_id]
+    if still:
+        by_qid = {m.wikidata_id: m for m in still}
+        qids = list(by_qid)
+        lang_queues: dict[str, list[tuple[str, str]]] = {lang: [] for lang in FALLBACK_WIKI_LANGS}
+        for i in range(0, len(qids), 60):
+            chunk = qids[i : i + 60]
+            rows = client.sparql(FALLBACK_POSTER_QUERY % " ".join(f"wd:{q}" for q in chunk))
+            for r in rows:
+                qid = r["film"].rsplit("/", 1)[1]
+                m = by_qid.get(qid)
+                if m is None or m.poster_path:
+                    continue
+                commons_url = _commons_thumb_url(r.get("commons_poster"))
+                if commons_url:
+                    m.poster_path, m.poster_source = commons_url, "wikipedia"
+                    stats["from_commons"] += 1
+                    continue
+                sitelinks = _split(r.get("sitelinks"))
+                by_lang: dict[str, str] = {}
+                for url in sitelinks:
+                    match = re.match(r"https://([a-z]{2})\.wikipedia\.org/wiki/(.+)", url)
+                    if match:
+                        by_lang[match.group(1)] = unquote(match.group(2)).replace("_", " ")
+                for lang in FALLBACK_WIKI_LANGS:
+                    if lang in by_lang:
+                        lang_queues[lang].append((qid, by_lang[lang]))
+        db.flush()
+
+        for lang in FALLBACK_WIKI_LANGS:
+            pending = [(qid, t) for qid, t in lang_queues[lang] if not by_qid[qid].poster_path]
+            if not pending:
+                continue
+            api_url = f"https://{lang}.wikipedia.org/w/api.php"
+            pages = client.page_images(sorted({t for _, t in pending}), api_url=api_url)
+            for qid, title in pending:
+                m = by_qid[qid]
+                if m.poster_path:
+                    continue
+                page = pages.get(title)
+                if not page:
+                    continue
+                poster = poster_from_page(page)
+                if poster and m.poster_source != "tmdb":
+                    m.poster_path, m.poster_source = poster, "wikipedia"
+                    stats["from_other_wiki"] += 1
+        db.flush()
+
+    db.commit()
+    stats["missing_after"] = db.scalar(
+        select(func.count()).select_from(Movie).where((Movie.poster_path.is_(None)) | (Movie.poster_path == ""))
+    )
+    stats["filled_total"] = before - stats["missing_after"]
+    stats["with_poster_total"] = db.scalar(
+        select(func.count()).select_from(Movie).where(Movie.poster_path.is_not(None), Movie.poster_path != "")
+    )
     return stats

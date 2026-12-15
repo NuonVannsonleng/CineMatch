@@ -18,8 +18,15 @@ def test_mapping_helpers():
     assert wiki.pick_language(["cmn"]) == "zh"
     assert wiki.title_from_article("https://en.wikipedia.org/wiki/Am%C3%A9lie") == "Amélie"
     portrait = {"thumbnail": {"source": POSTER + "?utm_source=x", "width": 220, "height": 326}}
-    landscape = {"thumbnail": {"source": POSTER, "width": 400, "height": 225}}
-    assert wiki.poster_from_page(portrait) == POSTER and wiki.poster_from_page(landscape) is None
+    uk_quad = {"pageimage": "GoldenEye_-_UK_cinema_poster.jpg", "thumbnail": {"source": POSTER, "width": 369, "height": 270}}
+    drama_logo = {"pageimage": "Squid_Game_2021_vector_logo_english.svg", "thumbnail": {"source": POSTER, "width": 500, "height": 259}}
+    random_wide = {"pageimage": "Random_location_still.jpg", "thumbnail": {"source": "https://upload.wikimedia.org/wikipedia/commons/x/xx/Random_location_still.jpg", "width": 400, "height": 225}}
+    bad_flag = {"pageimage": "Flag_of_France.svg", "thumbnail": {"source": "https://upload.wikimedia.org/wikipedia/commons/x/xx/Flag_of_France.svg", "width": 300, "height": 200}}
+    assert wiki.poster_from_page(portrait) == POSTER
+    assert wiki.poster_from_page(uk_quad) == POSTER
+    assert wiki.poster_from_page(drama_logo) == POSTER
+    assert wiki.poster_from_page(random_wide) is None
+    assert wiki.poster_from_page(bad_flag) is None
 
 
 class FakeClient:
@@ -97,3 +104,57 @@ def test_sync_enriches_by_id_keeps_tmdb_and_adds_new_films(client):
     assert any(m["title"] == "Spirited Away" for m in intl)
     bo = client.get(f"{API}/movies", params={"collection": "box_office", "sort": "box_office"}).json()["items"]
     assert [m["title"] for m in bo] == ["Future Space Saga", "Spirited Away"]
+
+
+def test_fill_missing_posters_recovers_quad_tmdb_and_non_en_wiki(client):
+    from app.db import SessionLocal
+    from app.models import Movie
+
+    class FakeFillClient:
+        def pages(self, titles, api_url=wiki.WIKI_API):
+            out = {}
+            for t in titles:
+                if t == "UK Quad Film":
+                    out[t] = {"title": t, "pageimage": "UK_Quad_poster.jpg",
+                              "thumbnail": {"source": "https://upload.wikimedia.org/en/quad.jpg", "width": 365, "height": 273}}
+                elif t == "TMDB Matched Film":
+                    out[t] = {"title": t, "extract": "Matched via TMDB id.",
+                              "thumbnail": {"source": "https://upload.wikimedia.org/en/tmdb_match.jpg", "width": 220, "height": 326}}
+            return out
+
+        def page_images(self, titles, api_url=wiki.WIKI_API):
+            if "fr.wikipedia.org" in api_url and "Film Français" in titles:
+                return {"Film Français": {"title": "Film Français",
+                                          "thumbnail": {"source": "https://upload.wikimedia.org/fr/affiche.jpg", "width": 220, "height": 320}}}
+            return {}
+
+        def sparql(self, query):
+            if "wdt:P4947" in query:
+                return [{"tmdb": "999991", "film": "http://www.wikidata.org/entity/Q999991", "name": "TMDB Matched Film",
+                         "art": "https://en.wikipedia.org/wiki/TMDB_Matched_Film", "langs": "en", "countries": "US",
+                         "directors": "", "genres": "drama film", "first": "2010-01-01T00:00:00Z"}]
+            if "wdt:P3383" in query:
+                return [
+                    {"film": "http://www.wikidata.org/entity/Q999992",
+                     "commons_poster": "http://commons.wikimedia.org/wiki/Special:FilePath/CommonsPoster.jpg", "sitelinks": ""},
+                    {"film": "http://www.wikidata.org/entity/Q999993",
+                     "sitelinks": "https://fr.wikipedia.org/wiki/Film_Fran%C3%A7ais"},
+                ]
+            return []
+
+    with SessionLocal() as db:
+        m1 = Movie(title="UK Quad Film", source="movielens", collections="", genres="Action", wiki_title="UK Quad Film")
+        m2 = Movie(title="TMDB Matched Film", source="movielens", collections="", genres="Drama", tmdb_id=999991)
+        m3 = Movie(title="Commons Film", source="movielens", collections="", genres="Drama", wikidata_id="Q999992")
+        m4 = Movie(title="French Film", source="movielens", collections="", genres="Drama", wikidata_id="Q999993")
+        db.add_all([m1, m2, m3, m4])
+        db.commit()
+        ids = [m1.id, m2.id, m3.id, m4.id]
+
+        stats = wiki.fill_missing_posters(db, client=FakeFillClient())
+        assert stats["from_enwiki"] >= 1 and stats["from_tmdb_match"] == 1
+        assert stats["from_commons"] == 1 and stats["from_other_wiki"] == 1
+        assert db.get(Movie, ids[0]).poster_path == "https://upload.wikimedia.org/en/quad.jpg"
+        assert db.get(Movie, ids[1]).poster_path == "https://upload.wikimedia.org/en/tmdb_match.jpg"
+        assert db.get(Movie, ids[2]).poster_path == "https://commons.wikimedia.org/wiki/Special:FilePath/CommonsPoster.jpg"
+        assert db.get(Movie, ids[3]).poster_path == "https://upload.wikimedia.org/fr/affiche.jpg"

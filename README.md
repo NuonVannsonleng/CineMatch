@@ -11,7 +11,7 @@ CineMatch learns from 100,836 real MovieLens ratings to suggest what to watch ne
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.10-F7931E?logo=scikitlearn&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-48%20Python%20%2B%2012%20frontend-2ea44f)
+![Tests](https://img.shields.io/badge/tests-49%20Python%20%2B%2013%20frontend-2ea44f)
 
 ![CineMatch home page](docs/screenshots/home.jpg)
 
@@ -46,8 +46,8 @@ CineMatch learns from 100,836 real MovieLens ratings to suggest what to watch ne
 - **Model dashboard**: the real training curves and test results, read straight from the evaluation files.
 
 **Catalog**
-- 9,892 movies: the 9,742 MovieLens films plus 150 recent box-office hits from 2018 onward. 9,139 have real posters.
-- 316 Asian TV dramas from South Korea, China, Japan, Taiwan, Hong Kong, the Philippines, Indonesia, Singapore, Malaysia and Vietnam. Thai titles are deliberately excluded.
+- 9,892 movies: the 9,742 MovieLens films plus 150 recent box-office hits from 2018 onward. 9,643 (97.5%) have real posters.
+- 316 Asian TV dramas from South Korea, China, Japan, Taiwan, Hong Kong, the Philippines, Indonesia, Singapore, Malaysia and Vietnam (293 with real posters). Thai titles are deliberately excluded.
 - 145,330 cast & crew credits for 37,540 people, from Wikidata.
 
 | Movie page | Asian drama page |
@@ -147,6 +147,7 @@ python -m app.manage init           # create the database and load the MovieLens
 python -m app.manage sync-wiki      # posters, summaries and recent films from Wikipedia
 python -m app.manage sync-credits   # cast & crew
 python -m app.manage sync-dramas    # Asian TV dramas (no Thai titles)
+python -m app.manage fill-posters   # recover UK quad, drama, TMDB-ID and non-English wiki posters
 cd ..
 ```
 

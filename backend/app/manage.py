@@ -5,6 +5,7 @@
     python -m app.manage seed            # (re)seed / update the movie catalog
     python -m app.manage sync-tmdb [--pages 5] [--details 1000]
     python -m app.manage sync-wiki [--recent 150]   # posters/summaries/languages from Wikipedia + Wikidata (no key)
+    python -m app.manage fill-posters             # recover missing posters via quad/drama rules, TMDB-ID & non-EN wiki
     python -m app.manage sync-dramas     # Asian TV dramas (K/C/J/TW/HK/...; never Thailand) + their cast & crew
     python -m app.manage sync-credits    # cast & crew: credits.csv for MovieLens titles, Wikidata for the rest
     python -m app.manage stats
@@ -124,6 +125,17 @@ def sync_wiki(recent: int, limit: int | None) -> None:
         print(json.dumps(wiki.sync(db, recent=recent, limit=limit), indent=2))
 
 
+def fill_posters() -> None:
+    import logging
+
+    from app import wiki
+
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    with SessionLocal() as db:
+        print(json.dumps(wiki.fill_missing_posters(db), indent=2))
+
+
 def sync_dramas() -> None:
     import logging
 
@@ -169,6 +181,7 @@ def main(argv=None):
     sub.add_parser("stats")
     sub.add_parser("sync-dramas")
     sub.add_parser("sync-credits")
+    sub.add_parser("fill-posters")
     sp = sub.add_parser("sync-tmdb")
     sp.add_argument("--pages", type=int, default=5)
     sp.add_argument("--details", type=int, default=1000)
@@ -184,6 +197,8 @@ def main(argv=None):
         sync_tmdb(a.pages, a.details)
     if a.cmd == "sync-wiki":
         sync_wiki(a.recent, a.limit)
+    if a.cmd == "fill-posters":
+        fill_posters()
     if a.cmd == "sync-dramas":
         sync_dramas()
     if a.cmd == "sync-credits":

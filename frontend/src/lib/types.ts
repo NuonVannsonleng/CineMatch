@@ -9,7 +9,7 @@ export interface MovieCard {
   genres: string[];
   poster_url: string | null;
   backdrop_url: string | null;
-  poster_source: "tmdb" | "wikipedia" | null;
+  poster_source: "tmdb" | "wikipedia" | "tvmaze" | null;
   movielens_id: number | null;
   tmdb_id: number | null;
   /** Smoothed MovieLens training rating, 0.5–5 stars */
@@ -20,9 +20,12 @@ export interface MovieCard {
   runtime: number | null;
   in_model: boolean;
   kind: "movie" | "series";
-  /** ISO country of origin (set for Asian dramas) */
+  /** ISO country of origin */
   country: string | null;
   episodes: number | null;
+  /** YYYY-MM-DD, or YYYY-MM / YYYY when the exact day is unknown */
+  release_date: string | null;
+  upcoming: boolean;
 }
 
 /** A cast or crew member, identified by Wikidata id. */
@@ -64,7 +67,6 @@ export interface MovieDetail extends MovieCard {
   alt_title: string | null;
   overview: string | null;
   tagline: string | null;
-  release_date: string | null;
   original_language: string | null;
   director: string | null;
   cast: string[];

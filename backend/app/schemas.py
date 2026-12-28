@@ -47,7 +47,7 @@ class MovieCard(BaseModel):
     genres: list[str]
     poster_url: str | None
     backdrop_url: str | None
-    poster_source: str | None = Field(None, description="tmdb | wikipedia")
+    poster_source: str | None = Field(None, description="tmdb | wikipedia | tvmaze")
     movielens_id: int | None
     tmdb_id: int | None
     community_rating: float | None = Field(None, description="Smoothed MovieLens training rating, 0.5–5 stars")
@@ -56,8 +56,15 @@ class MovieCard(BaseModel):
     runtime: int | None = None
     in_model: bool = Field(description="True if the collaborative model has trained factors for this movie")
     kind: Literal["movie", "series"] = "movie"
-    country: str | None = Field(None, description="ISO country of origin (set for Asian dramas)")
+    country: str | None = Field(None, description="ISO country of origin")
     episodes: int | None = None
+    release_date: str | None = Field(None, description="YYYY-MM-DD, or YYYY-MM / YYYY when the exact day is unknown")
+    upcoming: bool = False
+
+
+class CountryCount(BaseModel):
+    code: str
+    count: int
 
 
 class PersonRef(BaseModel):

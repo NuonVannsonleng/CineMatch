@@ -50,3 +50,26 @@ export function kindLabel(m: { kind?: string; country?: string | null }): string
   if (m.kind !== "series") return null;
   return (m.country && DRAMA_LABELS[m.country]) || "TV series";
 }
+
+/** "5 Mar 2027", "Mar 2027" or "2027", as exact as the date is known. */
+export function releaseLabel(d: string | null | undefined): string | null {
+  if (!d) return null;
+  const [y, m, day] = d.split("-").map(Number);
+  if (!m) return String(y);
+  return new Date(Date.UTC(y, m - 1, day || 1)).toLocaleDateString("en-GB", {
+    year: "numeric", month: "short", ...(day ? { day: "numeric" as const } : {}), timeZone: "UTC",
+  });
+}
+
+// ISO codes of countries that no longer exist; browsers map some of them to a successor state
+const FORMER_COUNTRIES: Record<string, string> = { SU: "Soviet Union", YU: "Yugoslavia", CS: "Czechoslovakia", DD: "East Germany" };
+const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+/** Country name for an ISO 3166-1 code; unknown codes are returned as they are. */
+export function countryName(code: string): string {
+  if (FORMER_COUNTRIES[code]) return FORMER_COUNTRIES[code];
+  try {
+    return regionNames.of(code) ?? code;
+  } catch {
+    return code;
+  }
+}

@@ -1,7 +1,9 @@
 """Bridges the database catalog and the offline-trained Recommender.
 
 * Loads trusted local artifacts ONCE at startup (clear error if missing).
-* Every DB movie gets a catalog row. MovieLens movies reuse their trained
+* Every rankable DB title gets a catalog row (see app.releases.rankable). The long tail of the
+  world catalog is searchable but only gets a row once a user rates it; "similar titles" for the
+  rest are computed on the fly. MovieLens movies reuse their trained
   content vectors; titles outside MovieLens (TMDB-only films, recent box-office
   films, Asian dramas) are transformed with the FITTED content vectorizer
   (genres + keywords + year + cast & crew) and never receive collaborative scores.
@@ -14,16 +16,18 @@ import dataclasses
 import json
 import logging
 import threading
+from datetime import date
 from pathlib import Path
 
 import numpy as np
 import scipy.sparse as sp
-from sqlalchemy import select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from ml.recommend import MissingArtifactsError, PeopleSpace, RankResult, Recommender
 
-from app.models import Credit, Movie
+from app.models import Credit, Movie, Rating
+from app.releases import WORLD_SOURCE, rankable
 
 log = logging.getLogger("cinematch.engine")
 
@@ -83,16 +87,19 @@ class Engine:
         if self.base is None:
             return
         sig = (db.execute(select(Movie.id).order_by(Movie.id.desc()).limit(1)).scalar(), db.query(Movie).count(),
-               db.query(Credit).count())
+               db.query(Credit).count(), date.today(),  # films become rankable on their release day
+               db.scalar(select(func.count(func.distinct(Rating.movie_id))).join(Movie, Movie.id == Rating.movie_id)
+                         .where(Movie.source == WORLD_SOURCE)))
         if sig == self._catalog_signature and not force:
             return
         with self._lock:
             base = self.base
-            movies = db.execute(select(Movie.id, Movie.movielens_id, Movie.title, Movie.genres, Movie.keywords_json, Movie.year)).all()
+            movies = db.execute(select(Movie.id, Movie.movielens_id, Movie.title, Movie.genres, Movie.keywords_json, Movie.year)
+                                .where(or_(rankable(), Movie.id.in_(select(Rating.movie_id))))).all()
             extra_people: dict[int, dict[str, list[str]]] = {}
             if base.content_model.credit_groups or self.people_space is not None:  # only titles outside MovieLens need these
                 q = (select(Credit.movie_id, Credit.group, Credit.person_id).join(Movie, Movie.id == Credit.movie_id)
-                     .where(Movie.movielens_id.is_(None)).order_by(Credit.movie_id, Credit.rank))
+                     .where(Movie.movielens_id.is_(None), rankable()).order_by(Credit.movie_id, Credit.rank))
                 for mid, group, pid in db.execute(q):
                     extra_people.setdefault(mid, {}).setdefault(group, []).append(pid)
             row_of_movie: dict[int, int] = {}
@@ -107,12 +114,7 @@ class Engine:
                     movie_of_row[r] = mid
                 else:  # TMDB-only movie: content features from the fitted vectorizer
                     extra_ids.append(mid)
-                    extra_docs.append({
-                        "genres": [g for g in (genres or "").split("|") if g],
-                        "tags": json.loads(kw_json) if kw_json else [],
-                        "year": year,
-                        "people": extra_people.get(mid, {}),
-                    })
+                    extra_docs.append(self._doc(genres, kw_json, year, extra_people.get(mid, {})))
             ps = self.people_space
             people_features = None
             if ps is not None:
@@ -133,6 +135,15 @@ class Engine:
             self.people_features = people_features
             self._catalog_signature = sig
             log.info("catalog attached: %d movies (%d content-only)", len(row_of_movie), len(extra_ids))
+
+    @staticmethod
+    def _doc(genres: str | None, kw_json: str | None, year: int | None, people: dict) -> dict:
+        return {"genres": [g for g in (genres or "").split("|") if g], "tags": json.loads(kw_json) if kw_json else [],
+                "year": year, "people": people}
+
+    def content_vector(self, m: Movie) -> sp.csr_matrix:
+        """Content features of a title that has no catalog row."""
+        return sp.csr_matrix(self.base.content_model.transform([self._doc(m.genres, m.keywords_json, m.year, {})]))
 
     def person_vector(self, title_ids: list[int], groups: dict[str, list[str]], people_space: bool = True) -> np.ndarray | None:
         """A person's "taste vector" in the people-aware space (or the ranking space when that

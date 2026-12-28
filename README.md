@@ -2,7 +2,7 @@
 
 **A movie and Asian-drama recommender with real, trained machine-learning models, a FastAPI backend and a React web app.**
 
-CineMatch learns from 100,836 real MovieLens ratings to suggest what to watch next. It trains and compares four recommendation models, tests them honestly on ratings from a later time period, and explains every suggestion in plain words. Every number in this README, the app and the report comes from the code in this repository. No metrics or recommendation lists are hardcoded.
+CineMatch learns from 100,836 real MovieLens ratings to suggest what to watch next. It trains and compares four recommendation models, tests them honestly on ratings from a later time period, and explains every suggestion in plain words. Every number in this README, the app and the report comes from the code in this repository. No metrics or recommendation lists are hardcoded. The app also has a catalog of 386,617 titles from around the world, including this year's releases and films that are still to come.
 
 *Course project for Introduction to AI and Machine Learning.*
 
@@ -11,7 +11,7 @@ CineMatch learns from 100,836 real MovieLens ratings to suggest what to watch ne
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.10-F7931E?logo=scikitlearn&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-49%20Python%20%2B%2013%20frontend-2ea44f)
+![Tests](https://img.shields.io/badge/tests-61%20Python%20%2B%2016%20frontend-2ea44f)
 
 ![CineMatch home page](docs/screenshots/home.jpg)
 
@@ -38,7 +38,8 @@ CineMatch learns from 100,836 real MovieLens ratings to suggest what to watch ne
 - New users get personal results right away: their ratings are folded into the trained model when they ask for recommendations, with no retraining needed.
 
 **Web app**
-- A Netflix-style home page with a featured film, "Iconic blockbusters", "Discover international cinema", "Box-office hits since 2018" and an **Asian dramas** row with a chip per country.
+- A Netflix-style home page with a featured film, "Iconic blockbusters", "Latest releases", "Coming soon" (with release dates), "Discover international cinema", "Box-office hits since 2018" and an **Asian dramas** row with a chip per country.
+- **Explore**: search every title by name, actor or director, and filter by country, genre and year.
 - **Find My Next Movie**: pick films you love, a mood and filters, and get explained recommendations.
 - **Movie pages**: poster, Wikipedia summary, cast & crew, rating, watchlist and "More like this".
 - **Person pages** for every actor and director, with an "If you like …" row that names shared collaborators.
@@ -46,9 +47,12 @@ CineMatch learns from 100,836 real MovieLens ratings to suggest what to watch ne
 - **Model dashboard**: the real training curves and test results, read straight from the evaluation files.
 
 **Catalog**
-- 9,892 movies: the 9,742 MovieLens films plus 150 recent box-office hits from 2018 onward. 9,643 (97.5%) have real posters.
-- 316 Asian TV dramas from South Korea, China, Japan, Taiwan, Hong Kong, the Philippines, Indonesia, Singapore, Malaysia and Vietnam (293 with real posters). Thai titles are deliberately excluded.
-- 145,330 cast & crew credits for 37,540 people, from Wikidata.
+- **386,617 titles from 195 countries and territories** (December 2026): the 9,742 MovieLens films the models learn from, 150 box-office hits since 2018, 316 Asian TV dramas, and 376,409 films collected from Wikidata and Wikipedia. That includes 3,902 films from 2026 and 624 that are not out yet.
+- The extra films have no ratings, so they never affect training or the test scores. The better-known ones can be recommended by content similarity; the rest can be searched and opened.
+- 98% of the MovieLens films have real posters. Posters for the world films are downloaded best-known first, and Explore hides titles without one unless you search or ask for them.
+- The Asian TV dramas come from South Korea, China, Japan, Taiwan, Hong Kong, the Philippines, Indonesia, Singapore, Malaysia and Vietnam (311 of 316 have real posters).
+- Thai titles are deliberately left out of everything collected for this project, by country and by language.
+- 204,945 cast & crew credits for 54,402 people, from Wikidata.
 
 | Movie page | Asian drama page |
 |---|---|
@@ -145,13 +149,14 @@ Then open `.env` and set `JWT_SECRET` to any long random string.
 cd backend
 python -m app.manage init           # create the database and load the MovieLens catalog
 python -m app.manage sync-wiki      # posters, summaries and recent films from Wikipedia
+python -m app.manage sync-world     # optional: the world catalog, 2026 and upcoming films (several hours, resumable)
 python -m app.manage sync-credits   # cast & crew
 python -m app.manage sync-dramas    # Asian TV dramas (no Thai titles)
 python -m app.manage fill-posters   # recover UK quad, drama, TMDB-ID and non-English wiki posters
 cd ..
 ```
 
-Only `init` is required. The three sync commands download from Wikipedia and Wikidata and take several minutes; without them the app still works, but shows placeholder art instead of posters.
+Only `init` is required. The sync commands download from Wikipedia and Wikidata. Most take several minutes; `sync-world` gets the film details in about half an hour, then spends about six hours on posters because Wikipedia limits how fast they can be fetched. You can stop it and run it again, and `sync-world --step import` loads whatever has arrived so far. Run `sync-world --refresh` later to pick up newly announced films; without them the app still works, but shows placeholder art instead of posters.
 
 ### 3. Run
 
@@ -197,7 +202,8 @@ python scripts/build_notebooks.py   # rebuild and run the notebooks
 |---|---|---|
 | GET | `/health`, `/metrics`, `/catalog/home` | Model status, evaluation results, home-page rows |
 | POST | `/auth/register`, `/auth/login` · GET `/auth/me` | Accounts (Argon2 password hashing, JWT tokens) |
-| GET | `/movies?q=&kind=&country=&genre=&sort=&page=` | Search by title or person, with filters |
+| GET | `/movies?q=&kind=&country=&genre=&release=latest\|upcoming&sort=&page=` | Search by title or person, with filters |
+| GET | `/movies/countries` | Countries for the filter, with film counts |
 | GET | `/movies/{id}`, `/movies/{id}/similar` | Title details and similar titles |
 | GET | `/people?q=`, `/people/{id}`, `/people/{id}/recommendations` | People search, filmography, "If you like …" |
 | GET | `/recommendations/me?mode=hybrid\|content\|mf\|popularity` | Personal recommendations with explanations |
@@ -215,9 +221,9 @@ If the model files are missing, recommendation endpoints return **503** with the
 | [`artifacts/`](artifacts) | Trained model files and `manifest.json` (version, checksums, chosen settings) |
 | [`notebooks/`](notebooks) | 01 data & EDA · 02 training & evaluation · 03 results for the presentation (all already run) |
 | [`reports/`](reports) | `REPORT.md`, charts, metrics, training logs, and the earlier v1.0 / v1.1 results for comparison |
-| [`backend/`](backend) | FastAPI app, database models and migrations, Wikipedia/Wikidata/TMDB sync, tests |
+| [`backend/`](backend) | FastAPI app, database models and migrations, Wikipedia/Wikidata/TVmaze/TMDB sync, tests |
 | [`frontend/`](frontend) | React 19 + TypeScript + Vite + Tailwind web app and tests |
-| [`presentation/`](presentation) | The PowerPoint deck with speaker notes |
+| [`presentation/`](presentation) | The slides as PowerPoint (editable charts, speaker notes) and PDF |
 | [`docs/`](docs) | Screenshots and the standalone interactive [`data-explorer.html`](docs/data-explorer.html) viewer |
 | [`scripts/`](scripts) | Pipeline and dev-server scripts for Windows and macOS/Linux |
 | [`data/`](data) | MovieLens data and processed files (the app database is created locally and not committed) |
@@ -225,8 +231,8 @@ If the model files are missing, recommendation endpoints return **503** with the
 ## Tests
 
 ```bash
-python -m pytest                          # 48 tests: data leakage, split, metrics, models, API
-cd frontend && npm test                   # 12 component tests (Vitest + Testing Library)
+python -m pytest                          # 61 tests: data leakage, split, metrics, models, API
+cd frontend && npm test                   # 16 component tests (Vitest + Testing Library)
 cd frontend && npm run typecheck
 ```
 
@@ -242,14 +248,16 @@ The app works fully without TMDB. Adding a free [TMDB](https://www.themoviedb.or
 
 - **Small test groups.** Only 25 test users had earlier rating history, so the differences in top-10 scores are uncertain. The star-rating results, based on 1,290 ratings, are more reliable.
 - **Popularity is a strong baseline.** On validation it beat the personalised models for top-10 lists, so it stays the default ranker. It wasn't swapped for the hybrid just because the hybrid scored higher on test, since that would be tuning on the test set.
-- **Titles with no ratings** (the 150 recent films and the dramas) are ranked by content similarity only, and the app labels them that way.
+- **Titles with no ratings** (world films, recent films and the dramas) are ranked by content similarity only, and the app labels them that way.
+- **No source lists every film ever made.** The catalog holds the films Wikidata and Wikipedia know about. Shorts, adult films and entries without a title are left out, and many obscure films have few details or no poster.
 - **App users' ratings aren't used for retraining.** They personalise results at request time only.
 - The Docker files pass a config check but haven't been built and tested.
 
 ## Data sources and credits
 
 - **MovieLens latest-small** © GroupLens Research, University of Minnesota. F. Maxwell Harper and Joseph A. Konstan. 2015. *The MovieLens Datasets: History and Context.* ACM TiiS 5(4). Used under its non-commercial research licence.
-- **Wikidata** (CC0): cast & crew, languages, countries and drama lists, matched by IMDb ID only, never by title.
-- **Wikipedia** (CC BY-SA 4.0): film summaries, credited on every page.
-- **Posters** © their studios and distributors. They are loaded from Wikimedia for identification only, in a non-commercial educational project.
+- **Wikidata** (CC0): film and drama lists, release dates, cast & crew, languages and countries, matched by ID, never by title.
+- **Wikipedia** (CC BY-SA 4.0): film summaries, credited on every page, and the lists of new and upcoming films.
+- **TVmaze** (CC BY-SA): posters for a few TV dramas.
+- **Posters** © their studios and distributors. They are loaded from Wikimedia and TVmaze for identification only, in a non-commercial educational project.
 - **TMDB**, if enabled: this product uses the TMDB API but is not endorsed or certified by TMDB.

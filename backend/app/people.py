@@ -11,10 +11,11 @@ import json
 from pathlib import Path
 
 import pandas as pd
-from sqlalchemy import delete, select
+from sqlalchemy import delete, or_, select
 from sqlalchemy.orm import Session
 
 from app.models import Credit, Movie
+from app.releases import latest, rankable, upcoming
 from ml.credits import fetch_credits_by_qid
 
 GROUP_ORDER = ["director", "cast", "writer", "producer", "casting", "composer", "crew", "studio"]
@@ -70,11 +71,18 @@ def fetch_missing_credits(db: Session) -> dict:
     """Credits for non-MovieLens titles that have a Wikidata id but no credits yet."""
     have = select(Credit.movie_id).distinct()
     todo = db.execute(select(Movie.id, Movie.wikidata_id).where(
-        Movie.movielens_id.is_(None), Movie.wikidata_id.is_not(None), Movie.id.not_in(have))).all()
+        Movie.movielens_id.is_(None), Movie.wikidata_id.is_not(None), Movie.id.not_in(have),
+        # world films: only those that can be recommended or are new / upcoming (the rest load when opened)
+        or_(rankable(), latest(), upcoming()))).all()
     if not todo:
         return {"fetched_for": 0, "credits": 0}
     by_qid = {q: mid for mid, q in todo}
+    db.rollback()  # end the read transaction: the download is slow and the site may save credits meanwhile
     df = fetch_credits_by_qid(list(by_qid))
+    # opening a film page stores that film's credits, so leave out films that got theirs during the download
+    done = set(db.scalars(have))
+    by_qid = {q: mid for q, mid in by_qid.items() if mid not in done}
+    df = df[df["qid"].isin(set(by_qid))]
     db.bulk_insert_mappings(Credit, [
         {"movie_id": by_qid[r.qid], "person_id": r.person_id, "name": r.name, "group": r.group,
          "role": r.role, "rank": int(r.rank), "sitelinks": int(r.sitelinks)}

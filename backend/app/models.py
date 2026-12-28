@@ -38,7 +38,7 @@ class Movie(Base):
     genres: Mapped[str] = mapped_column(String(300), default="")  # pipe-separated, MovieLens vocabulary
     overview: Mapped[str | None] = mapped_column(Text, nullable=True)
     year: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
-    release_date: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    release_date: Mapped[str | None] = mapped_column(String(10), nullable=True, index=True)  # YYYY[-MM[-DD]]
     runtime: Mapped[int | None] = mapped_column(Integer, nullable=True)
     poster_path: Mapped[str | None] = mapped_column(String(200), nullable=True)
     backdrop_path: Mapped[str | None] = mapped_column(String(200), nullable=True)
@@ -54,21 +54,21 @@ class Movie(Base):
     tmdb_popularity: Mapped[float | None] = mapped_column(Float, nullable=True)
     collections: Mapped[str] = mapped_column(String(200), default="")  # e.g. "trending|popular"
     # MovieLens training statistics (0.5-5 stars) copied from model artifacts at seed time
-    ml_rating_count: Mapped[int] = mapped_column(Integer, default=0)
+    ml_rating_count: Mapped[int] = mapped_column(Integer, default=0, index=True)
     ml_rating_mean: Mapped[float | None] = mapped_column(Float, nullable=True)
     ml_bayes_rating: Mapped[float | None] = mapped_column(Float, nullable=True)
-    source: Mapped[str] = mapped_column(String(20), default="movielens")  # movielens | tmdb | wikidata
+    source: Mapped[str] = mapped_column(String(20), default="movielens", index=True)  # movielens | tmdb | wikidata | world
     # Wikipedia / Wikidata metadata (keyless provider); provenance kept for attribution
     wikidata_id: Mapped[str | None] = mapped_column(String(16), unique=True, nullable=True, index=True)
     wiki_title: Mapped[str | None] = mapped_column(String(300), nullable=True)
     overview_source: Mapped[str | None] = mapped_column(String(20), nullable=True)  # tmdb | wikipedia
-    poster_source: Mapped[str | None] = mapped_column(String(20), nullable=True)  # tmdb | wikipedia
+    poster_source: Mapped[str | None] = mapped_column(String(20), nullable=True)  # tmdb | wikipedia | tvmaze
     box_office_usd: Mapped[float | None] = mapped_column(Float, nullable=True)
     kind: Mapped[str] = mapped_column(String(10), default="movie", server_default="movie", index=True)  # movie | series
     country: Mapped[str | None] = mapped_column(String(4), nullable=True, index=True)  # ISO 3166-1 alpha-2 of origin
     episodes: Mapped[int | None] = mapped_column(Integer, nullable=True)
     # number of Wikipedia language editions with an article (Wikidata sitelinks): a coverage signal
-    wiki_sitelinks: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    wiki_sitelinks: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
     details_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 

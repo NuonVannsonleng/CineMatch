@@ -322,15 +322,19 @@ class Recommender:
         )
 
     # ------------------------------------------------------------ item-to-item
-    def similar(self, row: int, k: int = 12, vector: sp.csr_matrix | None = None, candidate_rows=None):
-        """Content-based cosine similarity to one movie (or an external vector)."""
+    def similar(self, row: int, k: int = 12, vector: sp.csr_matrix | None = None, candidate_rows=None,
+                weights: np.ndarray | None = None):
+        """Content-based cosine similarity to one movie (or an external vector).
+
+        `weights` (one per catalog row) scales the ranking only; the returned values stay cosines."""
         q = vector if vector is not None else self.features[row]
         sims = np.asarray((self.features @ q.T).todense()).ravel()
         cand = np.arange(len(sims)) if candidate_rows is None else np.asarray(candidate_rows, dtype=int)
         if row is not None and row >= 0:
             cand = cand[cand != row]
         s = sims[cand]
-        order = top_k(s, self.catalog_ids[cand], k, tiebreak=self.pop_count[cand])
+        ranked = s if weights is None else s * weights[cand]
+        order = top_k(ranked, self.catalog_ids[cand], k, tiebreak=self.pop_count[cand])
         return cand[order], s[order]
 
     def best_anchor(self, row: int, hist_rows, hist_ratings) -> tuple[int, float, float] | None:

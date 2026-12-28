@@ -292,18 +292,22 @@ WHERE {
   OPTIONAL { ?film wdt:P18 ?p18 }
   OPTIONAL {
     ?art schema:about ?film ; schema:isPartOf ?wiki .
-    FILTER(?wiki IN (
-      <https://fr.wikipedia.org/>, <https://es.wikipedia.org/>, <https://de.wikipedia.org/>,
-      <https://it.wikipedia.org/>, <https://pt.wikipedia.org/>, <https://ru.wikipedia.org/>,
-      <https://ko.wikipedia.org/>, <https://ja.wikipedia.org/>, <https://zh.wikipedia.org/>,
-      <https://pl.wikipedia.org/>, <https://nl.wikipedia.org/>
-    ))
+    FILTER(?wiki IN (%s))
   }
 }
 GROUP BY ?film
 """
 
-FALLBACK_WIKI_LANGS = ("fr", "es", "de", "it", "pt", "ru", "ko", "ja", "zh", "pl", "nl")
+FALLBACK_WIKI_LANGS = ("fr", "es", "de", "it", "pt", "ru", "ko", "ja", "zh", "pl", "nl", "id", "ms", "vi", "tr", "uk", "cs",
+                       "hu", "ro", "sv", "fi", "ca", "ar", "fa", "he", "cy")
+TVMAZE_LOOKUP = "https://api.tvmaze.com/lookup/shows"  # free, no key; CC BY-SA, credited in the app
+
+TV_IDS_QUERY = """
+SELECT ?film ?imdb ?tvdb WHERE {
+  VALUES ?film { %s }
+  OPTIONAL { ?film wdt:P345 ?imdb } OPTIONAL { ?film wdt:P4835 ?tvdb }
+}
+"""
 
 BOX_OFFICE_QUERY = """
 SELECT ?film ?imdb ?bo ?first WHERE {
@@ -545,17 +549,29 @@ def _commons_thumb_url(commons_uri: str | None) -> str | None:
     return url
 
 
+def tvmaze_poster(id_type: str, value: str) -> str | None:
+    """Poster of a series matched by its IMDb or TheTVDB id, or None."""
+    try:
+        r = requests.get(TVMAZE_LOOKUP, params={id_type: value}, headers={"User-Agent": USER_AGENT}, timeout=15)
+        time.sleep(0.6)  # TVmaze allows 20 calls per 10 seconds
+        return ((r.json() or {}).get("image") or {}).get("medium") if r.status_code == 200 else None
+    except (requests.RequestException, ValueError) as e:
+        log.warning("TVmaze lookup %s=%s failed: %s", id_type, value, e)
+        return None
+
+
 def fill_missing_posters(db: Session, client: WikiClient | None = None) -> dict:
     """Fill missing posters across movies and dramas using ID-matched Wikipedia + Wikidata sources.
 
     1. Re-evaluate existing English Wikipedia pages (recovers UK quad / square / drama posters).
     2. Match movies missing an English Wikipedia article via Wikidata TMDB id (wdt:P4947).
     3. For items still missing a poster that have a Wikidata id, check Wikimedia Commons P3383
-       (film poster) and other-language Wikipedia sitelinks (fr, es, de, it, pt, ru, ko, ja, zh, pl, nl).
+       (film poster) and other-language Wikipedia sitelinks (FALLBACK_WIKI_LANGS).
+    4. For TV series, look the IMDb / TheTVDB id up on TVmaze.
     """
     client = client or WikiClient()
     missing = db.scalars(
-        select(Movie).where((Movie.poster_path.is_(None)) | (Movie.poster_path == ""))
+        select(Movie).where((Movie.poster_path.is_(None)) | (Movie.poster_path == ""), Movie.source != "world")
     ).all()
     before = len(missing)
     stats = {"missing_before": before, "from_enwiki": 0, "from_tmdb_match": 0, "from_commons": 0, "from_other_wiki": 0}
@@ -606,7 +622,8 @@ def fill_missing_posters(db: Session, client: WikiClient | None = None) -> dict:
         lang_queues: dict[str, list[tuple[str, str]]] = {lang: [] for lang in FALLBACK_WIKI_LANGS}
         for i in range(0, len(qids), 60):
             chunk = qids[i : i + 60]
-            rows = client.sparql(FALLBACK_POSTER_QUERY % " ".join(f"wd:{q}" for q in chunk))
+            rows = client.sparql(FALLBACK_POSTER_QUERY % (
+                " ".join(f"wd:{q}" for q in chunk), ", ".join(f"<https://{x}.wikipedia.org/>" for x in FALLBACK_WIKI_LANGS)))
             for r in rows:
                 qid = r["film"].rsplit("/", 1)[1]
                 m = by_qid.get(qid)
@@ -647,9 +664,25 @@ def fill_missing_posters(db: Session, client: WikiClient | None = None) -> dict:
                     stats["from_other_wiki"] += 1
         db.flush()
 
+    # Pass 4: TV series by IMDb / TheTVDB id on TVmaze
+    stats["from_tvmaze"] = 0
+    series = {m.wikidata_id: m for m in missing if m.kind == "series" and not m.poster_path and m.wikidata_id}
+    if series:
+        for r in client.sparql(TV_IDS_QUERY % " ".join(f"wd:{q}" for q in series)):
+            m = series.get(r["film"].rsplit("/", 1)[1])
+            if m is None or m.poster_path:
+                continue
+            for key, value in (("imdb", r.get("imdb")), ("thetvdb", r.get("tvdb"))):
+                url = tvmaze_poster(key, value) if value else None
+                if url:
+                    m.poster_path, m.poster_source = url, "tvmaze"
+                    stats["from_tvmaze"] += 1
+                    break
+
     db.commit()
     stats["missing_after"] = db.scalar(
-        select(func.count()).select_from(Movie).where((Movie.poster_path.is_(None)) | (Movie.poster_path == ""))
+        select(func.count()).select_from(Movie).where(
+            (Movie.poster_path.is_(None)) | (Movie.poster_path == ""), Movie.source != "world")
     )
     stats["filled_total"] = before - stats["missing_after"]
     stats["with_poster_total"] = db.scalar(

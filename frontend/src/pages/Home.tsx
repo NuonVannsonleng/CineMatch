@@ -180,6 +180,20 @@ export default function Home() {
       />
 
       <ShowcaseRail
+        title="Latest releases"
+        subtitle="Films released in the last 12 months, most covered on Wikipedia first · no MovieLens ratings yet"
+        query={{ release: "latest", kind: "movie", sort: "coverage", has_poster: true, page_size: 20 }}
+        seeAll="/explore?release=latest&sort=coverage"
+      />
+
+      <ShowcaseRail
+        title="Coming soon"
+        subtitle="Announced films that are not out yet · from Wikipedia & Wikidata"
+        query={{ release: "upcoming", kind: "movie", sort: "coverage", has_poster: true, page_size: 20 }}
+        seeAll="/explore?release=upcoming&sort=soonest"
+      />
+
+      <ShowcaseRail
         title="Discover international cinema"
         subtitle="Non-English originals, most-watched by MovieLens users first"
         query={{ international: true, sort: "popularity", page_size: 20 }}
@@ -210,7 +224,7 @@ export default function Home() {
 
       {home.data &&
         Object.entries(home.data.collections)
-          .filter(([name]) => name !== "box_office" && name !== "asian_drama")
+          .filter(([name]) => !["box_office", "asian_drama", "upcoming"].includes(name))
           .map(([name, c]) => <CollectionRail key={name} name={name} c={c} />)}
 
       <RecentRatings />

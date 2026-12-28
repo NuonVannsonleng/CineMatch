@@ -10,7 +10,9 @@ import { ToastProvider } from "../src/components/Toast";
 import { ApiError, api, buildQuery, tokenStore } from "../src/lib/api";
 import { SessionProvider } from "../src/lib/session";
 import type { FeaturedMovie, MovieCard } from "../src/lib/types";
+import { countryName, releaseLabel } from "../src/lib/format";
 import Discover from "../src/pages/Discover";
+import Explore from "../src/pages/Explore";
 
 // jsdom lacks these browser APIs used by Motion and the rails
 beforeAll(() => {
@@ -38,7 +40,7 @@ afterEach(() => {
 const movie = (id: number, title: string, extra: Partial<MovieCard> = {}): MovieCard => ({
   id, title, year: 2014, genres: ["Sci-Fi"], poster_url: null, backdrop_url: null, poster_source: null, movielens_id: id, tmdb_id: null,
   community_rating: 4.1, community_rating_count: 120, tmdb_vote_average: null, runtime: null, in_model: true,
-  kind: "movie", country: null, episodes: null, ...extra,
+  kind: "movie", country: null, episodes: null, release_date: null, upcoming: false, ...extra,
 });
 
 function jsonResponse(body: unknown, status = 200) {
@@ -137,6 +139,53 @@ describe("PosterCard", () => {
     unmount();
     wrap(<PosterCard movie={movie(10, "Interstellar")} />);
     expect(screen.queryByText(/drama/i)).not.toBeInTheDocument();
+  });
+
+  it("shows the release date on films that are not out yet, as exact as it is known", () => {
+    const { unmount } = wrap(<PosterCard movie={movie(12, "Future Film", { upcoming: true, release_date: "2027-03-05" })} />);
+    expect(screen.getByText("5 Mar 2027")).toBeInTheDocument();
+    unmount();
+    wrap(<PosterCard movie={movie(13, "Undated Film", { upcoming: true })} />);
+    expect(screen.getByText("Coming soon")).toBeInTheDocument();
+    expect(releaseLabel("2027-03")).toBe("Mar 2027");
+    expect(releaseLabel("2027")).toBe("2027");
+  });
+});
+
+describe("Explore", () => {
+  function renderAt(url: string) {
+    const calls: string[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
+      const u = String(input);
+      calls.push(u);
+      if (u.includes("/movies/genres")) return jsonResponse(["Drama"]);
+      if (u.includes("/movies/countries")) return jsonResponse([{ code: "FR", count: 1200 }]);
+      return jsonResponse({ items: [], page: 1, page_size: 24, total: 0, pages: 1, source: "local", notes: [] });
+    });
+    render(
+      <MemoryRouter initialEntries={[url]}>
+        <SessionProvider><ToastProvider><Explore /></ToastProvider></SessionProvider>
+      </MemoryRouter>,
+    );
+    return () => calls.filter((u) => /\/movies\?/.test(u)).at(-1) ?? "";
+  }
+
+  it("hides posterless titles while browsing but searches everything", async () => {
+    const last = renderAt("/explore");
+    await waitFor(() => expect(last()).toContain("has_poster=true"));
+    fireEvent.change(screen.getByLabelText("Search by title"), { target: { value: "rare film" } });
+    await waitFor(() => expect(last()).toContain("q=rare+film"));
+    expect(last()).not.toContain("has_poster");
+  });
+
+  it("switches to upcoming films sorted by release date, and lists countries by name", async () => {
+    const last = renderAt("/explore?kind=series&country=KR");
+    await userEvent.setup().click(screen.getByRole("radio", { name: "Coming soon" }));
+    await waitFor(() => expect(last()).toContain("release=upcoming"));
+    expect(last()).toContain("sort=soonest");
+    expect(last()).not.toMatch(/country=|kind=/);
+    expect(await screen.findByRole("option", { name: "France (1,200)" })).toBeInTheDocument();
+    expect(countryName("not a code")).toBe("not a code");
   });
 });
 

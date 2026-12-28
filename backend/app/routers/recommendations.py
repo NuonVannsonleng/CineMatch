@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.deps import get_current_user, get_engine, get_optional_user
 from app.engine import MOODS, Engine
+from app.releases import rankable
 from app.models import Movie, User
 from app.schemas import ML_GENRES, DiscoverIn, RecResponse
 from app.services import apply_filters, discover, recommend
@@ -32,7 +33,7 @@ def my_recommendations(
     engine.attach_catalog(db)
     ids = None
     if genre or year_min or year_max or min_rating:
-        ids = list(db.scalars(apply_filters(select(Movie.id), genres=genre or None, year_min=year_min, year_max=year_max, min_rating=min_rating)))
+        ids = list(db.scalars(apply_filters(select(Movie.id).where(rankable()), genres=genre or None, year_min=year_min, year_max=year_max, min_rating=min_rating)))
     return recommend(db, engine, user, mode, k, candidate_movie_ids=ids)
 
 
@@ -48,7 +49,7 @@ def popular(
     if genre and genre not in ML_GENRES:
         raise HTTPException(422, "unknown genre")
     engine.attach_catalog(db)
-    ids = list(db.scalars(apply_filters(select(Movie.id), genres=[genre]))) if genre else None
+    ids = list(db.scalars(apply_filters(select(Movie.id).where(rankable()), genres=[genre]))) if genre else None
     return recommend(db, engine, user, "popularity", k, candidate_movie_ids=ids, allow_content_only_fill=False)
 
 

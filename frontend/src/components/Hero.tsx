@@ -79,7 +79,7 @@ export default function Hero({ items }: { items: FeaturedMovie[] }) {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-ink-800/70 to-transparent" />
         {(movie.backdrop_url || movie.poster_url) && (
           <span className="absolute bottom-3 left-3 rounded-full bg-white/75 px-2.5 py-0.5 text-[11px] font-semibold text-ink backdrop-blur">
-            {movie.backdrop_url || movie.poster_source === "tmdb" ? "Image: TMDB" : "Poster: Wikipedia"}
+            {movie.backdrop_url || movie.poster_source === "tmdb" ? "Image: TMDB" : movie.poster_source === "tvmaze" ? "Poster: TVmaze" : "Poster: Wikipedia"}
           </span>
         )}
       </div>

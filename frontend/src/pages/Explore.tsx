@@ -5,23 +5,27 @@ import { useSearchParams } from "react-router";
 import PosterCard from "../components/PosterCard";
 import { EmptyState, ErrorState, GridSkeleton } from "../components/States";
 import { api, type MovieQuery } from "../lib/api";
-import { DRAMA_LABELS } from "../lib/format";
+import { countryName, DRAMA_LABELS } from "../lib/format";
 import { useDebounced, useDocumentTitle, useQuery } from "../lib/hooks";
 
 const SORTS = [
   { v: "popularity", l: "Most rated" },
   { v: "rating", l: "Highest rated" },
   { v: "year", l: "Newest" },
+  { v: "soonest", l: "Release date (soonest)" },
   { v: "title", l: "Title A–Z" },
   { v: "trending", l: "TMDB popularity" },
   { v: "box_office", l: "Box office" },
   { v: "coverage", l: "Most covered on Wikipedia" },
 ] as const;
 
-const KINDS = [
-  { v: "", l: "Everything" },
-  { v: "movie", l: "Movies" },
-  { v: "series", l: "Asian TV dramas" },
+/** The view switch sets the URL filters below it. */
+const VIEWS = [
+  { v: "all", l: "Everything", kind: "", release: "", sort: "" },
+  { v: "movie", l: "Movies", kind: "movie", release: "", sort: "" },
+  { v: "latest", l: "Latest releases", kind: "", release: "latest", sort: "coverage" },
+  { v: "upcoming", l: "Coming soon", kind: "", release: "upcoming", sort: "soonest" },
+  { v: "series", l: "Asian TV dramas", kind: "series", release: "", sort: "coverage" },
 ] as const;
 
 export default function Explore() {
@@ -38,7 +42,11 @@ export default function Explore() {
   const runtimeMax = params.get("runtime_max");
   const international = params.get("international") === "true";
   const kind = (params.get("kind") ?? "") as "" | "movie" | "series";
+  const release = (params.get("release") ?? "") as "" | "latest" | "upcoming";
+  const view = release || kind || "all";
   const country = params.get("country") ?? "";
+  // titles without a poster are hidden while browsing, but a search always covers everything
+  const posterless = params.get("posterless") === "true" || !!params.get("q");
   const [showFilters, setShowFilters] = useState(genres.length > 0 || !!yearMin || !!yearMax || international || !!country);
 
   const setParam = (k: string, v: string | null) => {
@@ -70,7 +78,10 @@ export default function Explore() {
     collection: params.get("collection") ?? undefined,
     kind: kind || undefined,
     country: country || undefined,
+    release: release || undefined,
+    has_poster: posterless ? undefined : true,
   };
+  const countries = useQuery((s) => api.countries(s), []);
   const res = useQuery((s) => api.movies(query, s), [params.toString()]);
 
   const toggleGenre = (g: string) => {
@@ -85,20 +96,20 @@ export default function Explore() {
   return (
     <div className="pb-6 pt-4">
       <h1 className="text-3xl font-black tracking-tight sm:text-4xl">Explore the catalog</h1>
-      <p className="mt-1 text-sm text-fog">Search 9,700+ real movies from MovieLens and Asian TV dramas from Wikipedia{res.data?.source === "local+tmdb" ? ", plus live TMDB results" : ""}. Search by title or by an actor or director's name.</p>
+      <p className="mt-1 text-sm text-fog">Films from around the world and Asian TV dramas, from MovieLens, Wikidata and Wikipedia{res.data?.source === "local+tmdb" ? ", plus live TMDB results" : ""}. Search by title, or by an actor or director's name.</p>
 
-      <div role="radiogroup" aria-label="What to show" className="mt-4 inline-flex rounded-xl bg-ink-800 p-1 ring-1 ring-white/10">
-        {KINDS.map((k) => (
-          <button key={k.v} role="radio" aria-checked={kind === k.v}
+      <div role="radiogroup" aria-label="What to show" className="no-scrollbar mt-4 flex w-fit max-w-full overflow-x-auto rounded-xl bg-ink-800 p-1 ring-1 ring-white/10">
+        {VIEWS.map((k) => (
+          <button key={k.v} role="radio" aria-checked={view === k.v}
             onClick={() => {
               const p = new URLSearchParams(params);
-              if (k.v) p.set("kind", k.v); else p.delete("kind");
-              if (k.v !== "series") p.delete("country");
-              if (k.v === "series" && (p.get("sort") ?? "popularity") === "popularity") p.set("sort", "coverage");
-              p.delete("page");
+              for (const key of ["kind", "release", "sort"] as const) {
+                if (k[key]) p.set(key, k[key]); else p.delete(key);
+              }
+              for (const key of ["country", "collection", "page"]) p.delete(key);
               setParams(p, { replace: true });
             }}
-            className={`rounded-lg px-3.5 py-2 text-sm font-bold transition-colors duration-150 ${kind === k.v ? "bg-accent text-white" : "text-mist hover:text-white"}`}>
+            className={`shrink-0 rounded-lg px-3.5 py-2 text-sm font-bold transition-colors duration-150 ${view === k.v ? "bg-accent text-white" : "text-mist hover:text-white"}`}>
             {k.l}
           </button>
         ))}
@@ -161,19 +172,24 @@ export default function Explore() {
                   <input type="number" min={30} max={400} step={10} value={runtimeMax ?? ""} onChange={(e) => setParam("runtime_max", e.target.value)}
                     className="mt-1 block h-10 w-32 rounded-lg bg-ink-700 px-3 text-sm font-normal text-white ring-1 ring-white/10" />
                 </label>
-                {kind === "series" && (
-                  <label className="text-xs font-bold uppercase tracking-wider text-fog">Country
-                    <select value={country} onChange={(e) => setParam("country", e.target.value)}
-                      className="mt-1 block h-10 rounded-lg bg-ink-700 px-3 text-sm font-normal normal-case text-white ring-1 ring-white/10">
-                      <option value="">All (no Thai dramas)</option>
-                      {Object.entries(DRAMA_LABELS).map(([code, label]) => <option key={code} value={code}>{label}</option>)}
-                    </select>
-                  </label>
-                )}
+                <label className="text-xs font-bold uppercase tracking-wider text-fog">Country
+                  <select value={country} onChange={(e) => setParam("country", e.target.value)}
+                    className="mt-1 block h-10 w-48 rounded-lg bg-ink-700 px-3 text-sm font-normal normal-case text-white ring-1 ring-white/10">
+                    <option value="">{kind === "series" ? "All (no Thai dramas)" : "All countries"}</option>
+                    {kind === "series"
+                      ? Object.entries(DRAMA_LABELS).map(([code, label]) => <option key={code} value={code}>{label}</option>)
+                      : (countries.data ?? []).map((c) => <option key={c.code} value={c.code}>{countryName(c.code)} ({c.count.toLocaleString()})</option>)}
+                  </select>
+                </label>
                 <label className="flex items-center gap-2 self-end pb-2.5 text-sm font-semibold text-mist">
                   <input type="checkbox" checked={international} onChange={(e) => setParam("international", e.target.checked ? "true" : null)}
                     className="h-4 w-4 accent-[var(--color-accent)]" />
                   International only
+                </label>
+                <label className="flex items-center gap-2 self-end pb-2.5 text-sm font-semibold text-mist">
+                  <input type="checkbox" checked={posterless} disabled={!!params.get("q")} onChange={(e) => setParam("posterless", e.target.checked ? "true" : null)}
+                    className="h-4 w-4 accent-[var(--color-accent)]" />
+                  Include titles without a poster
                 </label>
                 {(genres.length > 0 || yearMin || yearMax || runtimeMax || international || country) && (
                   <button onClick={() => setParams(new URLSearchParams(params.get("q") ? { q: params.get("q")! } : {}), { replace: true })}

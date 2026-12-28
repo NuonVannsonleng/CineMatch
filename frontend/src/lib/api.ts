@@ -116,13 +116,15 @@ export interface MovieQuery {
   runtime_min?: number | null;
   runtime_max?: number | null;
   min_rating?: number | null;
-  sort?: "popularity" | "rating" | "title" | "year" | "trending" | "box_office" | "coverage";
+  sort?: "popularity" | "rating" | "title" | "year" | "soonest" | "trending" | "box_office" | "coverage";
   page?: number;
   page_size?: number;
   collection?: string;
   international?: boolean;
   kind?: "movie" | "series";
   country?: string;
+  release?: "latest" | "upcoming";
+  has_poster?: boolean;
   /** Wikidata id of a cast/crew member */
   person?: string;
 }
@@ -134,6 +136,7 @@ export const api = {
   genres: (signal?: AbortSignal) => request<string[]>("/movies/genres", { signal }),
   moods: (signal?: AbortSignal) => request<{ disclaimer: string; moods: Mood[] }>("/recommendations/moods", { signal }),
   movies: (q: MovieQuery, signal?: AbortSignal) => request<Page>("/movies", { query: q as Query, signal }),
+  countries: (signal?: AbortSignal) => request<{ code: string; count: number }[]>("/movies/countries", { signal }),
   movie: (id: number, signal?: AbortSignal) => request<MovieDetail>(`/movies/${id}`, { signal }),
   similar: (id: number, k = 12, signal?: AbortSignal, kind?: "movie" | "series") =>
     request<SimilarResponse>(`/movies/${id}/similar`, { query: { k, kind }, signal }),

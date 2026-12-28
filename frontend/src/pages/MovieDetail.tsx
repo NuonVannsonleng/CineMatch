@@ -9,7 +9,7 @@ import { ErrorState } from "../components/States";
 import { useToast } from "../components/Toast";
 import WatchlistButton from "../components/WatchlistButton";
 import { api } from "../lib/api";
-import { kindLabel, runtimeLabel } from "../lib/format";
+import { countryName, kindLabel, releaseLabel, runtimeLabel } from "../lib/format";
 import { useDocumentTitle, useQuery } from "../lib/hooks";
 import { useSession } from "../lib/session";
 import type { RecResponse } from "../lib/types";
@@ -85,7 +85,9 @@ export default function MovieDetail() {
             {m.alt_title && <motion.p {...slide(1)} className="mt-1 text-sm italic text-fog">{m.alt_title}</motion.p>}
             <motion.div {...slide(2)} className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-mist">
               {kl && <span className="rounded-md bg-teal-400/15 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-teal-200 ring-1 ring-teal-300/30">{kl}</span>}
-              {m.year && <span>{m.release_date ?? m.year}</span>}
+              {m.upcoming && <span className="rounded-md bg-accent/20 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-accent-300 ring-1 ring-accent/40">Not released yet</span>}
+              {(m.release_date || m.year) && <span>{releaseLabel(m.release_date) ?? m.year}</span>}
+              {!isSeries && m.country && <span>{countryName(m.country)}</span>}
               {m.episodes && <span>{m.episodes} episodes</span>}
               {m.runtime && <span>{runtimeLabel(m.runtime)}</span>}
               {m.original_language && <span className="uppercase">{m.original_language}</span>}
@@ -122,7 +124,7 @@ export default function MovieDetail() {
           <section>
             <h2 className="text-lg font-extrabold">Overview</h2>
             <p className="mt-2 max-w-3xl leading-relaxed text-mist">
-              {m.overview ?? "No plot summary yet. Run the Wikipedia sync (python -m app.manage sync-wiki) or connect TMDB to add one."}
+              {m.overview ?? "No plot summary is available for this title yet."}
             </p>
             {m.overview && m.overview_source === "wikipedia" && m.wikipedia_url && (
               <p className="mt-2 text-xs text-fog">

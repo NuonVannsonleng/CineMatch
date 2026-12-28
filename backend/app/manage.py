@@ -6,6 +6,7 @@
     python -m app.manage sync-tmdb [--pages 5] [--details 1000]
     python -m app.manage sync-wiki [--recent 150]   # posters/summaries/languages from Wikipedia + Wikidata (no key)
     python -m app.manage fill-posters             # recover missing posters via quad/drama rules, TMDB-ID & non-EN wiki
+    python -m app.manage sync-world [--refresh]   # world films + new and upcoming releases (never Thailand)
     python -m app.manage sync-dramas     # Asian TV dramas (K/C/J/TW/HK/...; never Thailand) + their cast & crew
     python -m app.manage sync-credits    # cast & crew: credits.csv for MovieLens titles, Wikidata for the rest
     python -m app.manage stats
@@ -146,6 +147,20 @@ def sync_dramas() -> None:
         print(json.dumps(run(db), indent=2))
 
 
+def sync_world(refresh: bool, step: str) -> None:
+    import logging
+
+    from app import world
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
+    fetcher = world.Fetcher()
+    if step in ("all", "download"):
+        world.download(fetcher, refresh=refresh)
+    if step in ("all", "import"):
+        with SessionLocal() as db:
+            print(json.dumps(world.import_world(db, fetcher), indent=2))
+
+
 def sync_credits() -> None:
     from app.people import fetch_missing_credits, load_credits_csv
 
@@ -182,6 +197,9 @@ def main(argv=None):
     sub.add_parser("sync-dramas")
     sub.add_parser("sync-credits")
     sub.add_parser("fill-posters")
+    wo = sub.add_parser("sync-world")
+    wo.add_argument("--refresh", action="store_true", help="re-read the new/upcoming film lists and their details")
+    wo.add_argument("--step", choices=["all", "download", "import"], default="all")
     sp = sub.add_parser("sync-tmdb")
     sp.add_argument("--pages", type=int, default=5)
     sp.add_argument("--details", type=int, default=1000)
@@ -199,6 +217,8 @@ def main(argv=None):
         sync_wiki(a.recent, a.limit)
     if a.cmd == "fill-posters":
         fill_posters()
+    if a.cmd == "sync-world":
+        sync_world(a.refresh, a.step)
     if a.cmd == "sync-dramas":
         sync_dramas()
     if a.cmd == "sync-credits":

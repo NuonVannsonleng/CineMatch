@@ -4,13 +4,15 @@ from __future__ import annotations
 from urllib.parse import quote
 
 import numpy as np
-from sqlalchemy import Select, and_, func, or_, select
+from sqlalchemy import Select, and_, or_, select, union_all
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
 from app.engine import MOODS, Engine
 from app.models import Credit, Movie, Preference, Rating, User
 from app.schemas import Components, MovieCard, MovieDetail, RecItem, RecResponse
 from app.people import person_groups, person_titles
+from app.releases import is_upcoming, rankable
 from app.tmdb import IMAGE_BASE_DEFAULT
 
 IMAGE_BASE = IMAGE_BASE_DEFAULT
@@ -42,6 +44,8 @@ def card(m: Movie, engine: Engine | None) -> MovieCard:
         kind=m.kind or "movie",
         country=m.country,
         episodes=m.episodes,
+        release_date=m.release_date,
+        upcoming=is_upcoming(m),
     )
 
 
@@ -53,7 +57,6 @@ def detail(m: Movie, engine: Engine | None, user_rating: float | None, in_watchl
         alt_title=m.alt_title,
         overview=m.overview,
         tagline=m.tagline,
-        release_date=m.release_date,
         original_language=m.original_language,
         director=m.director,
         cast=m.cast,
@@ -76,6 +79,12 @@ def detail(m: Movie, engine: Engine | None, user_rating: float | None, in_watchl
 # ------------------------------------------------------------------ filters
 
 
+def contains(col, pattern: str):
+    """Case-insensitive LIKE. SQLite's own LIKE already ignores ASCII case and is several times
+    faster than the lower(a) LIKE lower(b) that ilike() turns into there."""
+    return col.like(pattern) if get_settings().database_url.startswith("sqlite") else col.ilike(pattern)
+
+
 def apply_filters(
     q: Select,
     *,
@@ -96,8 +105,10 @@ def apply_filters(
     if text:
         like = f"%{text.strip()}%"
         # titles, plus titles whose cast or director match (e.g. "Nolan", "Park Seo-joon")
-        by_person = select(Credit.movie_id).where(Credit.name.ilike(like), Credit.group.in_(("cast", "director")))
-        q = q.where(or_(Movie.title.ilike(like), Movie.alt_title.ilike(like), Movie.id.in_(by_person)))
+        by_person = select(Credit.movie_id).where(contains(Credit.name, like), Credit.group.in_(("cast", "director")))
+        # the inner select reads only the ix_movies_search index, not the full rows
+        by_title = select(Movie.id).where(or_(*(contains(c, like) for c in (Movie.title, Movie.alt_title, Movie.director))))
+        q = q.where(Movie.id.in_(union_all(by_title, by_person)))
     if genres:
         conds = [Movie.genres.like(f"%{g}%") for g in genres]
         q = q.where(or_(*conds) if genre_mode == "any" else and_(*conds))
@@ -278,7 +289,7 @@ def discover(db: Session, engine: Engine, user: User | None, body) -> RecRespons
             raise ValueError(f"unknown mood '{body.mood}'")
         mood_genres = MOODS[body.mood]["genres"]
         notes.append(f"Mood '{MOODS[body.mood]['label']}' is a heuristic mapped to genres: {', '.join(mood_genres)}.")
-    q = select(Movie.id)
+    q = select(Movie.id, Movie.runtime).where(rankable())
     # explicit genres are required (ANY match); a mood widens the genre pool only if no genres are chosen
     q = apply_filters(
         q,
@@ -290,9 +301,10 @@ def discover(db: Session, engine: Engine, user: User | None, body) -> RecRespons
         include_unknown_runtime=body.include_unknown_runtime,
         min_rating=body.min_rating,
     )
-    ids = list(db.scalars(q))
+    found = db.execute(q).all()
+    ids = [r.id for r in found]
     if (body.runtime_min or body.runtime_max) and body.include_unknown_runtime:
-        unknown = db.scalar(select(func.count()).select_from(Movie).where(Movie.id.in_(ids), Movie.runtime.is_(None))) if ids else 0
+        unknown = sum(r.runtime is None for r in found)
         if unknown:
             notes.append(f"{unknown} matching movies have no runtime metadata and were kept (sync TMDB details to fill runtimes).")
     if body.min_rating:

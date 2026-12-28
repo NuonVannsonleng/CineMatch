@@ -1,7 +1,7 @@
 import { Sparkles, Star } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router";
-import { kindLabel } from "../lib/format";
+import { kindLabel, releaseLabel } from "../lib/format";
 import type { MovieCard } from "../lib/types";
 import { useSession } from "../lib/session";
 import Poster from "./Poster";
@@ -23,7 +23,7 @@ export default function PosterCard({ movie, explanation, badge, index = 0, sizes
   const reduce = useReducedMotion();
   const { ratings } = useSession();
   const mine = ratings.get(movie.id);
-  const tag = badge ?? kindLabel(movie) ?? undefined;
+  const tag = badge ?? (movie.upcoming ? (releaseLabel(movie.release_date) ?? "Coming soon") : kindLabel(movie)) ?? undefined;
   return (
     <motion.article
       initial={reduce ? false : { opacity: 0, y: 16 }}
